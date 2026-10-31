@@ -62,7 +62,7 @@ export const AccountScreen = ({ navigation }) => {
           }
         }
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     // Pastikan link website resmi selalu ke domain utama komiknesia.id
     setWebsiteUrl('https://komiknesia.id');
@@ -98,7 +98,7 @@ export const AccountScreen = ({ navigation }) => {
       ]);
       setHistoryCount(hList.length);
       setDownloadCount(dlStorage.totalChapters);
-    } catch {}
+    } catch { }
   }, []);
 
   useEffect(() => {
@@ -198,7 +198,7 @@ export const AccountScreen = ({ navigation }) => {
     if (!isAuthenticated) return 'Tamu (Guest)';
     if (isAdmin) {
       if (isMobileVip) {
-        if (membershipType === 'both') return '👑 Administrator (VIP Web & Mobile)';
+        if (membershipType === 'both') return '👑 Administrator (VIP Full)';
         return '👑 Administrator (VIP Mobile)';
       }
       if (isWebOnlyVip) {
@@ -357,8 +357,8 @@ export const AccountScreen = ({ navigation }) => {
                   isMobileVip
                     ? styles.statusBadgeVip
                     : isWebOnlyVip
-                    ? styles.statusBadgeWebVip
-                    : styles.statusBadgeNormal,
+                      ? styles.statusBadgeWebVip
+                      : styles.statusBadgeNormal,
                 ]}
               >
                 <Text
@@ -367,8 +367,8 @@ export const AccountScreen = ({ navigation }) => {
                     isMobileVip
                       ? styles.statusBadgeVipText
                       : isWebOnlyVip
-                      ? styles.statusBadgeWebVipText
-                      : styles.statusBadgeNormalText,
+                        ? styles.statusBadgeWebVipText
+                        : styles.statusBadgeNormalText,
                   ]}
                 >
                   {getVipBadgeLabel()}
@@ -557,7 +557,7 @@ export const AccountScreen = ({ navigation }) => {
                 activeOpacity={0.85}
                 onPress={() => {
                   setCsModalOpen(false);
-                  Linking.openURL(`https://wa.me/${cleanPhone}?text=Halo%20Admin%20KomikNesia,%20saya%20butuh%20bantuan`).catch(() => {});
+                  Linking.openURL(`https://wa.me/${cleanPhone}?text=Halo%20Admin%20KomikNesia,%20saya%20butuh%20bantuan`).catch(() => { });
                 }}
                 style={[styles.csOptionRow, { borderColor: '#22C55E' }]}
               >
@@ -577,7 +577,7 @@ export const AccountScreen = ({ navigation }) => {
               activeOpacity={0.85}
               onPress={() => {
                 setCsModalOpen(false);
-                Linking.openURL(telegramUrl).catch(() => {});
+                Linking.openURL(telegramUrl).catch(() => { });
               }}
               style={[styles.csOptionRow, { borderColor: '#229ED9' }]}
             >
@@ -595,7 +595,7 @@ export const AccountScreen = ({ navigation }) => {
               activeOpacity={0.85}
               onPress={() => {
                 setCsModalOpen(false);
-                Linking.openURL('https://discord.gg/dgC22PSm9h').catch(() => {});
+                Linking.openURL('https://discord.gg/dgC22PSm9h').catch(() => { });
               }}
               style={[styles.csOptionRow, { borderColor: '#5865F2' }]}
             >
@@ -613,7 +613,7 @@ export const AccountScreen = ({ navigation }) => {
               activeOpacity={0.85}
               onPress={() => {
                 setCsModalOpen(false);
-                Linking.openURL('https://komiknesia.id').catch(() => {});
+                Linking.openURL('https://komiknesia.id').catch(() => { });
               }}
               style={[styles.csOptionRow, { borderColor: '#F59E0B' }]}
             >

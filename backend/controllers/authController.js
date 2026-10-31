@@ -115,6 +115,11 @@ const register = async (req, res) => {
       return res.status(400).json({ status: false, error: 'Nama, username, email, dan password wajib diisi' });
     }
 
+    const nameTrim = String(name).trim();
+    if (!nameTrim) {
+      return res.status(400).json({ status: false, error: 'Nama wajib diisi' });
+    }
+
     const emailTrim = String(email).trim().toLowerCase();
     const isMobile =
       Boolean(req.isMobileClient) ||
@@ -146,9 +151,6 @@ const register = async (req, res) => {
       await db.execute('UPDATE email_otps SET is_used = 1 WHERE id = ?', [otpId]);
     } else if (!isMobile) {
       return res.status(400).json({ status: false, error: 'Kode OTP verifikasi wajib diisi' });
-    }
-    if (!nameTrim) {
-      return res.status(400).json({ status: false, error: 'Nama wajib diisi' });
     }
 
     const usernameLower = normalizeUsername(username);
@@ -183,9 +185,6 @@ const register = async (req, res) => {
         error: 'Email sudah terdaftar. Gunakan email lain.',
       });
     }
-
-    // Mark OTP as used
-    await db.execute('UPDATE email_otps SET is_used = 1 WHERE id = ?', [otpId]);
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const profileImage = req.file ? `/uploads/${req.file.filename}` : null;

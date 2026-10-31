@@ -17,6 +17,7 @@ const allowedHosts = [
   'komiknesia.vercel.app',
   'komiknesia.site',
   'v1.komiknesiaku.com',
+  'v2.komiknesiaku.com',
   'v2.komiknesia.site',
   'v3.komiknesia.site',
   'v4.komiknesia.site',
