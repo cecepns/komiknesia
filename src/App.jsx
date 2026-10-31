@@ -130,16 +130,23 @@ function AppContent() {
   );
 }
 
+// Ubah ke true jika ingin mengaktifkan kembali verifikasi Turnstile
+const ENABLE_TURNSTILE_GATE = false;
+
 function App() {
-  return (
-    <TurnstileGate>
-      <AuthProvider>
-        <Router>
-          <AppContent />
-        </Router>
-      </AuthProvider>
-    </TurnstileGate>
+  const content = (
+    <AuthProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </AuthProvider>
   );
+
+  if (ENABLE_TURNSTILE_GATE) {
+    return <TurnstileGate>{content}</TurnstileGate>;
+  }
+
+  return content;
 }
 
 export default App;
