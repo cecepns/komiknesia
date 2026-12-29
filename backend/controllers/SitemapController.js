@@ -1,6 +1,6 @@
 const db = require('../db');
 
-const DEFAULT_SITE_URL = 'https://id.komiknesia.net';
+const DEFAULT_SITE_URL = 'https://v2.komiknesiaku.com';
 const DEFAULT_API_URL = 'https://api-be.komiknesia.my.id';
 const ITEMS_PER_PAGE = 5000;
 
@@ -28,20 +28,20 @@ const getApiUrl = () => {
   return normalizeUrl(envApiUrl, DEFAULT_API_URL);
 };
 
-// Base URL used in <loc> tags of sitemapindex
+// Base URL used in <loc> tags of sitemapindex (defaults to frontend site URL)
 const getSitemapBaseUrl = (req) => {
-  const envUrl = getEnv('SITEMAP_BASE_URL') || getEnv('API_URL');
+  const envUrl = getEnv('SITEMAP_BASE_URL');
   if (envUrl) {
-    return normalizeUrl(envUrl, DEFAULT_API_URL);
+    return normalizeUrl(envUrl, DEFAULT_SITE_URL);
   }
-  if (req) {
+  if (req && typeof req.get === 'function') {
+    const forwardedHost = req.get('x-forwarded-host');
     const proto = req.get('x-forwarded-proto') || req.protocol || 'https';
-    const host = req.get('x-forwarded-host') || req.get('host');
-    if (host) {
-      return `${proto}://${host}`.replace(/\/+$/, '');
+    if (forwardedHost && !forwardedHost.includes('api-be')) {
+      return `${proto}://${forwardedHost}`.replace(/\/+$/, '');
     }
   }
-  return normalizeUrl(DEFAULT_API_URL, 'https://api-be.komiknesia.my.id');
+  return getSiteUrl(req);
 };
 
 const escapeXml = (unsafe) => {
@@ -100,9 +100,9 @@ const getCache = (key) => {
 };
 
 const robots = (req, res) => {
-  const baseUrl = getSitemapBaseUrl(req);
-  const robotsTxt = `# robots.txt for KomikNesia API
-# ${baseUrl}
+  const siteUrl = getSiteUrl(req);
+  const robotsTxt = `# robots.txt for KomikNesia
+# ${siteUrl}
 
 User-agent: *
 Allow: /sitemap.xml
@@ -115,7 +115,7 @@ Allow: /sitemap-manga.xml
 Allow: /sitemap-chapters.xml
 
 # Sitemap location
-Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${siteUrl}/sitemap.xml
 `;
 
   res.set('Content-Type', 'text/plain');

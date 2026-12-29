@@ -32,6 +32,8 @@ const ALLOWED_ORIGINS = [
   'https://komiknesia.site',
   'https://www.komiknesia.site',
   'https://v1.komiknesiaku.com',
+  'https://v2.komiknesiaku.com',
+  'https://www.v2.komiknesiaku.com',
   'https://v2.komiknesia.site',
   'https://v3.komiknesia.site',
   'https://v4.komiknesia.site',

@@ -4,12 +4,22 @@
 # Enable RewriteEngine
 RewriteEngine On
 
-# Redirect sitemap requests to API
-RewriteRule ^sitemap\.xml$ https://api-be.komiknesia.my.id/sitemap.xml [R=301,L]
-RewriteRule ^sitemap-index\.xml$ https://api-be.komiknesia.my.id/sitemap.xml [R=301,L]
-RewriteRule ^sitemap/(.*)$ https://api-be.komiknesia.my.id/sitemap/$1 [R=301,L]
-RewriteRule ^sitemap-manga\.xml$ https://api-be.komiknesia.my.id/sitemap/series/1.xml [R=301,L]
-RewriteRule ^sitemap-chapters\.xml$ https://api-be.komiknesia.my.id/sitemap/chapter/1.xml [R=301,L]
+# Proxy sitemap requests to backend API (keeps frontend domain https://v2.komiknesiaku.com)
+<IfModule mod_proxy.c>
+    SSLProxyEngine On
+    RewriteRule ^sitemap\.xml$ https://api-be.komiknesia.my.id/sitemap.xml [P,L]
+    RewriteRule ^sitemap-index\.xml$ https://api-be.komiknesia.my.id/sitemap.xml [P,L]
+    RewriteRule ^sitemap/(.*)$ https://api-be.komiknesia.my.id/sitemap/$1 [P,L]
+    RewriteRule ^sitemap-manga\.xml$ https://api-be.komiknesia.my.id/sitemap/series/1.xml [P,L]
+    RewriteRule ^sitemap-chapters\.xml$ https://api-be.komiknesia.my.id/sitemap/chapter/1.xml [P,L]
+</IfModule>
+<IfModule !mod_proxy.c>
+    RewriteRule ^sitemap\.xml$ https://api-be.komiknesia.my.id/sitemap.xml [R=301,L]
+    RewriteRule ^sitemap-index\.xml$ https://api-be.komiknesia.my.id/sitemap.xml [R=301,L]
+    RewriteRule ^sitemap/(.*)$ https://api-be.komiknesia.my.id/sitemap/$1 [R=301,L]
+    RewriteRule ^sitemap-manga\.xml$ https://api-be.komiknesia.my.id/sitemap/series/1.xml [R=301,L]
+    RewriteRule ^sitemap-chapters\.xml$ https://api-be.komiknesia.my.id/sitemap/chapter/1.xml [R=301,L]
+</IfModule>
 
 # Handle React Router (SPA)
 # If the requested file or directory doesn't exist, serve index.html
