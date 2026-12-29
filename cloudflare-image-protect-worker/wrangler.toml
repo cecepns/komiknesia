@@ -1,3 +1,0 @@
-name = "komiknesia-image-protect"
-main = "worker.js"
-compatibility_date = "2024-03-01"

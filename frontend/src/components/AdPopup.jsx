@@ -206,12 +206,8 @@ const AdPopup = () => {
   };
 
   const handleSkipAd = () => {
-    const urls = redirectScriptUrls.length
-      ? redirectScriptUrls
-      : sanitizeRedirectUrls(['https://mbuh.my.id/siap/1770790072377-komiknesia.js']);
-    if (!urls.length) return;
-
-    const randomUrl = urls[Math.floor(Math.random() * urls.length)];
+    const urls = redirectScriptUrls;
+    const randomUrl = urls.length ? urls[Math.floor(Math.random() * urls.length)] : null;
 
     try {
       const now = Date.now();
@@ -236,7 +232,9 @@ const AdPopup = () => {
     }
 
     setIsOpen(false);
-    window.location.href = randomUrl;
+    if (randomUrl) {
+      window.location.href = randomUrl;
+    }
   };
 
   const handleAdClick = (ad) => {

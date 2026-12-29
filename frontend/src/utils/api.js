@@ -1,13 +1,7 @@
 import { decryptResponseAddress } from './decryptor';
 
-export const API_BASE_URL = 'https://api-be.komiknesia.my.id/api';
-export const API_BASE_URL_WITHOUT_API = 'https://api-be.komiknesia.my.id/';
-
-/** Origin for static files (no trailing slash). Same host as API, path /uploads is served by backend. */
-const STATIC_ORIGIN = API_BASE_URL_WITHOUT_API.replace(/\/+$/, '');
-
-/** CDN Ikiru — butuh header access-code; browser langsung ke host ini dapat promo-ikiru.webp */
-const IKIRU_CDN_HOSTS = new Set(['cdn.itachi.my.id', 'yuucdn.com', 'www.yuucdn.com']);
+export const API_BASE_URL = 'http://localhost:3001/api';
+export const API_BASE_URL_WITHOUT_API = 'http://localhost:3001/';
 
 /**
  * Map legacy /uploads-komiknesia/... to public /uploads/... (Express serves disk folder at /uploads).
@@ -18,32 +12,6 @@ function normalizeUploadsPathname(pathname) {
     return '/uploads/' + pathname.slice('/uploads-komiknesia/'.length);
   }
   return pathname;
-}
-
-function isIkiruCdnUrl(url) {
-  try {
-    const u = new URL(url);
-    return IKIRU_CDN_HOSTS.has(u.hostname.toLowerCase());
-  } catch {
-    return false;
-  }
-}
-
-export function toProxiedImageUrlIfNeeded(imagePath) {
-  if (!imagePath) return imagePath;
-  try {
-    const u = new URL(imagePath);
-    const host = u.hostname.toLowerCase();
-    if (host === 'yuucdn.com' || host === 'www.yuucdn.com') {
-      return `https://proxy.cdnesia.my.id/?url=${encodeURIComponent(imagePath)}`;
-    }
-    if (host === 'cdnap.site' || host === 'www.cdnap.site') {
-      return `${API_BASE_URL}/image-proxy?url=${encodeURIComponent(imagePath)}`;
-    }
-  } catch (e) {
-    /* ignore */
-  }
-  return imagePath;
 }
 
 let currentCdnDomain = 'https://data.cdnesia.my.id';
@@ -74,9 +42,6 @@ export const getImageUrl = (imagePath) => {
   if (path.startsWith('http://') || path.startsWith('https://')) {
     try {
       const u = new URL(path);
-      const proxied = toProxiedImageUrlIfNeeded(u.toString());
-      if (proxied !== u.toString()) return proxied;
-
       const next = normalizeUploadsPathname(u.pathname);
       if (next !== u.pathname) {
         u.pathname = next;
@@ -85,7 +50,7 @@ export const getImageUrl = (imagePath) => {
     } catch {
       /* ignore */
     }
-    return toProxiedImageUrlIfNeeded(path) || path;
+    return path;
   }
 
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
@@ -93,7 +58,7 @@ export const getImageUrl = (imagePath) => {
 
   // If path is for local /uploads (user avatars, stickers uploaded to server disk)
   if (normalizedPath.startsWith('/uploads/')) {
-    return `${STATIC_ORIGIN}${normalizedPath}`;
+    return `${API_BASE_URL_WITHOUT_API.replace(/\/+$/, '')}${normalizedPath}`;
   }
 
   // All other relative assets (komiknesia/..., banners/..., covers/..., etc.) serve from CDN domain
