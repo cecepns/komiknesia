@@ -13,6 +13,7 @@ const isLocalhost =
 const allowedHosts = [
   '02.komiknesia.asia',
   '03.komiknesia.asia',
+  'kingkomik.cloud',
   'id.komiknesia.net',
   'komiknesia.vercel.app',
   'komiknesia.site',

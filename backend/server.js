@@ -65,6 +65,8 @@ const allowedOrigins = [
   'https://v1.komiknesiaku.com',
   'https://v2.komiknesiaku.com',
   'https://www.v2.komiknesiaku.com',
+  'https://kingkomik.cloud',
+  'https://www.kingkomik.cloud',
   'https://v2.komiknesia.site',
   'https://v3.komiknesia.site',
   'https://v4.komiknesia.site',
