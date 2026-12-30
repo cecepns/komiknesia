@@ -1,0 +1,29 @@
+{
+  "routes": [
+    {
+      "src": "/sitemap.xml",
+      "dest": "https://api-be.komiknesia.my.id/sitemap.xml"
+    },
+    {
+      "src": "/sitemap-index.xml",
+      "dest": "https://api-be.komiknesia.my.id/sitemap.xml"
+    },
+    {
+      "src": "/sitemap/(.*)",
+      "dest": "https://api-be.komiknesia.my.id/sitemap/$1"
+    },
+    {
+      "src": "/sitemap-manga.xml",
+      "dest": "https://api-be.komiknesia.my.id/sitemap/series/1.xml"
+    },
+    {
+      "src": "/sitemap-chapters.xml",
+      "dest": "https://api-be.komiknesia.my.id/sitemap/chapter/1.xml"
+    },
+    {
+      "src": "/[^.]+",
+      "dest": "/",
+      "status": 200
+    }
+  ]
+}

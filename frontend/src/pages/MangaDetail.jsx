@@ -457,10 +457,10 @@ const MangaDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-center">
-          <Loader2 className="h-10 w-10 animate-spin text-red-600 mx-auto mb-3" />
-          <p className="text-gray-400 text-sm">Memuat komik...</p>
+      <div className="min-h-screen nb-dot-bg flex items-center justify-center">
+        <div className="nb-card p-8 text-center">
+          <Loader2 className="h-10 w-10 animate-spin text-[#6D4AFF] mx-auto mb-3" />
+          <p className="text-gray-700 font-bold text-sm">Memuat komik...</p>
         </div>
       </div>
     );
@@ -468,12 +468,12 @@ const MangaDetail = () => {
 
   if (error || !manga) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-red-400 mb-4">{error || 'Manga tidak ditemukan'}</p>
+      <div className="min-h-screen nb-dot-bg flex items-center justify-center p-4">
+        <div className="nb-card p-8 text-center max-w-md">
+          <p className="text-red-600 font-bold mb-4">{error || 'Manga tidak ditemukan'}</p>
           <button
             onClick={() => navigate('/')}
-            className="px-6 py-2 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition-colors"
+            className="nb-btn-primary px-6 py-2.5 text-sm"
           >
             Kembali ke Beranda
           </button>
@@ -482,26 +482,26 @@ const MangaDetail = () => {
     );
   }
 
-  const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://komiknesia.com';
+  const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://v2.komiknesiaku.com';
   const pageUrl = `${siteUrl}/komik/${slug}`;
   const mangaShareUrl = pageUrl;
 
   return (
-    <div className="min-h-screen bg-black text-gray-100">
+    <div className="min-h-screen nb-dot-bg text-gray-900">
       <Helmet>
-        <title>{manga?.title ? `${manga.title} Bahasa Indonesia - KomikNesia` : 'KomikNesia'}</title>
-        <meta name="description" content={`Baca ${manga?.title || 'komik'} Bahasa Indonesia di KomikNesia.`} />
+        <title>{manga?.title ? `${manga.title} Bahasa Indonesia - KingKomik` : 'KingKomik'}</title>
+        <meta name="description" content={`Baca ${manga?.title || 'komik'} Bahasa Indonesia di KingKomik.`} />
         <link rel="canonical" href={pageUrl} />
       </Helmet>
 
       {/* Header Navigation */}
-      <header className="bg-black/90 backdrop-blur-md border-b border-white/10 fixed top-0 left-0 right-0 z-50">
+      <header className="bg-white border-b-2 border-gray-900 fixed top-0 left-0 right-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-3.5">
+          <div className="flex justify-between items-center py-3">
             <button
               type="button"
               onClick={() => navigate('/content')}
-              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors text-white"
+              className="nb-btn-white p-2"
               title="Kembali ke daftar komik"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -511,7 +511,7 @@ const MangaDetail = () => {
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors text-white"
+                className="nb-btn-white p-2"
                 title="Beranda"
               >
                 <Home className="h-5 w-5" />
@@ -519,7 +519,7 @@ const MangaDetail = () => {
               <button
                 type="button"
                 onClick={() => navigate('/premium')}
-                className="p-2 rounded-xl bg-amber-600 hover:bg-amber-500 transition-colors text-white shadow-md"
+                className="nb-btn-amber p-2"
                 title="Premium"
               >
                 <Crown className="h-5 w-5" />
@@ -530,10 +530,10 @@ const MangaDetail = () => {
       </header>
 
       {/* Main Container */}
-      <main className="pt-20 pb-24 md:pb-8">
+      <main className="pt-20 pb-24 md:pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-          {/* Top Ads Banner (Paling Atas) */}
+          {/* Top Ads Banner */}
           {chapterTopAds.length > 0 && (
             <div>
               <AdBanner ads={chapterTopAds} layout="grid" columns={2} />
@@ -541,17 +541,10 @@ const MangaDetail = () => {
           )}
 
           {/* 1. HERO BANNER & POSTER CARD */}
-          <div className="relative overflow-hidden rounded-2xl bg-white/[0.04] border border-white/10 p-6 backdrop-blur-md shadow-2xl">
-            <div
-              className="absolute inset-0 scale-125 bg-cover bg-center blur-3xl opacity-20 pointer-events-none"
-              style={{ backgroundImage: `url(${getImageUrl(manga.cover)})` }}
-              aria-hidden
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/80 to-black pointer-events-none" />
-
+          <div className="nb-card p-5 sm:p-6 relative overflow-hidden">
             <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6">
               {/* Poster Image */}
-              <div className="w-40 sm:w-44 aspect-[3/4] shrink-0 overflow-hidden rounded-2xl shadow-2xl border border-white/15">
+              <div className="w-40 sm:w-44 aspect-[3/4] shrink-0 overflow-hidden rounded-2xl border-2 border-gray-900 shadow-nb bg-gray-100">
                 <LazyImage
                   src={getImageUrl(manga.cover)}
                   alt={manga.title}
@@ -563,21 +556,21 @@ const MangaDetail = () => {
               {/* Title & Action Buttons */}
               <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left justify-between h-full">
                 <div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white mb-1.5">
+                  <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
                     {manga.title}
                   </h1>
                   {manga.alternative_name && (
-                    <p className="text-xs sm:text-sm text-gray-400 mb-3 line-clamp-2">
+                    <p className="text-xs sm:text-sm font-medium text-gray-600 mb-3 line-clamp-2">
                       {manga.alternative_name}
                     </p>
                   )}
 
                   {/* Badges */}
                   <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-6">
-                    <span className="px-3 py-1 bg-red-600/30 border border-red-500/40 text-red-300 text-xs font-bold rounded-lg uppercase">
+                    <span className="nb-badge bg-[#CAFF33] text-gray-900 shadow-nb-sm">
                       {manga.content_type || 'MANHWA'}
                     </span>
-                    <span className="px-3 py-1 bg-white/10 border border-white/15 text-gray-300 text-xs font-bold rounded-lg uppercase">
+                    <span className="nb-badge bg-[#FFD43B] text-gray-900 shadow-nb-sm">
                       {manga.status || 'ONGOING'}
                     </span>
                   </div>
@@ -585,14 +578,14 @@ const MangaDetail = () => {
 
                 {/* Main Action Buttons */}
                 <div className="w-full flex flex-col gap-2.5 max-w-md">
-                  <div className="grid grid-cols-2 gap-2 w-full">
+                  <div className="grid grid-cols-2 gap-2.5 w-full">
                     <button
                       type="button"
                       onClick={() => {
                         if (chapters.length > 0) openChapter(navigate, chapters[chapters.length - 1], false);
                       }}
                       disabled={chapters.length === 0}
-                      className="flex items-center justify-center gap-1.5 rounded-xl bg-red-600 px-3 py-3 text-xs font-bold text-white shadow-lg hover:bg-red-700 active:scale-[0.99] disabled:opacity-50 transition-all"
+                      className="nb-btn-primary px-3 py-3 text-xs disabled:opacity-50"
                     >
                       <Play className="h-4 w-4 shrink-0" />
                       FIRST CHAPTER
@@ -603,22 +596,22 @@ const MangaDetail = () => {
                         if (chapters.length > 0) openChapter(navigate, chapters[0], true);
                       }}
                       disabled={chapters.length === 0}
-                      className="flex items-center justify-center gap-1.5 rounded-xl bg-red-600 px-3 py-3 text-xs font-bold text-white shadow-lg hover:bg-red-700 active:scale-[0.99] disabled:opacity-50 transition-all"
+                      className="nb-btn-lime px-3 py-3 text-xs disabled:opacity-50"
                     >
                       <Play className="h-4 w-4 shrink-0" />
                       LAST CHAPTER
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 w-full">
+                  <div className="grid grid-cols-2 gap-2.5 w-full">
                     <button
                       type="button"
                       onClick={() => toggleBookmark()}
                       disabled={bookmarkChecking}
-                      className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition active:scale-[0.99] ${
+                      className={`nb-btn px-4 py-2.5 text-xs ${
                         bookmarked
-                          ? 'bg-violet-600 text-white shadow-md hover:bg-violet-500'
-                          : 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
+                          ? 'bg-[#6D4AFF] text-white'
+                          : 'bg-[#FBF8F1] text-gray-900 hover:bg-[#CAFF33]'
                       }`}
                     >
                       <Bookmark className={`h-4 w-4 ${bookmarked ? 'fill-current' : ''}`} />
@@ -627,7 +620,7 @@ const MangaDetail = () => {
                     <button
                       type="button"
                       onClick={() => openReadlistPicker()}
-                      className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 p-2.5 text-xs font-bold text-white hover:bg-white/20 border border-white/10 transition-all"
+                      className="nb-btn-white p-2.5 text-xs"
                     >
                       <ListChecks className="h-4 w-4" />
                       READLIST
@@ -639,37 +632,37 @@ const MangaDetail = () => {
           </div>
 
           {/* 2. SECTION LINK ATAS: PREMIUM & SHARE KOMIK */}
-          <div className="grid grid-cols-2 gap-2 mb-4 sm:gap-3">
+          <div className="grid grid-cols-2 gap-3 mb-4">
             <button
               type="button"
               onClick={() => navigate('/premium')}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-500/30 bg-black/90 backdrop-blur-md px-3 py-3 shadow-md transition-all hover:scale-[1.02] hover:border-amber-400/50 hover:bg-white/10"
+              className="nb-btn-amber w-full py-3 px-3 text-xs sm:text-sm"
             >
-              <Crown className="h-5 w-5 text-amber-400 fill-amber-400 shrink-0" />
-              <span className="text-xs font-bold text-white sm:text-sm">PREMIUM</span>
+              <Crown className="h-5 w-5 text-gray-900 shrink-0" />
+              <span>PREMIUM</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSharePopupOpen(true)}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-black/90 backdrop-blur-md px-3 py-3 shadow-md transition-all hover:scale-[1.02] hover:border-white/20 hover:bg-white/10"
+              className="nb-btn-white w-full py-3 px-3 text-xs sm:text-sm"
             >
-              <Share2 className="h-5 w-5 text-red-500 shrink-0" />
-              <span className="text-xs font-bold text-white sm:text-sm">SHARE KOMIK</span>
+              <Share2 className="h-5 w-5 text-[#6D4AFF] shrink-0" />
+              <span>SHARE KOMIK</span>
             </button>
           </div>
 
-          {/* 4. DETAIL INFO & REKOMENDASI TAB CARD (TAROH DI BAWAH SHARE KOMIK) */}
-          <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-2xl relative">
+          {/* 4. DETAIL INFO & REKOMENDASI TAB CARD */}
+          <div className="nb-card p-5 sm:p-6 relative">
             {/* Header Tab Switcher */}
-            <div className="flex justify-start gap-2 mb-6 border-b border-white/10 pb-4">
+            <div className="flex justify-start gap-2.5 mb-6 border-b-2 border-gray-900 pb-4">
               <button
                 type="button"
                 onClick={() => setActiveTab('chapters')}
-                className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
+                className={`nb-btn px-5 py-2.5 text-xs sm:text-sm ${
                   activeTab === 'chapters'
-                    ? 'bg-red-600 text-white shadow-md'
-                    : 'bg-white/5 text-gray-400 hover:text-white'
+                    ? 'bg-[#6D4AFF] text-white'
+                    : 'bg-[#FBF8F1] text-gray-900 hover:bg-[#CAFF33]'
                 }`}
               >
                 <BookOpen className="h-4 w-4 inline-block mr-1.5" />
@@ -678,10 +671,10 @@ const MangaDetail = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('rekomendasi')}
-                className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
+                className={`nb-btn px-5 py-2.5 text-xs sm:text-sm ${
                   activeTab === 'rekomendasi'
-                    ? 'bg-red-600 text-white shadow-md'
-                    : 'bg-white/5 text-gray-400 hover:text-white'
+                    ? 'bg-[#6D4AFF] text-white'
+                    : 'bg-[#FBF8F1] text-gray-900 hover:bg-[#CAFF33]'
                 }`}
               >
                 <ThumbsUp className="h-4 w-4 inline-block mr-1.5" />
@@ -689,49 +682,49 @@ const MangaDetail = () => {
               </button>
             </div>
 
-            {/* TAB CONTENT 1: DETAIL INFO (Series Information & Synopsis) */}
+            {/* TAB CONTENT 1: DETAIL INFO */}
             {activeTab === 'chapters' && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-base sm:text-lg font-bold text-white mb-4 flex items-center gap-2">
-                    <span className="text-red-500">ℹ️</span> Series Information
+                  <h2 className="font-display text-base sm:text-lg font-extrabold text-gray-900 mb-4 flex items-center gap-2">
+                    <span className="text-[#6D4AFF]">ℹ️</span> Series Information
                   </h2>
 
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                     {/* Metadata Specs */}
                     <div className="md:col-span-8 space-y-3 text-xs">
                       <div>
-                        <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider">TYPE</span>
-                        <span className="font-semibold text-white">{manga.content_type || 'Manhwa'}</span>
+                        <span className="block text-[10px] uppercase font-extrabold text-gray-500 tracking-wider">TYPE</span>
+                        <span className="font-bold text-gray-900">{manga.content_type || 'Manhwa'}</span>
                       </div>
 
                       <div>
-                        <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider">STATUS</span>
-                        <span className="font-semibold text-white capitalize">{manga.status || 'Ongoing'}</span>
+                        <span className="block text-[10px] uppercase font-extrabold text-gray-500 tracking-wider">STATUS</span>
+                        <span className="font-bold text-gray-900 capitalize">{manga.status || 'Ongoing'}</span>
                       </div>
 
                       {manga.alternative_name && (
                         <div>
-                          <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider">ALTERNATIVE TITLES</span>
-                          <span className="font-medium text-gray-300 line-clamp-2">{manga.alternative_name}</span>
+                          <span className="block text-[10px] uppercase font-extrabold text-gray-500 tracking-wider">ALTERNATIVE TITLES</span>
+                          <span className="font-semibold text-gray-700 line-clamp-2">{manga.alternative_name}</span>
                         </div>
                       )}
 
                       {manga.author && (
                         <div>
-                          <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider">AUTHORS</span>
-                          <span className="font-semibold text-white">{manga.author}</span>
+                          <span className="block text-[10px] uppercase font-extrabold text-gray-500 tracking-wider">AUTHORS</span>
+                          <span className="font-bold text-gray-900">{manga.author}</span>
                         </div>
                       )}
 
                       <div>
-                        <span className="block text-[10px] uppercase font-bold text-gray-500 tracking-wider mb-1.5">GENRES</span>
+                        <span className="block text-[10px] uppercase font-extrabold text-gray-500 tracking-wider mb-1.5">GENRES</span>
                         <div className="flex flex-wrap gap-1.5">
                           {manga.genres?.map((g) => (
                             <span
                               key={g.id}
                               onClick={() => navigate(`/content?genre=${encodeURIComponent(g.name)}`)}
-                              className="px-2.5 py-1 rounded-lg bg-red-600/20 border border-red-500/30 text-red-300 font-bold text-[10px] uppercase cursor-pointer hover:bg-red-600 hover:text-white transition-all"
+                              className="px-2.5 py-1 rounded-lg bg-[#FBF8F1] border-2 border-gray-900 text-gray-900 font-extrabold text-[10px] uppercase cursor-pointer hover:bg-[#CAFF33] transition-all shadow-nb-sm"
                             >
                               {g.name}
                             </span>
@@ -741,17 +734,17 @@ const MangaDetail = () => {
                     </div>
 
                     {/* Rating & Views Box */}
-                    <div className="md:col-span-4 bg-[#121218] border border-white/10 rounded-2xl p-3 sm:p-4 flex items-center justify-center gap-4 text-center shadow-xl w-full">
+                    <div className="md:col-span-4 bg-[#CAFF33] border-2 border-gray-900 rounded-2xl p-4 flex items-center justify-center gap-4 text-center shadow-nb w-full">
                       <div className="flex items-center gap-2">
-                        <Star className="h-5 w-5 fill-amber-400 text-amber-400 shrink-0" />
-                        <span className="text-lg sm:text-xl font-black text-white tabular-nums">
+                        <Star className="h-5 w-5 fill-[#FFD43B] text-gray-900 shrink-0" />
+                        <span className="text-lg sm:text-xl font-black text-gray-900 tabular-nums">
                           {manga.rating ? Number(manga.rating).toFixed(1) : '8.8'}
                         </span>
                       </div>
-                      <div className="h-6 w-px bg-white/15" />
+                      <div className="h-6 w-0.5 bg-gray-900/20" />
                       <div className="flex items-center gap-2">
-                        <Eye className="h-5 w-5 text-gray-300 shrink-0" />
-                        <span className="text-base sm:text-lg font-bold text-white tabular-nums">
+                        <Eye className="h-5 w-5 text-gray-900 shrink-0" />
+                        <span className="text-base sm:text-lg font-extrabold text-gray-900 tabular-nums">
                           {(Number(manga.total_views) || 0).toLocaleString('id-ID')}
                         </span>
                       </div>
@@ -760,12 +753,12 @@ const MangaDetail = () => {
                 </div>
 
                 {/* Synopsis Section */}
-                <div className="border-t border-white/10 pt-4">
-                  <h2 className="text-sm font-bold text-white mb-2 flex items-center gap-2">
-                    <span className="text-red-500">≡</span> Synopsis
+                <div className="border-t-2 border-gray-900/15 pt-4">
+                  <h2 className="font-display text-sm font-extrabold text-gray-900 mb-2 flex items-center gap-2">
+                    <span className="text-[#6D4AFF]">≡</span> Synopsis
                   </h2>
                   <div
-                    className={`prose prose-sm max-w-none text-gray-300 leading-relaxed transition-all duration-300 ${
+                    className={`prose prose-sm max-w-none text-gray-700 font-medium leading-relaxed transition-all duration-300 ${
                       synopsisExpanded ? '' : 'line-clamp-3'
                     }`}
                     dangerouslySetInnerHTML={{ __html: manga.sinopsis || 'Tidak ada sinopsis tersedia.' }}
@@ -774,7 +767,7 @@ const MangaDetail = () => {
                     <button
                       type="button"
                       onClick={() => setSynopsisExpanded(!synopsisExpanded)}
-                      className="mt-2 text-xs font-bold text-red-500 hover:text-red-400 flex items-center gap-1"
+                      className="mt-2 text-xs font-extrabold text-[#6D4AFF] hover:underline flex items-center gap-1"
                     >
                       {synopsisExpanded ? 'SHOW LESS ▲' : 'SHOW MORE ▼'}
                     </button>
@@ -787,26 +780,26 @@ const MangaDetail = () => {
             {activeTab === 'rekomendasi' && (
               <div className="py-2">
                 <div className="mb-6">
-                  <h2 className="text-lg font-extrabold text-white">Mirip dengan series ini</h2>
-                  <p className="text-xs text-gray-400 mt-1">Rekomendasi komik seru dengan genre serupa</p>
+                  <h2 className="font-display text-lg font-extrabold text-gray-900">Mirip dengan series ini</h2>
+                  <p className="text-xs font-semibold text-gray-600 mt-1">Rekomendasi komik seru dengan genre serupa</p>
                 </div>
 
                 {recommendedLoading ? (
                   <div className="py-12 text-center">
-                    <Loader2 className="h-8 w-8 animate-spin text-red-600 mx-auto mb-2" />
-                    <p className="text-gray-400 text-xs">Memuat komik rekomendasi...</p>
+                    <Loader2 className="h-8 w-8 animate-spin text-[#6D4AFF] mx-auto mb-2" />
+                    <p className="text-gray-600 font-bold text-xs">Memuat komik rekomendasi...</p>
                   </div>
                 ) : recommendedManga.length === 0 ? (
-                  <p className="text-gray-400 text-sm">Tidak ada rekomendasi komik lain saat ini.</p>
+                  <p className="text-gray-600 font-semibold text-sm">Tidak ada rekomendasi komik lain saat ini.</p>
                 ) : (
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 sm:gap-4">
                     {recommendedManga.map((rec) => (
                       <div
                         key={rec.id}
                         onClick={() => navigate(`/komik/${rec.slug}`)}
-                        className="bg-white/[0.06] border border-white/10 rounded-xl overflow-hidden cursor-pointer group shadow-md hover:shadow-xl transition-all flex flex-col justify-between"
+                        className="nb-card nb-card-hover overflow-hidden cursor-pointer group flex flex-col justify-between"
                       >
-                        <div className="relative aspect-[3/4] overflow-hidden">
+                        <div className="relative aspect-[3/4] overflow-hidden border-b-2 border-gray-900 bg-gray-100">
                           <LazyImage
                             src={getImageUrl(rec.cover)}
                             alt={rec.title}
@@ -815,7 +808,7 @@ const MangaDetail = () => {
                           />
                         </div>
                         <div className="p-3">
-                          <h3 className="text-xs font-bold text-white line-clamp-2 group-hover:text-red-400 transition-colors">
+                          <h3 className="font-display text-xs font-bold text-gray-900 line-clamp-2 group-hover:text-[#6D4AFF] transition-colors">
                             {rec.title}
                           </h3>
                         </div>
@@ -836,9 +829,9 @@ const MangaDetail = () => {
             )}
 
             {/* List Chapter Header, Search Bar & Sort Toggle */}
-            <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/[0.04] border border-white/10 p-4 rounded-2xl backdrop-blur-md">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-red-500" />
+            <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 nb-card p-4">
+              <h2 className="font-display text-lg font-extrabold text-gray-900 flex items-center gap-2">
+                <BookOpen className="h-5 w-5 text-[#6D4AFF]" />
                 List Chapter ({chapters.length})
               </h2>
 
@@ -849,14 +842,14 @@ const MangaDetail = () => {
                     placeholder="Cari Chapter Ex: 99..."
                     value={searchChapter}
                     onChange={(e) => setSearchChapter(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 border border-white/10 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white/5 text-gray-100 placeholder:text-gray-500 text-xs"
+                    className="w-full pl-9 pr-4 py-2 border-2 border-gray-900 rounded-xl bg-[#FBF8F1] focus:bg-white text-gray-900 placeholder:text-gray-500 text-xs font-semibold focus:outline-none"
                   />
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-900" />
                 </div>
 
                 <button
                   onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
-                  className="p-2.5 bg-white/5 border border-white/10 text-white rounded-xl hover:bg-white/10 transition-all"
+                  className="nb-btn-white p-2.5"
                   title={sortOrder === 'asc' ? 'Urut dari Chapter 1' : 'Urut dari Chapter Terakhir'}
                 >
                   {sortOrder === 'asc' ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
@@ -876,39 +869,35 @@ const MangaDetail = () => {
                   <div
                     key={chapter.id}
                     onClick={() => openChapter(navigate, chapter, isLatest)}
-                    className={`rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer flex items-center justify-between gap-3 p-3 border transition-colors ${
-                      chapterLocked
-                        ? 'border-amber-500/30'
-                        : isRead
-                        ? 'border-white/5 hover:border-white/10'
-                        : 'border-white/10 hover:border-red-500/50'
-                    } ${isRead ? 'bg-[#05060a]/90 opacity-70' : 'bg-[#0a0a0e]'}`}
+                    className={`rounded-xl border-2 border-gray-900 shadow-nb-sm hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-nb transition-all duration-150 overflow-hidden group cursor-pointer flex items-center justify-between gap-3 p-3 ${
+                      isRead ? 'bg-gray-100 opacity-75' : 'bg-white hover:bg-[#CAFF33]/25'
+                    }`}
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-3">
-                      <div className="relative aspect-[3/4] w-12 shrink-0 overflow-hidden rounded-lg bg-gray-950 border border-white/10">
+                      <div className="relative aspect-[3/4] w-12 shrink-0 overflow-hidden rounded-lg bg-gray-100 border-2 border-gray-900">
                         <LazyImage
                           src={thumbUrl}
                           alt={chapter.title}
-                          className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${isRead ? 'opacity-50' : ''}`}
+                          className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${isRead ? 'opacity-60' : ''}`}
                           wrapperClassName="h-full w-full"
                         />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h3 className={`mb-1 flex items-center gap-1.5 text-sm sm:text-base transition-colors ${isRead ? 'text-gray-500 font-medium' : 'text-white font-extrabold'}`}>
+                        <h3 className={`mb-0.5 flex items-center gap-1.5 text-sm sm:text-base transition-colors ${isRead ? 'text-gray-500 font-semibold' : 'text-gray-900 font-extrabold group-hover:text-[#6D4AFF]'}`}>
                           <span className="min-w-0 truncate">{chapter.title}</span>
-                          {chapterLocked && <Lock className="h-3.5 w-3.5 text-amber-400" />}
+                          {chapterLocked && <Lock className="h-3.5 w-3.5 text-amber-600" />}
                         </h3>
-                        <p className="text-xs text-gray-400 mb-1">
+                        <p className="text-xs font-medium text-gray-500 mb-1">
                           {formatTimeAgo(chapter.uploadedAt)}
                         </p>
-                        <div className="flex items-center gap-3 text-xs text-gray-400 flex-wrap">
-                          <span className="inline-flex items-center gap-1 text-[11px] text-gray-400">
-                            <Eye className="h-3.5 w-3.5 text-gray-400" />
+                        <div className="flex items-center gap-3 text-xs flex-wrap">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600">
+                            <Eye className="h-3.5 w-3.5 text-gray-600" />
                             <span>{(Number(chapter.views ?? chapter.view_count) || 0).toLocaleString('id-ID')} lihat</span>
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] text-amber-400 font-medium">
-                            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                          <span className="inline-flex items-center gap-1 text-[11px] text-[#6D4AFF] font-bold">
+                            <Sparkles className="h-3.5 w-3.5 text-[#6D4AFF]" />
                             <span>{(Number(chapter.reaction_count ?? chapter.reactionCount ?? chapter.likes ?? chapter.votes) || 0).toLocaleString('id-ID')} reaksi</span>
                           </span>
                         </div>
@@ -917,7 +906,7 @@ const MangaDetail = () => {
 
                     <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                       {isLatest && (
-                        <span className="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                        <span className="nb-badge bg-[#CAFF33] text-gray-900 shadow-nb-sm">
                           NEW
                         </span>
                       )}
@@ -926,7 +915,7 @@ const MangaDetail = () => {
                         type="button"
                         onClick={(e) => handleDownloadChapterPdf(chapter, e)}
                         disabled={downloadingChapterSlug === chapter.slug}
-                        className="flex items-center gap-1.5 rounded-xl px-3 py-2 bg-amber-500/20 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all font-bold text-xs disabled:opacity-50"
+                        className="nb-btn-amber px-3 py-2 text-xs disabled:opacity-50"
                         title="DOWNLOAD PDF (VIP)"
                       >
                         {downloadingChapterSlug === chapter.slug ? (
@@ -934,7 +923,7 @@ const MangaDetail = () => {
                         ) : (
                           <Download className="h-4 w-4" />
                         )}
-                        <span className="hidden sm:inline">DOWNLOAD PDF</span>
+                        <span className="hidden sm:inline">PDF</span>
                       </button>
                     </div>
                   </div>
@@ -942,13 +931,13 @@ const MangaDetail = () => {
               })}
             </div>
 
-            {/* Pagination (Max 4-5 buttons + ellipsis + last page) */}
+            {/* Pagination */}
             {filteredChapters.length > 0 && totalPages > 1 && (
               <div className="mt-8 flex justify-center items-center gap-2">
                 <button
                   onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                   disabled={currentPage === 1}
-                  className="p-2 rounded-xl bg-white/5 border border-white/10 text-white disabled:opacity-40"
+                  className="nb-btn-white p-2 disabled:opacity-40"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -956,7 +945,7 @@ const MangaDetail = () => {
                 {getPaginationItems(currentPage, totalPages).map((item) => {
                   if (typeof item === 'string') {
                     return (
-                      <span key={item} className="px-2 text-xs font-bold text-gray-500">
+                      <span key={item} className="px-2 text-xs font-extrabold text-gray-500">
                         ...
                       </span>
                     );
@@ -965,10 +954,10 @@ const MangaDetail = () => {
                     <button
                       key={item}
                       onClick={() => setCurrentPage(item)}
-                      className={`px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all ${
+                      className={`nb-btn px-3.5 py-1.5 text-xs ${
                         currentPage === item
-                          ? 'bg-red-600 text-white shadow-md'
-                          : 'bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10'
+                          ? 'bg-[#6D4AFF] text-white'
+                          : 'bg-white text-gray-900 hover:bg-[#CAFF33]'
                       }`}
                     >
                       {item}
@@ -979,7 +968,7 @@ const MangaDetail = () => {
                 <button
                   onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
                   disabled={currentPage === totalPages}
-                  className="p-2 rounded-xl bg-white/5 border border-white/10 text-white disabled:opacity-40"
+                  className="nb-btn-white p-2 disabled:opacity-40"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

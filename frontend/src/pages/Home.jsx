@@ -9,6 +9,8 @@ import {
   Heart,
   Crown,
   ChevronRight,
+  Zap,
+  BookOpen,
 } from "lucide-react";
 import ProjectSection from "../components/ProjectSection";
 import UpdateSection from "../components/UpdateSection";
@@ -281,8 +283,8 @@ const Home = () => {
   return (
     <div className="pt-5 md:pt-20 pb-4">
       <Helmet>
-        <title>KomikNesia | Baca Komik, Manga, Manhwa, dan Manhua Bahasa Indonesia</title>
-        <meta name="description" content="Baca komik, manga, manhwa, dan manhua bahasa Indonesia gratis di KomikNesia. Update terbaru, kualitas terbaik, dan mudah dibaca di semua perangkat." />
+        <title>KingKomik | Baca Komik, Manga, Manhwa, dan Manhua Bahasa Indonesia</title>
+        <meta name="description" content="Baca komik, manga, manhwa, dan manhua bahasa Indonesia gratis di KingKomik. Update terbaru, kualitas terbaik, dan mudah dibaca di semua perangkat." />
       </Helmet>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Home Top Ads - 6 ads */}
@@ -324,26 +326,82 @@ const Home = () => {
    
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Hero Slider Banner */}
+        {/* Hero Grid: Left Banner Slider + Right KingKomik Info Panel (like Reference Image 2) */}
         <div
-          className="mb-12"
+          className="mb-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
           data-aos="fade-up"
           data-aos-delay="100"
         >
-          <HeroBannerSection banners={heroBanners && heroBanners.length > 0 ? heroBanners : bannerManga} />
+          <div className="lg:col-span-8">
+            <HeroBannerSection banners={heroBanners && heroBanners.length > 0 ? heroBanners : bannerManga} />
+          </div>
+
+          {/* Right Info / Feature Panel */}
+          <div className="lg:col-span-4 nb-card p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-[#FFD43B]/60 pointer-events-none" />
+            <div className="relative">
+              <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-gray-900 bg-[#CAFF33] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-gray-900 mb-3">
+                <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+                Update Komik 24 Jam
+              </div>
+
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-gray-900 leading-tight mb-2">
+                Baca Komik Tanpa Ribet
+              </h1>
+              <p className="text-sm text-gray-600 font-medium mb-4 leading-relaxed">
+                Ribuan judul Manga, Manhwa, dan Manhua bahasa Indonesia siap dibaca gratis setiap hari.
+              </p>
+
+              <div className="space-y-2.5 mb-5">
+                <div className="flex items-start gap-3 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] p-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-gray-900 bg-[#FFD43B] shadow-nb-sm">
+                    <Zap className="h-4 w-4 text-gray-900" strokeWidth={2.5} aria-hidden />
+                  </span>
+                  <div className="text-xs">
+                    <p className="font-extrabold text-gray-900">Update Cepat Tiap Hari</p>
+                    <p className="text-gray-600">Chapter terbaru langsung rilis otomatis.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] p-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-gray-900 bg-[#CAFF33] shadow-nb-sm">
+                    <BookOpen className="h-4 w-4 text-gray-900" strokeWidth={2.5} aria-hidden />
+                  </span>
+                  <div className="text-xs">
+                    <p className="font-extrabold text-gray-900">Koleksi Terlengkap</p>
+                    <p className="text-gray-600">Action, Isekai, Romance, hingga Fantasy.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative grid grid-cols-2 gap-2.5 pt-1">
+              <Link
+                to="/content"
+                className="nb-btn-primary py-2.5 px-3 text-xs sm:text-sm"
+              >
+                Daftar Komik
+              </Link>
+              <Link
+                to="/populer"
+                className="nb-btn-amber py-2.5 px-3 text-xs sm:text-sm"
+              >
+                Komik Populer
+              </Link>
+            </div>
+          </div>
         </div>
 
-        {/* Simple Link Badges Section per Client Feedback */}
+        {/* Simple Link Badges Section */}
         <div
-          className="mx-auto mb-8 grid grid-cols-2 gap-2 max-w-3xl sm:grid-cols-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-3"
+          className="mx-auto mb-10 grid grid-cols-2 gap-2.5 max-w-4xl sm:grid-cols-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-3"
           data-aos="fade-up"
           data-aos-delay="120"
         >
           {quickLinks.map((item) => {
             const isDownloadApp = item.id === 'download_app' || item.icon === 'Download' || item.icon === 'Smartphone' || item.title.toLowerCase().includes('download');
 
-            const btnCls = "inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/90 backdrop-blur-md px-2 py-1.5 shadow-md transition-all hover:scale-105 hover:border-white/20 hover:bg-white/10 md:px-2.5 md:py-1.5";
-            const txtCls = "text-[11px] font-semibold text-white sm:text-xs truncate";
+            const btnCls = "nb-btn-white px-3 py-2 text-xs font-bold text-gray-900 hover:bg-[#CAFF33]";
+            const txtCls = "text-xs font-bold text-gray-900 truncate";
             const iconCls = "";
 
             if (isDownloadApp) {

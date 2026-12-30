@@ -2,19 +2,6 @@ const db = require('../db');
 const { recordMangaViewEvent } = require('../utils/recordMangaViewEvent');
 const { upload } = require('../middlewares/upload'); // used in routes, not here
 const { deleteFile, resolveLocalUploadPath } = require('../utils/files');
-const { uploadFileToS3 } = require('../utils/s3Upload');
-const { deleteUrlFromS3 } = require('../utils/s3Upload');
-const {
-  isIkiruCdnUrl,
-  isYuuCdnUrl,
-  isCdnapUrl,
-  getIkiruCdnFetchHeaders,
-  isPromoIkiruResponse,
-  isYuuCdnPromoResponse,
-  toProxiedImagePathIfNeeded,
-  IKIRU_CDN_PROXY,
-  YUUCDN_PROXY,
-} = require('../utils/ikiruCdnImage');
 const {
   CHAPTER_RELEASED_WHERE,
   parseScheduledReleaseAt,
@@ -312,7 +299,7 @@ const showBySlug = async (req, res) => {
         );
 
         const responseData = {
-          images: images.map((img) => toProxiedImagePathIfNeeded(img.image_path, req)),
+          images: images.map((img) => img.image_path),
           content: {
             id: chapter.manga_id,
             title: chapter.manga_title,
@@ -320,7 +307,7 @@ const showBySlug = async (req, res) => {
             alternative_name: null,
             author: chapter.manga_author || 'Unknown',
             sinopsis: chapter.manga_sinopsis || null,
-            cover: toProxiedImagePathIfNeeded(chapter.manga_cover || null, req),
+            cover: chapter.manga_cover || null,
             content_type: chapter.content_type || 'comic',
             country_id: chapter.country_id || null,
             color: !!chapter.color,
@@ -443,12 +430,7 @@ const create = async (req, res) => {
     const { title, chapter_number } = req.body;
     let cover = null;
     if (req.file) {
-      const ext = path.extname(req.file.originalname || req.file.filename || '') || '.webp';
-      const key = `komiknesia/chapters/${mangaId}/cover-${Date.now()}${ext}`;
-      cover = await uploadFileToS3(key, req.file.path, req.file.mimetype);
-      try {
-        fs.unlinkSync(req.file.path);
-      } catch { }
+      cover = `/uploads/${req.file.filename}`;
     }
 
     const [mangaRows] = await db.execute('SELECT slug FROM manga WHERE id = ?', [mangaId]);
@@ -503,14 +485,8 @@ const update = async (req, res) => {
     params.push(parsedSchedule);
 
     if (req.file) {
-      const ext = path.extname(req.file.originalname || req.file.filename || '') || '.webp';
-      const key = `komiknesia/chapters/${chapterRows[0].manga_id}/cover-${Date.now()}${ext}`;
-      const url = await uploadFileToS3(key, req.file.path, req.file.mimetype);
       query += ', cover = ?';
-      params.push(url);
-      try {
-        fs.unlinkSync(req.file.path);
-      } catch { }
+      params.push(`/uploads/${req.file.filename}`);
     } else if (remove_cover === 'true' || remove_cover === true) {
       query += ', cover = NULL';
     }
@@ -552,11 +528,6 @@ const destroy = async (req, res) => {
 
     if (mangaRows.length > 0 && mangaRows[0].is_input_manual) {
       deleteFile(chapter.cover);
-      try {
-        await deleteUrlFromS3(chapter.cover);
-      } catch (e) {
-        console.warn('Failed deleting chapter cover from S3:', e.message);
-      }
 
       const [images] = await db.execute(
         'SELECT image_path FROM chapter_images WHERE chapter_id = ?',
@@ -565,11 +536,6 @@ const destroy = async (req, res) => {
 
       for (const image of images) {
         deleteFile(image.image_path);
-        try {
-          await deleteUrlFromS3(image.image_path);
-        } catch (e) {
-          console.warn('Failed deleting chapter image from S3:', e.message);
-        }
       }
     }
 
@@ -592,12 +558,7 @@ const listImages = async (req, res) => {
       [chapterId]
     );
 
-    res.json(
-      images.map((img) => ({
-        ...img,
-        image_path: toProxiedImagePathIfNeeded(img.image_path, req),
-      }))
-    );
+    res.json(images);
   } catch (error) {
     console.error('Error fetching chapter images:', error);
     res.status(500).json({ error: 'Internal server error' });
@@ -619,14 +580,8 @@ const uploadImages = async (req, res) => {
 
     const startPageNumber = maxPage[0].max_page + 1;
 
-    // Upload to S3 first, then insert URLs
     const insertPromises = req.files.map(async (file, index) => {
-      const ext = path.extname(file.originalname || file.filename || '') || '.webp';
-      const key = `komiknesia/chapters/${chapterId}/pages/${startPageNumber + index}-${Date.now()}${ext}`;
-      const url = await uploadFileToS3(key, file.path, file.mimetype);
-      try {
-        fs.unlinkSync(file.path);
-      } catch { }
+      const url = `/uploads/${file.filename}`;
       return db.execute(
         'INSERT INTO chapter_images (chapter_id, image_path, page_number) VALUES (?, ?, ?)',
         [chapterId, url, startPageNumber + index]
@@ -667,11 +622,6 @@ const deleteImage = async (req, res) => {
 
     if (mangaRows.length > 0 && mangaRows[0].is_input_manual) {
       deleteFile(imagePath);
-      try {
-        await deleteUrlFromS3(imagePath);
-      } catch (e) {
-        console.warn('Failed deleting chapter image from S3:', e.message);
-      }
     }
 
     await db.execute('DELETE FROM chapter_images WHERE id = ?', [imageId]);

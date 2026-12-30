@@ -89,37 +89,37 @@ const Populer = () => {
   }, [fetchPopularManga]);
 
   return (
-    <div className="min-h-screen pb-20 pt-1 bg-black text-gray-100 dark:bg-black dark:text-gray-100">
+    <div className="min-h-screen pb-20 pt-4 text-gray-900">
       <Helmet>
-        <title>Populer - Komiknesia</title>
-        <meta name="description" content="Komik Populer Manhwa, Manga, dan Manhua di Komiknesia." />
+        <title>Populer - KingKomik</title>
+        <meta name="description" content="Komik Populer Manhwa, Manga, dan Manhua di KingKomik." />
       </Helmet>
 
-      <div className="container mx-auto px-4 max-w-7xl pt-4 lg:pt-10">
+      <div className="container mx-auto px-4 max-w-7xl pt-2 lg:pt-6">
         {/* Top Ads */}
         {popularTopAds && popularTopAds.length > 0 && (
-          <div className="mb-2">
+          <div className="mb-4">
             <AdBanner ads={popularTopAds} layout="grid" columns={2} />
           </div>
         )}
 
         {/* Title */}
-        <div className="mb-3 flex items-center space-x-3">
-          <div className="bg-gradient-to-r from-red-600 to-rose-500 p-2.5 rounded-xl shadow-lg shadow-red-500/20">
-            <Flame className="h-6 w-6 text-white" />
+        <div className="mb-6 flex items-center space-x-3 rounded-2xl border-2 border-gray-900 bg-white p-4 shadow-nb">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-gray-900 bg-[#FFD43B] shadow-nb-sm">
+            <Flame className="h-6 w-6 text-gray-900" />
           </div>
           <div>
-            <h1 className="text-2xl font-extrabold text-gray-900 dark:text-gray-100 sm:text-3xl">
-              Komik Populer
+            <h1 className="font-display text-2xl font-extrabold text-gray-900 sm:text-3xl">
+              KOMIK POPULER
             </h1>
-            <p className="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">
+            <p className="text-xs font-medium text-gray-600 sm:text-sm">
               Top 100 komik terbanyak dibaca disortir per kategori
             </p>
           </div>
         </div>
 
-        {/* Category Tabs (Red Theme UI) */}
-        <div className="mb-6 flex items-center justify-start gap-2 border-b border-gray-200 pb-3 dark:border-white/10">
+        {/* Category Tabs */}
+        <div className="mb-6 flex items-center justify-start gap-2.5 pb-2">
           {[
             { id: "manhwa", label: "Manhwa" },
             { id: "manga", label: "Manga" },
@@ -131,10 +131,11 @@ const Populer = () => {
                 key={id}
                 type="button"
                 onClick={() => setType(id)}
-                className={`rounded-xl border transition-all duration-200 px-4 py-2.5 text-xs font-bold sm:text-sm ${isActive
-                  ? "border-red-500/50 bg-red-600 text-white shadow-md dark:border-red-400/40 dark:bg-red-600 dark:text-white"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-gray-100 dark:border-white/10 dark:bg-black dark:text-gray-200 hover:dark:bg-white/5"
-                  }`}
+                className={`nb-btn px-5 py-2 text-xs sm:text-sm ${
+                  isActive
+                    ? "bg-[#6D4AFF] text-white"
+                    : "bg-white text-gray-900 hover:bg-[#CAFF33]"
+                }`}
               >
                 {label}
               </button>

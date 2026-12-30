@@ -1,8 +1,6 @@
 const db = require('../db');
 const { generateSlug } = require('../utils/slug');
 const { deleteFile } = require('../utils/files');
-const { uploadFileToS3 } = require('../utils/s3Upload');
-const { deleteUrlFromS3 } = require('../utils/s3Upload');
 const { parseScheduledReleaseAt, refreshMangaChapterActivity } = require('../utils/chapterRelease');
 const { invalidateContentsCaches } = require('./ContentsController');
 const fs = require('fs');
@@ -149,12 +147,7 @@ const createChapter = async (req, res) => {
     const { title, chapter_number, scheduled_release_at, release_mode } = req.body;
     let cover = null;
     if (req.file) {
-      const ext = path.extname(req.file.originalname || req.file.filename || '') || '.webp';
-      const key = `komiknesia/chapters/${mangaId}/cover-${Date.now()}${ext}`;
-      cover = await uploadFileToS3(key, req.file.path, req.file.mimetype);
-      try {
-        fs.unlinkSync(req.file.path);
-      } catch { }
+      cover = `/uploads/${req.file.filename}`;
     }
 
     const wantsScheduled = release_mode === 'scheduled';
@@ -277,23 +270,11 @@ const store = async (req, res) => {
     let cover_background = null;
 
     if (req.files?.thumbnail && req.files.thumbnail[0]) {
-      const f = req.files.thumbnail[0];
-      const ext = path.extname(f.originalname || f.filename || '') || '.webp';
-      const key = `komiknesia/manga/${slug}/thumbnail-${Date.now()}${ext}`;
-      thumbnail = await uploadFileToS3(key, f.path, f.mimetype);
-      try {
-        fs.unlinkSync(f.path);
-      } catch {}
+      thumbnail = `/uploads/${req.files.thumbnail[0].filename}`;
     }
 
     if (req.files?.cover_background && req.files.cover_background[0]) {
-      const f = req.files.cover_background[0];
-      const ext = path.extname(f.originalname || f.filename || '') || '.webp';
-      const key = `komiknesia/manga/${slug}/cover-bg-${Date.now()}${ext}`;
-      cover_background = await uploadFileToS3(key, f.path, f.mimetype);
-      try {
-        fs.unlinkSync(f.path);
-      } catch {}
+      cover_background = `/uploads/${req.files.cover_background[0].filename}`;
     }
 
     if (!thumbnail) {
@@ -401,27 +382,13 @@ const update = async (req, res) => {
     ];
 
     if (req.files?.thumbnail && req.files.thumbnail[0]) {
-      const f = req.files.thumbnail[0];
-      const ext = path.extname(f.originalname || f.filename || '') || '.webp';
-      const key = `komiknesia/manga/${slug}/thumbnail-${Date.now()}${ext}`;
-      const url = await uploadFileToS3(key, f.path, f.mimetype);
       query += ', thumbnail = ?';
-      params.push(url);
-      try {
-        fs.unlinkSync(f.path);
-      } catch {}
+      params.push(`/uploads/${req.files.thumbnail[0].filename}`);
     }
 
     if (req.files?.cover_background && req.files.cover_background[0]) {
-      const f = req.files.cover_background[0];
-      const ext = path.extname(f.originalname || f.filename || '') || '.webp';
-      const key = `komiknesia/manga/${slug}/cover-bg-${Date.now()}${ext}`;
-      const url = await uploadFileToS3(key, f.path, f.mimetype);
       query += ', cover_background = ?';
-      params.push(url);
-      try {
-        fs.unlinkSync(f.path);
-      } catch {}
+      params.push(`/uploads/${req.files.cover_background[0].filename}`);
     }
 
     query += ' WHERE id = ?';
@@ -462,29 +429,13 @@ const destroy = async (req, res) => {
 
     const manga = mangaRows[0];
 
-    // Best-effort delete for both local uploads and S3 URLs
     deleteFile(manga.thumbnail);
     deleteFile(manga.cover_background);
-    try {
-      await deleteUrlFromS3(manga.thumbnail);
-    } catch (e) {
-      console.warn('Failed deleting manga thumbnail from S3:', e.message);
-    }
-    try {
-      await deleteUrlFromS3(manga.cover_background);
-    } catch (e) {
-      console.warn('Failed deleting manga cover_background from S3:', e.message);
-    }
 
     const [chapters] = await db.execute('SELECT id, cover FROM chapters WHERE manga_id = ?', [id]);
 
     for (const chapter of chapters) {
       deleteFile(chapter.cover);
-      try {
-        await deleteUrlFromS3(chapter.cover);
-      } catch (e) {
-        console.warn('Failed deleting chapter cover from S3:', e.message);
-      }
 
       const [images] = await db.execute('SELECT image_path FROM chapter_images WHERE chapter_id = ?', [
         chapter.id,
@@ -492,11 +443,6 @@ const destroy = async (req, res) => {
 
       for (const image of images) {
         deleteFile(image.image_path);
-        try {
-          await deleteUrlFromS3(image.image_path);
-        } catch (e) {
-          console.warn('Failed deleting chapter image from S3:', e.message);
-        }
       }
     }
 

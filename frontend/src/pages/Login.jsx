@@ -64,29 +64,29 @@ const Login = () => {
     : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
+    <div className="min-h-screen nb-dot-bg flex items-center justify-center p-4">
       <Helmet>
-        <title>Login | KomikNesia</title>
-        <meta name="description" content="Masuk ke panel administrasi KomikNesia untuk mengelola konten dan pengaturan website." />
+        <title>Login | KingKomik</title>
+        <meta name="description" content="Masuk ke KingKomik untuk membaca komik dan mengelola akun." />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-8">
+        <div className="nb-card p-8">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full mb-4">
-              <LogIn className="h-8 w-8 text-primary-600 dark:text-primary-400" />
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#CAFF33] border-2 border-gray-900 rounded-2xl shadow-nb-sm mb-4">
+              <LogIn className="h-8 w-8 text-gray-900" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              Komiknesia Admin
+            <h1 className="font-display text-3xl font-bold text-gray-900 mb-2">
+              KingKomik
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
-              Masuk ke panel administrasi
+            <p className="text-sm font-medium text-gray-600">
+              Masuk ke akun atau panel admin
             </p>
           </div>
 
           {error && (
-            <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            <div className="mb-6 p-4 bg-red-50 border-2 border-red-600 rounded-xl">
+              <p className="text-sm font-bold text-red-700">{error}</p>
             </div>
           )}
 

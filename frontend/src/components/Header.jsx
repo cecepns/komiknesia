@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  Moon,
-  Sun,
   Search,
   X,
   User,
@@ -14,41 +12,30 @@ import {
   FolderOpen,
   Tags,
   Mail,
+  LogIn,
 } from "lucide-react";
-import { useTheme } from "../hooks/useTheme";
-import Logo from "../assets/logo.png";
+import Logo from "../assets/kingkomik-logo.jpg";
 import LazyImage from "./LazyImage";
 import { useAuth } from "../contexts/AuthContext";
+import { apiClient, getImageUrl } from "../utils/api";
 
-/** Tombol header — tema merah tanpa border */
-const contentBtnTrans = "transition-all duration-200";
-
-const contentFilterActive = `rounded-xl ${contentBtnTrans} bg-red-600 text-white shadow-md`;
-const contentFilterInactive = `rounded-xl ${contentBtnTrans} bg-transparent text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5`;
-
-/** Nav desktop — gaya link tanpa border */
-export const headerNavLinkClass = `inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200`;
-
-/** Tema, menu mobile, akun */
-const headerIconButtonClass = `flex items-center justify-center rounded-xl p-2 text-sm font-semibold transition-all duration-200 bg-transparent text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/10`;
-
-const mobileAccountButtonClass = `w-full flex items-center justify-center rounded-xl px-4 py-3 text-sm font-bold transition-all duration-200 bg-red-600 text-white shadow-md hover:bg-red-700`;
+const headerIconButtonClass =
+  "flex items-center justify-center rounded-xl p-2 text-sm font-bold border-2 border-gray-900 bg-white text-gray-900 shadow-nb-sm hover:bg-[#CAFF33] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-nb active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all duration-150";
 
 const mobileSideNavItems = [
-  { path: "/", label: "Home", icon: Home },
-  { path: "/premium", label: "Premium", icon: Crown, accent: true },
+  { path: "/", label: "Beranda", icon: Home },
+  // { path: "/premium", label: "Premium", icon: Crown, accent: true }, // Sementara di-hide
   { path: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { path: "/jadwal", label: "Jadwal", icon: CalendarDays },
   { path: "/library", label: "Library", icon: FolderOpen },
-  { path: "/content", label: "Genre", icon: Tags },
+  { path: "/content", label: "Daftar Komik", icon: Tags },
   { path: "/contact", label: "Kontak", icon: Mail },
 ];
 
 const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { theme } = useTheme();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [showResults, setShowResults] = useState(false);
@@ -85,16 +72,17 @@ const Header = () => {
 
       setIsSearching(true);
       try {
-        const response = await fetch(
-          `https://data.westmanga.me/api/comic?page=1&limit=10&search=${encodeURIComponent(searchQuery)}`,
-        );
-
-        if (response.ok) {
-          const result = await response.json();
-          if (result.status && result.data) {
-            setSearchResults(result.data);
-            setShowResults(true);
-          }
+        const result = await apiClient.getContents({
+          search: searchQuery.trim(),
+          per_page: 8,
+          page: 1,
+        });
+        if (result?.status && Array.isArray(result.data)) {
+          setSearchResults(result.data);
+          setShowResults(true);
+        } else if (Array.isArray(result?.data?.data)) {
+          setSearchResults(result.data.data);
+          setShowResults(true);
         }
       } catch (error) {
         console.error("Error searching manga:", error);
@@ -162,132 +150,123 @@ const Header = () => {
 
   return (
     <>
-      <header className="bg-white dark:bg-primary-950 shadow-md fixed top-0 left-0 right-0 z-50">
+      <header className="bg-white border-b-2 border-gray-900 fixed top-0 left-0 right-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4 gap-4">
+          <div className="flex justify-between items-center py-2.5 gap-3">
             {/* Logo */}
             <div className="flex items-center flex-shrink-0">
-              <img
-                src={Logo}
-                alt="Komiknesia"
-                className="w-44 h-auto cursor-pointer"
+              <button
+                type="button"
                 onClick={() => handleNavigate("/")}
-              />
+                className="flex items-center focus:outline-none"
+                aria-label="KingKomik Beranda"
+              >
+                <img
+                  src={Logo}
+                  alt="KingKomik"
+                  className="h-11 sm:h-12 w-auto object-contain rounded-lg"
+                />
+              </button>
             </div>
 
-            {/* Navigation Links - Hidden on small screens */}
+            {/* Navigation Links - Desktop */}
             <nav className="hidden lg:flex items-center gap-1.5">
               {[
-                { path: "/", label: "Home" },
+                { path: "/", label: "Beranda" },
+                { path: "/content", label: "Daftar Komik" },
+                { path: "/populer", label: "Populer" },
                 { path: "/jadwal", label: "Jadwal" },
-                { path: "/premium", label: "Premium", icon: Crown },
                 { path: "/library", label: "Library" },
-                { path: "/leaderboard", label: "Leaderboard" },
-                { path: "/content", label: "Genre" },
-                { path: "/contact", label: "Kontak" },
+                { path: "/leaderboard", label: "Rank" },
+                // { path: "/premium", label: "Premium", badge: "VIP" }, // Sementara di-hide
               ].map((item) => {
                 const active = isNavActive(item.path);
-                const Icon = item.icon;
                 return (
                   <button
                     key={item.path}
                     type="button"
                     onClick={() => handleNavigate(item.path)}
-                    className={`${headerNavLinkClass} ${
+                    className={`relative inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
                       active
-                        ? "bg-red-600 text-white shadow-md"
-                        : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/10"
-                    } ${Icon ? "gap-1.5" : ""}`}
+                        ? "bg-gray-900 text-white shadow-nb-sm"
+                        : "text-gray-800 hover:bg-[#CAFF33] hover:text-gray-900"
+                    }`}
                   >
-                    {Icon && (
-                      <Icon className="h-4 w-4 shrink-0 text-amber-300 fill-amber-400" aria-hidden />
-                    )}
                     {item.label}
+                    {item.badge && (
+                      <span className="px-1.5 py-0.5 text-[10px] font-extrabold bg-[#CAFF33] text-gray-900 border border-gray-900 rounded-md leading-none">
+                        {item.badge}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </nav>
 
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center gap-2.5">
               {/* Search Bar - Desktop */}
               <div
-                className="hidden lg:block flex-1 max-w-44 relative"
+                className="hidden lg:block w-52 relative"
                 ref={searchDesktopRef}
               >
                 <div className="relative">
                   <input
                     type="text"
-                    placeholder="Cari manga..."
+                    placeholder="Cari komik..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={handleSearchSubmit}
                     onFocus={() =>
                       searchQuery.length >= 2 && setShowResults(true)
                     }
-                    className="w-full pl-10 pr-10 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm"
+                    className="w-full pl-9 pr-8 py-2 border-2 border-gray-900 rounded-xl bg-[#FBF8F1] focus:bg-white focus:outline-none text-gray-900 placeholder:text-gray-500 text-sm font-medium shadow-nb-sm"
                   />
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-900 pointer-events-none" />
                   {searchQuery && (
                     <button
+                      type="button"
                       onClick={clearSearch}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 hover:bg-gray-200 rounded transition-colors"
                     >
-                      <X className="h-4 w-4 text-gray-400" />
+                      <X className="h-3.5 w-3.5 text-gray-700" />
                     </button>
                   )}
                 </div>
 
                 {/* Search Results Dropdown */}
                 {showResults && (
-                  <div className="absolute top-full mt-2 w-full bg-white dark:bg-gray-900 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 max-h-96 overflow-y-auto z-50">
+                  <div className="absolute top-full mt-2 w-80 right-0 bg-white rounded-2xl shadow-nb-lg border-2 border-gray-900 max-h-96 overflow-y-auto z-50">
                     {isSearching ? (
-                      <div className="p-4 text-center text-gray-500 dark:text-gray-400">
-                        Mencari...
+                      <div className="p-4 text-center text-sm font-semibold text-gray-600">
+                        Mencari komik...
                       </div>
                     ) : searchResults.length > 0 ? (
-                      <div className="py-2">
+                      <div className="py-2 divide-y divide-gray-200">
                         {searchResults.map((manga) => (
                           <button
                             key={manga.id}
                             onClick={() => handleMangaClick(manga)}
-                            className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 dark:hover:bg-primary-800 transition-colors text-left"
+                            className="w-full px-3.5 py-2.5 flex items-center gap-3 hover:bg-[#CAFF33]/40 transition-colors text-left"
                           >
-                            {/* Cover Image */}
                             <LazyImage
-                              src={manga.cover}
+                              src={getImageUrl(manga.cover || manga.thumbnail)}
                               alt={manga.title}
-                              className="w-12 h-16 object-cover rounded flex-shrink-0"
-                              wrapperClassName="w-12 h-16 flex-shrink-0"
+                              className="w-11 h-14 object-cover rounded-lg border-2 border-gray-900 flex-shrink-0"
+                              wrapperClassName="w-11 h-14 flex-shrink-0"
                             />
-
-                            {/* Info */}
                             <div className="flex-1 min-w-0">
-                              <h4 className="font-semibold text-gray-900 dark:text-gray-100 text-sm line-clamp-1">
+                              <h4 className="font-bold text-gray-900 text-sm line-clamp-1">
                                 {manga.title}
                               </h4>
-                              <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
-                                {manga.author ||
-                                  manga.alternative_name ||
-                                  "Unknown"}
+                              <p className="text-xs text-gray-600 line-clamp-1">
+                                {manga.content_type || "Komik"} • {manga.status || "Ongoing"}
                               </p>
-                              {manga.genres && manga.genres.length > 0 && (
-                                <div className="flex gap-1 mt-1 flex-wrap">
-                                  {manga.genres.slice(0, 2).map((genre) => (
-                                    <span
-                                      key={genre.id}
-                                      className="text-xs px-2 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded"
-                                    >
-                                      {genre.name}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
                             </div>
                           </button>
                         ))}
                       </div>
                     ) : (
-                      <div className="p-4 text-center text-gray-500 dark:text-gray-400">
+                      <div className="p-4 text-center text-sm font-semibold text-gray-500">
                         Tidak ada hasil ditemukan
                       </div>
                     )}
@@ -295,49 +274,60 @@ const Header = () => {
                 )}
               </div>
 
-              {/* Search Toggle + Account */}
-              <div className="flex items-center gap-3 flex-shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setMobileSearchOpen((prev) => !prev)}
-                  className={headerIconButtonClass}
-                  aria-label="Cari Manga"
-                  title="Cari Manga"
-                >
-                  <Search className="h-5 w-5 text-gray-300" aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavigate("/akun")}
-                  className={`hidden sm:flex ${headerIconButtonClass}`}
-                  aria-label={isAuthenticated ? "Akun Saya" : "Masuk / Daftar"}
-                >
-                  <User className="h-5 w-5" aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen((prev) => !prev)}
-                  className={`lg:hidden ${headerIconButtonClass}`}
-                  aria-label="Toggle menu"
-                >
-                  {mobileMenuOpen ? (
-                    <X className="h-5 w-5" aria-hidden />
-                  ) : (
-                    <Menu className="h-5 w-5" aria-hidden />
-                  )}
-                </button>
-              </div>
+              {/* Mobile Search Toggle */}
+              <button
+                type="button"
+                onClick={() => setMobileSearchOpen((prev) => !prev)}
+                className={`lg:hidden ${headerIconButtonClass}`}
+                aria-label="Cari Komik"
+                title="Cari Komik"
+              >
+                <Search className="h-4 w-4 text-gray-900" aria-hidden />
+              </button>
+
+              {/* Account / Masuk CTA Button */}
+              <button
+                type="button"
+                onClick={() => handleNavigate(isAuthenticated ? "/akun" : "/login")}
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold border-2 border-gray-900 bg-[#6D4AFF] text-white shadow-nb-sm hover:bg-[#5B3DF5] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-nb active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all duration-150"
+              >
+                {isAuthenticated ? (
+                  <>
+                    <User className="h-4 w-4" aria-hidden />
+                    <span className="max-w-[100px] truncate">{user?.username || "Akun"}</span>
+                  </>
+                ) : (
+                  <>
+                    <LogIn className="h-4 w-4" aria-hidden />
+                    <span>Masuk</span>
+                  </>
+                )}
+              </button>
+
+              {/* Mobile Menu Toggle */}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                className={`lg:hidden ${headerIconButtonClass}`}
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? (
+                  <X className="h-5 w-5" aria-hidden />
+                ) : (
+                  <Menu className="h-5 w-5" aria-hidden />
+                )}
+              </button>
             </div>
           </div>
 
-          {/* Search — mobile, hanya tampil saat tombol Search diklik */}
+          {/* Search — mobile */}
           {mobileSearchOpen && (
             <div className="lg:hidden pb-3 relative" ref={searchMobileRef}>
               <div className="flex gap-2 items-stretch">
                 <div className="relative flex-1 min-w-0">
                   <input
                     type="text"
-                    placeholder="Cari manga..."
+                    placeholder="Cari komik..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={handleSearchSubmit}
@@ -345,16 +335,16 @@ const Header = () => {
                       searchQuery.length >= 2 && setShowResults(true)
                     }
                     autoFocus
-                    className="w-full pl-10 pr-10 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm"
+                    className="w-full pl-9 pr-9 py-2 border-2 border-gray-900 rounded-xl bg-[#FBF8F1] focus:bg-white focus:outline-none text-gray-900 text-sm font-medium shadow-nb-sm"
                   />
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-900 pointer-events-none" />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={clearSearch}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-200 rounded transition-colors"
                     >
-                      <X className="h-4 w-4 text-gray-400" />
+                      <X className="h-4 w-4 text-gray-700" />
                     </button>
                   )}
                 </div>
@@ -362,75 +352,78 @@ const Header = () => {
                   type="button"
                   onClick={submitFullSearch}
                   disabled={!searchQuery.trim()}
-                  className="flex-shrink-0 p-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:pointer-events-none text-white font-bold shadow-md transition-colors flex items-center justify-center"
+                  className="flex-shrink-0 px-3.5 rounded-xl border-2 border-gray-900 bg-[#6D4AFF] hover:bg-[#5B3DF5] disabled:opacity-50 text-white font-bold shadow-nb-sm flex items-center justify-center"
                   aria-label="Cari"
                 >
                   <Search className="h-4 w-4" />
                 </button>
               </div>
 
-            {showResults && (
-              <div className="absolute top-full mt-2 w-full bg-white dark:bg-gray-900 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 max-h-96 overflow-y-auto z-50">
-                {isSearching ? (
-                  <div className="p-4 text-center text-gray-500 dark:text-gray-400">
-                    Mencari...
-                  </div>
-                ) : searchResults.length > 0 ? (
-                  <div className="py-2">
-                    {searchResults.map((manga) => (
-                      <button
-                        key={manga.id}
-                        onClick={() => handleMangaClick(manga)}
-                        className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-100 dark:hover:bg-primary-800 transition-colors text-left"
-                      >
-                        <LazyImage
-                          src={manga.cover}
-                          alt={manga.title}
-                          className="w-12 h-16 object-cover rounded flex-shrink-0"
-                          wrapperClassName="w-12 h-16 flex-shrink-0"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-semibold text-gray-900 dark:text-gray-100 text-sm line-clamp-1">
-                            {manga.title}
-                          </h4>
-                          <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
-                            {manga.author ||
-                              manga.alternative_name ||
-                              "Unknown"}
-                          </p>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="p-4 text-center text-gray-500 dark:text-gray-400">
-                    Tidak ada hasil ditemukan
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+              {showResults && (
+                <div className="absolute top-full mt-2 w-full bg-white rounded-2xl shadow-nb-lg border-2 border-gray-900 max-h-96 overflow-y-auto z-50">
+                  {isSearching ? (
+                    <div className="p-4 text-center text-sm font-semibold text-gray-600">
+                      Mencari komik...
+                    </div>
+                  ) : searchResults.length > 0 ? (
+                    <div className="py-2 divide-y divide-gray-200">
+                      {searchResults.map((manga) => (
+                        <button
+                          key={manga.id}
+                          onClick={() => handleMangaClick(manga)}
+                          className="w-full px-3.5 py-2.5 flex items-center gap-3 hover:bg-[#CAFF33]/40 transition-colors text-left"
+                        >
+                          <LazyImage
+                            src={getImageUrl(manga.cover || manga.thumbnail)}
+                            alt={manga.title}
+                            className="w-11 h-14 object-cover rounded-lg border-2 border-gray-900 flex-shrink-0"
+                            wrapperClassName="w-11 h-14 flex-shrink-0"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-bold text-gray-900 text-sm line-clamp-1">
+                              {manga.title}
+                            </h4>
+                            <p className="text-xs text-gray-600 line-clamp-1">
+                              {manga.content_type || "Komik"} • {manga.status || "Ongoing"}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="p-4 text-center text-sm font-semibold text-gray-500">
+                      Tidak ada hasil ditemukan
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </header>
 
-      {/* Mobile side drawer — di luar header agar tidak terjebak stacking context z-50 */}
+      {/* Mobile side drawer */}
       <div className="lg:hidden" aria-hidden={!mobileMenuOpen}>
         <button
           type="button"
           aria-label="Tutup menu"
           onClick={() => setMobileMenuOpen(false)}
-          className={`fixed inset-0 z-[90] bg-black/55 backdrop-blur-[2px] transition-opacity duration-300 ${mobileMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
-            }`}
+          className={`fixed inset-0 z-[90] bg-black/50 backdrop-blur-[2px] transition-opacity duration-300 ${
+            mobileMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
         />
 
         <aside
-          className={`fixed top-0 left-0 z-[100] flex h-full w-[min(19rem,88vw)] flex-col bg-black shadow-2xl transition-transform duration-300 ease-out ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full pointer-events-none"
-            }`}
-          style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "calc(4.5rem + env(safe-area-inset-bottom, 0px))" }}
+          className={`fixed top-0 left-0 z-[100] flex h-full w-[min(19rem,88vw)] flex-col bg-[#FBF8F1] border-r-2 border-gray-900 shadow-nb-lg transition-transform duration-300 ease-out ${
+            mobileMenuOpen ? "translate-x-0" : "-translate-x-full pointer-events-none"
+          }`}
+          style={{
+            paddingTop: "env(safe-area-inset-top)",
+            paddingBottom: "calc(4.5rem + env(safe-area-inset-bottom, 0px))",
+          }}
         >
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
-            <img src={Logo} alt="Komiknesia" className="h-8 w-auto" />
+          <div className="flex items-center justify-between border-b-2 border-gray-900 bg-white px-4 py-3.5">
+            <img src={Logo} alt="KingKomik" className="h-8 w-auto rounded-lg" />
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
@@ -441,9 +434,9 @@ const Header = () => {
             </button>
           </div>
 
-          <nav className="flex-1 overflow-y-auto overscroll-y-contain px-3 py-4 [-webkit-overflow-scrolling:touch]">
-            <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500">
-              Menu
+          <nav className="flex-1 overflow-y-auto px-3 py-4">
+            <p className="mb-2 px-2 text-[11px] font-extrabold uppercase tracking-wider text-gray-500">
+              Menu Utama
             </p>
             <ul className="flex flex-col gap-2">
               {mobileSideNavItems.map((item) => {
@@ -454,16 +447,17 @@ const Header = () => {
                     <button
                       type="button"
                       onClick={() => handleNavigate(item.path)}
-                      className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition-all duration-200 ${
+                      className={`flex w-full items-center gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left text-sm font-bold transition-all duration-150 ${
                         active
-                          ? "bg-red-600 text-white shadow-md font-bold"
-                          : "text-gray-200 hover:bg-white/10"
+                          ? "border-gray-900 bg-[#CAFF33] text-gray-900 shadow-nb-sm"
+                          : "border-transparent text-gray-800 hover:border-gray-900 hover:bg-white"
                       }`}
                     >
                       <Icon
-                        className={`h-5 w-5 shrink-0 ${item.accent ? "text-amber-300 fill-amber-400" : ""
-                          }`}
-                        strokeWidth={active ? 2.25 : 2}
+                        className={`h-5 w-5 shrink-0 ${
+                          item.accent ? "text-[#6D4AFF]" : ""
+                        }`}
+                        strokeWidth={2.25}
                         aria-hidden
                       />
                       {item.label}
@@ -474,13 +468,13 @@ const Header = () => {
             </ul>
           </nav>
 
-          <div className="border-t border-white/10 p-3">
+          <div className="border-t-2 border-gray-900 bg-white p-3">
             <button
               type="button"
-              onClick={() => handleNavigate("/akun")}
-              className={`${mobileAccountButtonClass} gap-2`}
+              onClick={() => handleNavigate(isAuthenticated ? "/akun" : "/login")}
+              className="w-full nb-btn-primary py-3 text-sm"
             >
-              <User className="h-5 w-5 shrink-0" aria-hidden />
+              <User className="h-4 w-4 shrink-0" aria-hidden />
               {isAuthenticated ? "Akun Saya" : "Masuk / Daftar"}
             </button>
           </div>

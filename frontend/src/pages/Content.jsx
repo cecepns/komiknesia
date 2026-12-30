@@ -27,8 +27,7 @@ const projectFilterOptions = [
 
 const sourceOptions = [
   { label: "Semua Source", value: "all" },
-  { label: "Source 1", value: "kiryu" },
-  { label: "Source 2", value: "apkomik" },
+  { label: "Komiku", value: "komiku" },
 ];
 
 const Content = () => {
@@ -379,9 +378,9 @@ const Content = () => {
         <button
           key={i}
           onClick={() => setPage(i)}
-          className={`px-3 md:px-4 py-2 rounded-lg text-sm md:text-base ${currentPage === i
-              ? "bg-red-600 text-white font-bold shadow-md"
-              : "bg-white dark:bg-primary-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-primary-600"
+          className={`px-3.5 py-2 rounded-xl text-sm md:text-base font-bold border-2 border-gray-900 transition-all ${currentPage === i
+              ? "bg-[#6D4AFF] text-white shadow-nb-sm"
+              : "bg-white text-gray-900 hover:bg-[#CAFF33] shadow-nb-sm"
             }`}
         >
           {i}
@@ -458,53 +457,54 @@ const Content = () => {
       </div>
 
       {/* Page Header */}
-      <div className="bg-white dark:bg-transparent border-b border-gray-200 dark:border-white/10 shadow-md dark:shadow-none top-20 z-40">
-        <div className="container mx-auto px-4 py-2 md:py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100">
-                {searchQuery ? (
-                  <>
-                    Hasil Pencarian: {'"'}
-                    {searchQuery}
-                    {'"'}
-                  </>
-                ) : (
-                  "Daftar Komik"
-                )}
-              </h1>
-              {searchQuery && (
-                <button
-                  onClick={clearSearch}
-                  className="mt-2 flex items-center space-x-1 text-sm text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
-                >
-                  <X className="h-4 w-4" />
-                  <span>Hapus pencarian</span>
-                </button>
+      <div className="container mx-auto px-4 pt-3 pb-4">
+        <div className="nb-card px-5 py-4 flex items-center justify-between gap-4">
+          <div className="flex-1 min-w-0">
+            <span className="block text-[11px] font-extrabold uppercase tracking-widest text-gray-500">
+              Katalog KingKomik
+            </span>
+            <h1 className="font-display text-2xl md:text-3xl font-extrabold text-gray-900">
+              {searchQuery ? (
+                <>
+                  Hasil Pencarian: {'"'}
+                  {searchQuery}
+                  {'"'}
+                </>
+              ) : (
+                "Daftar Komik"
               )}
-            </div>
-            <button
-              onClick={clearAllFilters}
-              className="hidden items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white shadow-md transition-all hover:bg-red-700 md:inline-flex"
-            >
-              <X className="h-5 w-5 shrink-0" />
-              <span className="hidden md:inline">Clear All</span>
-            </button>
+            </h1>
+            {searchQuery && (
+              <button
+                onClick={clearSearch}
+                className="mt-2 inline-flex items-center space-x-1 text-xs font-bold text-[#6D4AFF] hover:underline"
+              >
+                <X className="h-4 w-4" />
+                <span>Hapus pencarian</span>
+              </button>
+            )}
           </div>
+          <button
+            onClick={clearAllFilters}
+            className="hidden md:inline-flex nb-btn-amber px-4 py-2 text-sm"
+          >
+            <X className="h-4 w-4 shrink-0" />
+            <span>Clear All</span>
+          </button>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 pb-8 pt-2 md:pt-4">
+      <div className="container mx-auto px-4 pb-8 pt-1">
         {/* Mobile Control Bar (View Mode Toggle & Filter Trigger) */}
-        <div className="lg:hidden mb-2 flex items-center justify-between">
+        <div className="lg:hidden mb-3 flex items-center justify-between">
           {/* View Mode Toggle Pill */}
-          <div className="bg-[#141622] rounded-2xl p-1 flex items-center gap-1 shadow-md">
+          <div className="bg-white border-2 border-gray-900 rounded-2xl p-1 flex items-center gap-1 shadow-nb-sm">
             <button
               type="button"
               onClick={() => setViewMode("grid")}
               className={`p-2 rounded-xl transition-all ${viewMode === "grid"
-                  ? "bg-red-600 text-white shadow-md"
-                  : "text-gray-400 hover:text-white"
+                  ? "bg-[#6D4AFF] text-white border border-gray-900"
+                  : "text-gray-700 hover:bg-[#CAFF33]"
                 }`}
               title="Grid View"
             >
@@ -514,8 +514,8 @@ const Content = () => {
               type="button"
               onClick={() => setViewMode("list")}
               className={`p-2 rounded-xl transition-all ${viewMode === "list"
-                  ? "bg-red-600 text-white shadow-md"
-                  : "text-gray-400 hover:text-white"
+                  ? "bg-[#6D4AFF] text-white border border-gray-900"
+                  : "text-gray-700 hover:bg-[#CAFF33]"
                 }`}
               title="List View"
             >
@@ -527,12 +527,12 @@ const Content = () => {
           <button
             type="button"
             onClick={() => setShowMobileFilterModal(true)}
-            className="relative bg-[#141622] p-3 rounded-2xl text-red-500 hover:text-red-400 transition-colors shadow-md flex items-center justify-center"
+            className="relative nb-btn-white p-3 rounded-2xl"
             title="Filter"
           >
-            <Filter className="h-5 w-5" />
+            <Filter className="h-5 w-5 text-gray-900" />
             {activeFilterCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white shadow-sm ring-2 ring-[#141622]">
+              <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#CAFF33] border-2 border-gray-900 text-[10px] font-extrabold text-gray-900">
                 {activeFilterCount}
               </span>
             )}
@@ -542,20 +542,20 @@ const Content = () => {
         {/* Mobile Bottom Sheet Filter Modal */}
         {showMobileFilterModal && (
           <div
-            className="fixed inset-0 z-[120] flex items-end justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4 lg:hidden"
+            className="fixed inset-0 z-[120] flex items-end justify-center bg-black/55 backdrop-blur-sm p-0 sm:p-4 lg:hidden"
             role="dialog"
             aria-modal="true"
           >
-            <div className="w-full max-w-lg rounded-t-3xl sm:rounded-2xl bg-[#13141f] max-h-[85vh] flex flex-col shadow-2xl text-white overflow-hidden">
+            <div className="w-full max-w-lg rounded-t-3xl sm:rounded-2xl border-2 border-gray-900 bg-white max-h-[85vh] flex flex-col shadow-nb-lg text-gray-900 overflow-hidden">
               {/* Modal Header */}
-              <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-                <h3 className="text-base font-bold tracking-wider uppercase text-white">Filter</h3>
+              <div className="flex items-center justify-between px-5 py-4 border-b-2 border-gray-900 bg-[#CAFF33]">
+                <h3 className="font-display text-base font-extrabold tracking-wider uppercase text-gray-900">Filter</h3>
                 <div className="flex items-center gap-2">
                   {activeFilterCount > 0 && (
                     <button
                       type="button"
                       onClick={clearAllFilters}
-                      className="text-xs font-semibold text-rose-400 hover:text-rose-300 px-2 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20"
+                      className="text-xs font-extrabold text-gray-900 px-2.5 py-1 rounded-lg bg-[#FFD43B] border-2 border-gray-900 shadow-nb-sm"
                     >
                       Reset
                     </button>
@@ -563,7 +563,7 @@ const Content = () => {
                   <button
                     type="button"
                     onClick={() => setShowMobileFilterModal(false)}
-                    className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-1.5 rounded-xl border-2 border-gray-900 bg-white text-gray-900 hover:bg-gray-100 transition-colors"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -571,10 +571,10 @@ const Content = () => {
               </div>
 
               {/* Modal Body */}
-              <div className="overflow-y-auto p-5 space-y-6 flex-1 text-left">
+              <div className="overflow-y-auto p-5 space-y-6 flex-1 text-left bg-[#FBF8F1]">
                 {/* STATUS */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">STATUS</h4>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2.5">STATUS</h4>
                   <div className="flex flex-wrap gap-2">
                     {statusOptions.map((status) => (
                       <button
@@ -582,8 +582,8 @@ const Content = () => {
                         type="button"
                         onClick={() => setStatusFilter(status)}
                         className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${selectedStatus === status
-                            ? 'bg-red-600 text-white shadow-md'
-                            : 'bg-[#1e202e] text-gray-300 hover:bg-[#252839]'
+                            ? 'bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm'
+                            : 'bg-white text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]'
                           }`}
                       >
                         {status}
@@ -594,7 +594,7 @@ const Content = () => {
 
                 {/* TIPE / KATEGORI */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">TIPE / KATEGORI</h4>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2.5">TIPE / KATEGORI</h4>
                   <div className="flex flex-wrap gap-2">
                     {typeOptions.map((type) => (
                       <button
@@ -602,8 +602,8 @@ const Content = () => {
                         type="button"
                         onClick={() => setTypeFilter(type.value)}
                         className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${selectedType === type.value
-                            ? 'bg-red-600 text-white shadow-md'
-                            : 'bg-[#1e202e] text-gray-300 hover:bg-[#252839]'
+                            ? 'bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm'
+                            : 'bg-white text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]'
                           }`}
                       >
                         {type.label}
@@ -614,7 +614,7 @@ const Content = () => {
 
                 {/* PROJECT */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">PROJECT</h4>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2.5">PROJECT</h4>
                   <div className="flex flex-wrap gap-2">
                     {projectFilterOptions.map((opt) => (
                       <button
@@ -622,8 +622,8 @@ const Content = () => {
                         type="button"
                         onClick={() => setProjectFilter(opt.value)}
                         className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${selectedProject === opt.value
-                            ? 'bg-red-600 text-white shadow-md'
-                            : 'bg-[#1e202e] text-gray-300 hover:bg-[#252839]'
+                            ? 'bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm'
+                            : 'bg-white text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]'
                           }`}
                       >
                         {opt.label}
@@ -634,7 +634,7 @@ const Content = () => {
 
                 {/* SOURCE */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">SOURCE</h4>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2.5">SOURCE</h4>
                   <div className="flex flex-wrap gap-2">
                     {sourceOptions.map((opt) => (
                       <button
@@ -642,8 +642,8 @@ const Content = () => {
                         type="button"
                         onClick={() => setSourceFilter(opt.value)}
                         className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${selectedSource === opt.value
-                            ? 'bg-red-600 text-white shadow-md'
-                            : 'bg-[#1e202e] text-gray-300 hover:bg-[#252839]'
+                            ? 'bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm'
+                            : 'bg-white text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]'
                           }`}
                       >
                         {opt.label}
@@ -654,7 +654,7 @@ const Content = () => {
 
                 {/* URUTKAN */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">URUTKAN</h4>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2.5">URUTKAN</h4>
                   <div className="flex flex-wrap gap-2">
                     {orderOptions.map((order) => (
                       <button
@@ -662,8 +662,8 @@ const Content = () => {
                         type="button"
                         onClick={() => setOrderFilter(order)}
                         className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${selectedOrder === order
-                            ? 'bg-red-600 text-white shadow-md'
-                            : 'bg-[#1e202e] text-gray-300 hover:bg-[#252839]'
+                            ? 'bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm'
+                            : 'bg-white text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]'
                           }`}
                       >
                         {order}
@@ -674,7 +674,7 @@ const Content = () => {
 
                 {/* GENRE */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">GENRE</h4>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2.5">GENRE</h4>
                   {genresLoading ? (
                     <p className="text-xs text-gray-500">Memuat genre...</p>
                   ) : (
@@ -687,8 +687,8 @@ const Content = () => {
                             type="button"
                             onClick={() => toggleGenre(genre.id)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${isSelected
-                                ? 'bg-red-600 text-white shadow-md font-bold'
-                                : 'bg-[#1e202e] text-gray-300 hover:bg-[#252839]'
+                                ? 'bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm font-bold'
+                                : 'bg-white text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]'
                               }`}
                           >
                             {genre.name}
@@ -700,12 +700,12 @@ const Content = () => {
                 </div>
               </div>
 
-              {/* Modal Footer (Added extra bottom padding so it sits above BottomNavigation) */}
-              <div className="p-4 pb-20 sm:pb-4 border-t border-white/10 bg-[#141522]">
+              {/* Modal Footer */}
+              <div className="p-4 pb-20 sm:pb-4 border-t-2 border-gray-900 bg-white">
                 <button
                   type="button"
                   onClick={() => setShowMobileFilterModal(false)}
-                  className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold text-sm tracking-wider uppercase rounded-xl transition-all shadow-md"
+                  className="w-full nb-btn-primary py-3 text-sm tracking-wider uppercase"
                 >
                   Terapkan Filter
                 </button>
@@ -717,15 +717,15 @@ const Content = () => {
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Filters Sidebar - Desktop Only */}
           <div className="hidden lg:block lg:w-80">
-            <div className="sticky top-24 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_0_0_#e2e8f0] dark:border-cyan-200/15 dark:bg-primary-900 dark:shadow-[0_6px_0_0_rgba(250,204,21,0.22)]">
+            <div className="sticky top-24 nb-card p-6">
               {/* Clear All button inside header */}
-              <div className="mb-4 flex items-center justify-between">
-                <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+              <div className="mb-5 flex items-center justify-between border-b-2 border-gray-900 pb-3">
+                <h3 className="font-display text-lg font-extrabold text-gray-900">
                   Filter
                 </h3>
                 <button
                   onClick={clearAllFilters}
-                  className="inline-flex items-center justify-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white shadow-md transition-all hover:bg-red-700"
+                  className="nb-btn-amber px-3 py-1.5 text-xs"
                 >
                   Clear All
                 </button>
@@ -742,8 +742,8 @@ const Content = () => {
                       key={status}
                       onClick={() => setStatusFilter(status)}
                       className={`rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 ${selectedStatus === status
-                          ? "bg-red-600 text-white shadow-md"
-                          : "bg-gray-100 dark:bg-primary-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-primary-700"
+                          ? "bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm"
+                          : "bg-[#FBF8F1] text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]"
                         }`}
                     >
                       {status}
@@ -764,8 +764,8 @@ const Content = () => {
                       type="button"
                       onClick={() => setProjectFilter(opt.value)}
                       className={`rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 ${selectedProject === opt.value
-                          ? "bg-red-600 text-white shadow-md"
-                          : "bg-gray-100 dark:bg-primary-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-primary-700"
+                          ? "bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm"
+                          : "bg-[#FBF8F1] text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]"
                         }`}
                     >
                       {opt.label}
@@ -786,8 +786,8 @@ const Content = () => {
                       type="button"
                       onClick={() => setSourceFilter(opt.value)}
                       className={`rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 ${selectedSource === opt.value
-                          ? "bg-red-600 text-white shadow-md"
-                          : "bg-gray-100 dark:bg-primary-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-primary-700"
+                          ? "bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm"
+                          : "bg-[#FBF8F1] text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]"
                         }`}
                     >
                       {opt.label}
@@ -807,8 +807,8 @@ const Content = () => {
                       key={type.value}
                       onClick={() => setTypeFilter(type.value)}
                       className={`rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 ${selectedType === type.value
-                          ? "bg-red-600 text-white shadow-md"
-                          : "bg-gray-100 dark:bg-primary-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-primary-700"
+                          ? "bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm"
+                          : "bg-[#FBF8F1] text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]"
                         }`}
                     >
                       {type.label}
@@ -828,8 +828,8 @@ const Content = () => {
                       key={order}
                       onClick={() => setOrderFilter(order)}
                       className={`rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 ${selectedOrder === order
-                          ? "bg-red-600 text-white shadow-md"
-                          : "bg-gray-100 dark:bg-primary-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-primary-700"
+                          ? "bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm"
+                          : "bg-[#FBF8F1] text-gray-900 border-2 border-gray-900 hover:bg-[#CAFF33]"
                         }`}
                     >
                       {order}
@@ -858,7 +858,7 @@ const Content = () => {
                           type="checkbox"
                           checked={selectedGenres.includes(genre.id)}
                           onChange={() => toggleGenre(genre.id)}
-                          className="w-4 h-4 text-red-600 rounded focus:ring-red-500"
+                          className="w-4 h-4 accent-[#6D4AFF] rounded border-2 border-gray-900"
                         />
                         <span className="text-sm text-gray-700 dark:text-gray-300">
                           {genre.name}
@@ -884,7 +884,7 @@ const Content = () => {
                 <div className="mb-6 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-primary-700 dark:bg-primary-900">
                   <div className="flex flex-wrap gap-2">
                     {searchQuery && (
-                      <span className="inline-flex items-center space-x-2 px-3 py-1 bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 rounded-full text-sm font-semibold border border-red-200 dark:border-red-900/40">
+                      <span className="inline-flex items-center space-x-2 px-3 py-1 bg-[#CAFF33] text-gray-900 rounded-xl text-xs font-extrabold border-2 border-gray-900 shadow-nb-sm">
                         <span>
                           Pencarian: {'"'}
                           {searchQuery}
@@ -892,7 +892,7 @@ const Content = () => {
                         </span>
                         <button
                           onClick={clearSearch}
-                          className="hover:text-red-900 dark:hover:text-red-100"
+                          className="hover:text-[#6D4AFF]"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -903,12 +903,12 @@ const Content = () => {
                       return genre ? (
                         <span
                           key={genreId}
-                          className="inline-flex items-center space-x-2 px-3 py-1 bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 rounded-full text-sm font-semibold border border-red-200 dark:border-red-900/40"
+                          className="inline-flex items-center space-x-2 px-3 py-1 bg-[#CAFF33] text-gray-900 rounded-xl text-xs font-extrabold border-2 border-gray-900 shadow-nb-sm"
                         >
                           <span>{genre.name}</span>
                           <button
                             onClick={() => toggleGenre(genreId)}
-                            className="hover:text-red-900 dark:hover:text-red-100"
+                            className="hover:text-[#6D4AFF]"
                           >
                             <X className="h-4 w-4" />
                           </button>
@@ -1027,8 +1027,8 @@ const Content = () => {
                         <div className="flex-1 flex flex-col justify-between py-0.5 min-w-0">
                           <div>
                             {!!manga.hot && (
-                              <div className="mb-1 inline-block bg-red-500/90 backdrop-blur-sm rounded-full px-2 py-0.5">
-                                <span className="text-white text-[10px] font-bold">HOT</span>
+                              <div className="mb-1 inline-block bg-gray-900 border border-gray-900 rounded-lg px-2 py-0.5">
+                                <span className="text-[#CAFF33] text-[10px] font-extrabold">HOT</span>
                               </div>
                             )}
                             <Link
@@ -1068,44 +1068,34 @@ const Content = () => {
                       <div
                         key={manga.id}
                         onClick={() => navigate(`/komik/${manga.slug}`)}
-                        className="bg-white dark:bg-white/[0.06] dark:border dark:border-white/10 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer"
+                        className="nb-card nb-card-hover overflow-hidden group cursor-pointer flex flex-col"
                       >
                         {/* Cover Image */}
-                        <div className="relative aspect-[3/4] overflow-hidden">
+                        <div className="relative aspect-[3/4] overflow-hidden border-b-2 border-gray-900 bg-gray-100">
                           <LazyImage
                             src={getImageUrl(manga.cover)}
                             alt={manga.title}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             wrapperClassName="w-full h-full"
                           />
-
-                          {/* Rating Badge */}
-                          {/* {manga.rating > 0 && (
-                            <div className="absolute top-2 left-2 h-8 w-8 rounded-full bg-yellow-500/95 text-white shadow-lg backdrop-blur-sm flex items-center justify-center">
-                              <span className="text-[11px] font-bold leading-none">
-                                {Number(manga.rating).toFixed(1)}
-                              </span>
-                            </div>
-                          )} */}
                         </div>
 
                         {/* Info Section */}
-                        <div className="p-3 flex flex-col h-[192px]">
-                          {/* Title */}
+                        <div className="p-3.5 flex flex-col flex-1">
                           {!!manga.hot && (
-                            <div className="mb-1 max-w-fit bg-red-500/90 backdrop-blur-sm rounded-full px-2 py-1">
-                              <span className="text-white text-xs font-bold">
+                            <div className="mb-1.5 max-w-fit bg-gray-900 rounded-lg px-2 py-0.5">
+                              <span className="text-[#CAFF33] text-[10px] font-extrabold uppercase">
                                 HOT
                               </span>
                             </div>
                           )}
-                          <div className="min-h-[2.75rem] md:min-h-[3rem] mb-2 flex items-center">
+                          <div className="min-h-[2.75rem] mb-2 flex items-start">
                             <Link
                               to={`/komik/${manga.slug}`}
                               onClick={(e) => e.stopPropagation()}
                               className="block w-full"
                             >
-                              <h3 className="font-bold text-xs md:text-sm line-clamp-2 text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                              <h3 className="font-display font-bold text-xs md:text-sm line-clamp-2 text-gray-900 group-hover:text-[#6D4AFF] transition-colors">
                                 {manga.title}
                               </h3>
                             </Link>

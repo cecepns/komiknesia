@@ -190,16 +190,20 @@ const PopularSection = () => {
 
   if (loading) {
     return (
-      <div className="mb-12">
-        <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/30 bg-[#12121a] px-5 py-2 shadow-lg">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-tr from-pink-500 to-red-500 text-xs">🔥</span>
-            <span className="text-sm font-bold text-white tracking-wide">Popular Today</span>
+      <div className="mb-10 px-4">
+        <div className="flex justify-center mb-4">
+          <div className="inline-flex items-center gap-2 rounded-2xl border-2 border-gray-900 bg-[#FFD43B] px-5 py-2 shadow-nb">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg border-2 border-gray-900 bg-white text-xs">
+              🔥
+            </span>
+            <span className="font-display text-sm sm:text-base font-extrabold text-gray-900 uppercase tracking-wider">
+              Popular Today
+            </span>
           </div>
         </div>
-        <div className="text-center py-12 bg-gray-900/40 rounded-2xl border border-gray-800 max-w-xl mx-auto">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-red-500 mx-auto"></div>
-          <p className="text-gray-400 mt-4 text-sm">Memuat komik populer hari ini...</p>
+        <div className="nb-card p-10 text-center max-w-xl mx-auto">
+          <div className="animate-spin rounded-full h-10 w-10 border-4 border-gray-900 border-t-[#6D4AFF] mx-auto" />
+          <p className="text-gray-700 font-bold mt-4 text-sm">Memuat komik populer hari ini...</p>
         </div>
       </div>
     );
@@ -211,13 +215,13 @@ const PopularSection = () => {
 
   return (
     <div className="lg:mb-12 relative min-h-[440px] sm:min-h-[490px] md:min-h-[520px]">
-      {/* Centered Pill Header Badge "Popular Today" */}
-      <div className="flex justify-center mb-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/30 bg-[#12121a] px-5 py-2 shadow-lg shadow-pink-950/20 backdrop-blur-md">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-tr from-pink-500 via-rose-500 to-red-500 text-xs shadow-md">
+      {/* Centered Neo-Brutalist Pill Header Badge "Popular Today" */}
+      <div className="flex justify-center mb-4">
+        <div className="inline-flex items-center gap-2 rounded-2xl border-2 border-gray-900 bg-[#FFD43B] px-5 py-2 shadow-nb">
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg border-2 border-gray-900 bg-white text-xs">
             🔥
           </span>
-          <span className="text-sm sm:text-base font-bold text-white tracking-wide">
+          <span className="font-display text-sm sm:text-base font-extrabold text-gray-900 uppercase tracking-wider">
             Popular Today
           </span>
         </div>
@@ -225,21 +229,19 @@ const PopularSection = () => {
 
       {/* Slider Container with Left & Right Arrow Buttons */}
       <div className="relative w-full overflow-hidden">
-        {/* Left Arrow Button */}
         <button
           type="button"
           onClick={handlePrev}
-          className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/80 text-white shadow-2xl border border-white/20 hover:bg-red-600 hover:scale-110 active:scale-95 transition-all"
+          className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 nb-btn-white h-10 w-10 sm:h-12 sm:w-12 rounded-full p-0 hover:bg-[#CAFF33]"
           aria-label="Previous"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
 
-        {/* Right Arrow Button */}
         <button
           type="button"
           onClick={handleNext}
-          className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/80 text-white shadow-2xl border border-white/20 hover:bg-red-600 hover:scale-110 active:scale-95 transition-all"
+          className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 nb-btn-white h-10 w-10 sm:h-12 sm:w-12 rounded-full p-0 hover:bg-[#CAFF33]"
           aria-label="Next"
         >
           <ChevronRight className="h-6 w-6" />
@@ -270,34 +272,34 @@ const PopularSection = () => {
                     scrollToCard(index, true);
                   }
                 }}
-                className={`relative shrink-0 overflow-hidden rounded-2xl bg-[#1e1e26] border transition-all duration-300 flex flex-col justify-between select-none snap-center h-[330px] sm:h-[360px] md:h-[380px] w-[52vw] max-w-[200px] sm:w-[230px] md:w-[260px] lg:w-[280px] ${isActive
-                  ? "-translate-y-3.5 z-10 border-red-500/80 ring-2 ring-red-500/50 shadow-2xl shadow-red-950/60 opacity-100 cursor-pointer"
-                  : "translate-y-0 z-0 opacity-60 hover:opacity-85 border-white/10 cursor-pointer"
-                  }`}
+                className={`relative shrink-0 overflow-hidden rounded-2xl border-2 border-gray-900 transition-all duration-300 flex flex-col justify-between select-none snap-center h-[330px] sm:h-[360px] md:h-[380px] w-[52vw] max-w-[200px] sm:w-[230px] md:w-[260px] lg:w-[280px] cursor-pointer ${
+                  isActive
+                    ? "-translate-y-3.5 z-10 bg-[#CAFF33] shadow-nb-lg opacity-100"
+                    : "translate-y-0 z-0 bg-white shadow-nb opacity-75 hover:opacity-100"
+                }`}
               >
                 {/* Cover */}
-                <div className="relative aspect-[3/4] w-full flex-1 overflow-hidden bg-gray-950">
+                <div className="relative aspect-[3/4] w-full flex-1 overflow-hidden border-b-2 border-gray-900 bg-gray-100">
                   <LazyImage
                     src={getImageUrl(item.cover)}
                     alt={item.title}
                     className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                     wrapperClassName="h-full w-full"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1e1e26] via-transparent to-transparent opacity-60" />
                 </div>
 
                 {/* Card Footer Info */}
-                <div className="p-2.5 sm:p-3.5 lg:p-4 flex flex-col justify-between bg-[#1e1e26] h-[85px] sm:h-[95px] lg:h-[105px] shrink-0">
+                <div className="p-2.5 sm:p-3.5 lg:p-4 flex flex-col justify-between h-[88px] sm:h-[96px] lg:h-[104px] shrink-0">
                   <div>
-                    <h3 className={`font-bold line-clamp-1 leading-snug transition-colors ${isActive ? 'text-white text-xs sm:text-sm md:text-base lg:text-lg' : 'text-gray-300 text-[11px] sm:text-xs lg:text-sm'}`}>
+                    <h3 className="font-display font-bold line-clamp-1 leading-snug text-gray-900 text-xs sm:text-sm md:text-base">
                       {item.title}
                     </h3>
-                    <p className="text-[10px] sm:text-[11px] lg:text-xs text-gray-400 mt-0.5 sm:mt-1">
+                    <p className="text-[11px] sm:text-xs font-semibold text-gray-700 mt-0.5">
                       Chapter {latestCh?.number || "N/A"}
                     </p>
                   </div>
 
-                  <div className="mt-1.5 pt-1.5 border-t border-white/5 flex items-center justify-between">
+                  <div className="mt-1.5 pt-1.5 border-t-2 border-gray-900/15 flex items-center justify-between">
                     <RatingStars rating={item.rating} />
                   </div>
                 </div>

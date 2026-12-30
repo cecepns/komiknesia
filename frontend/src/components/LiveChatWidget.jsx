@@ -95,10 +95,10 @@ function SpoilerBlock({ content }) {
           e.stopPropagation();
           setRevealed(true);
         }}
-        className="my-1.5 inline-flex items-center gap-1.5 rounded-xl bg-red-950/80 border border-red-700/60 px-2.5 py-1 text-xs font-bold text-red-300 hover:bg-red-900 transition-colors cursor-pointer select-none shadow-md"
+        className="my-1.5 inline-flex items-center gap-1.5 rounded-xl bg-[#FFD43B] border-2 border-gray-900 px-2.5 py-1 text-xs font-bold text-gray-900 hover:bg-[#CAFF33] transition-colors cursor-pointer select-none shadow-nb-sm"
         title="Klik untuk membuka spoiler"
       >
-        <EyeOff className="h-3.5 w-3.5 text-red-400 shrink-0" />
+        <EyeOff className="h-3.5 w-3.5 text-gray-900 shrink-0" />
         <span>SPOILER (Klik untuk membuka)</span>
       </span>
     );
@@ -110,10 +110,10 @@ function SpoilerBlock({ content }) {
         e.stopPropagation();
         setRevealed(false);
       }}
-      className="my-1.5 block rounded-xl bg-white/[0.05] border-l-4 border-red-500 p-2.5 text-xs sm:text-sm text-gray-200 cursor-pointer hover:bg-white/[0.08] transition-colors"
+      className="my-1.5 block rounded-xl bg-[#FBF8F1] border-2 border-gray-900 border-l-4 border-l-[#6D4AFF] p-2.5 text-xs sm:text-sm text-gray-900 cursor-pointer hover:bg-gray-100 transition-colors"
       title="Klik untuk menyembunyikan spoiler"
     >
-      <span className="text-[10px] font-extrabold uppercase tracking-wider text-red-400 mb-1 flex items-center gap-1 select-none">
+      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#6D4AFF] mb-1 flex items-center gap-1 select-none">
         <Eye className="h-3 w-3" /> SPOILER (Klik untuk tutup)
       </span>
       <span>{content}</span>
@@ -142,15 +142,15 @@ function parseFormattedText(text, keyPrefix = 'fmt') {
     const key = `${keyPrefix}-${m.index}`;
 
     if (tag === 'b') {
-      elements.push(<strong key={key} className="font-bold text-white">{val}</strong>);
+      elements.push(<strong key={key} className="font-bold text-gray-900">{val}</strong>);
     } else if (tag === 'i') {
       elements.push(<em key={key} className="italic">{val}</em>);
     } else if (tag === 's') {
-      elements.push(<del key={key} className="line-through text-gray-400">{val}</del>);
+      elements.push(<del key={key} className="line-through text-gray-500">{val}</del>);
     } else if (tag === 'img') {
       if (val) {
         elements.push(
-          <div key={key} className="my-1.5 max-w-xs rounded-xl overflow-hidden border border-white/10 bg-black/50 shadow-md">
+          <div key={key} className="my-1.5 max-w-xs rounded-xl overflow-hidden border-2 border-gray-900 bg-[#FBF8F1] shadow-nb-sm">
             <img
               src={getImageUrl(val)}
               alt="Gambar Chat"
@@ -471,7 +471,7 @@ const LiveChatWidget = () => {
       className="fixed right-4 z-[70] bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-5 md:right-5"
     >
       <div
-        className={`absolute bottom-[72px] right-0 w-[min(92vw,380px)] rounded-2xl border border-white/20 bg-gray-950/95 text-white shadow-2xl backdrop-blur-xl overflow-hidden transition-all duration-300 ${
+        className={`absolute bottom-[74px] right-0 w-[min(92vw,380px)] rounded-2xl border-2 border-gray-900 bg-white text-gray-900 shadow-nb-lg overflow-hidden transition-all duration-300 ${
           chatOpen
             ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
             : "opacity-0 translate-y-4 scale-95 pointer-events-none"
@@ -480,39 +480,44 @@ const LiveChatWidget = () => {
         aria-modal="false"
         aria-label="Live chat komunitas"
       >
-        <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
-          <h3 className="font-bold text-lg">CHAT</h3>
+        <div className="px-4 py-3 border-b-2 border-gray-900 bg-[#CAFF33] flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 border border-gray-900 animate-pulse" />
+            <h3 className="font-display font-extrabold text-base uppercase tracking-wide text-gray-900">
+              CHAT ROOM
+            </h3>
+          </div>
           <button
             type="button"
             onClick={() => setChatOpen(false)}
-            className="p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+            className="p-1 rounded-lg border-2 border-gray-900 bg-white text-gray-900 hover:bg-gray-100 transition-colors"
             aria-label="Tutup live chat"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div ref={chatListRef} className="max-h-[360px] overflow-y-auto px-4 py-2 space-y-3">
+        <div ref={chatListRef} className="max-h-[360px] overflow-y-auto px-4 py-2 space-y-3 bg-[#FBF8F1]">
           {chatLoading ? (
-            <div className="py-8 text-center text-sm text-gray-400">Memuat chat...</div>
+            <div className="py-8 text-center text-sm font-semibold text-gray-500">Memuat chat...</div>
           ) : chatMessages.length === 0 ? (
-            <div className="py-8 text-center text-sm text-gray-400">Belum ada chat.</div>
+            <div className="py-8 text-center text-sm font-semibold text-gray-500">Belum ada chat.</div>
           ) : (
             chatMessages.map((msg) => {
               const label = msg.name || msg.username || "User";
               const hasImage = msg.profile_image && !brokenAvatarIds.has(msg.id);
               const vipUser = isVipUser(msg);
               return (
-                <div key={msg.id} className="pb-3 border-b border-white/5 last:border-b-0">
+                <div key={msg.id} className="pb-3 border-b-2 border-gray-900/10 last:border-b-0">
                   <div className="min-w-0 flex-1">
                     {vipUser ? (
                       <div className="mb-2">
                         <div className="mb-1.5 flex justify-end">
-                          <span className="text-[10px] sm:text-xs text-gray-300 tabular-nums">
+                          <span className="text-[10px] sm:text-xs font-semibold text-gray-500 tabular-nums">
                             {formatChatDateTime(msg.created_at)}
                           </span>
                         </div>
-                        <div className="relative h-16 overflow-hidden rounded-xl">
+                        <div className="relative h-16 overflow-hidden rounded-xl border-2 border-gray-900">
                           <img
                             src={vipProfileBanner}
                             alt=""
@@ -520,7 +525,7 @@ const LiveChatWidget = () => {
                             className="h-full w-full object-cover"
                           />
                           <div className="absolute inset-0 flex items-center gap-2.5 px-3">
-                            <div className="h-10 w-10 rounded-full overflow-hidden shrink-0 bg-white">
+                            <div className="h-10 w-10 rounded-full overflow-hidden shrink-0 bg-white border-2 border-gray-900">
                               {hasImage ? (
                                 <img
                                   src={getImageUrl(msg.profile_image)}
@@ -537,7 +542,7 @@ const LiveChatWidget = () => {
                               )}
                             </div>
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-white drop-shadow-sm">
+                              <p className="truncate text-sm font-bold text-white drop-shadow-sm">
                                 {label}
                               </p>
                             </div>
@@ -546,7 +551,7 @@ const LiveChatWidget = () => {
                       </div>
                     ) : (
                       <div className="flex items-start gap-3 pl-1">
-                        <div className="h-10 w-10 rounded-full overflow-hidden shrink-0">
+                        <div className="h-9 w-9 rounded-full overflow-hidden shrink-0 border-2 border-gray-900 bg-white">
                           {hasImage ? (
                             <img
                               src={getImageUrl(msg.profile_image)}
@@ -556,7 +561,7 @@ const LiveChatWidget = () => {
                             />
                           ) : (
                             <div
-                              className={`h-full w-full ${avatarSeed(label)} flex items-center justify-center text-xs font-bold`}
+                              className={`h-full w-full ${avatarSeed(label)} flex items-center justify-center text-xs font-bold text-white`}
                             >
                               {getInitials(msg.name, msg.username)}
                             </div>
@@ -564,15 +569,17 @@ const LiveChatWidget = () => {
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-3">
-                            <p className="font-semibold text-sm truncate">{label}</p>
-                            <span className="text-[10px] sm:text-xs text-gray-400 shrink-0 tabular-nums text-right max-w-[7.5rem] sm:max-w-none leading-tight">
+                            <p className="font-bold text-gray-900 text-sm truncate">{label}</p>
+                            <span className="text-[10px] sm:text-xs font-medium text-gray-500 shrink-0 tabular-nums text-right max-w-[7.5rem] sm:max-w-none leading-tight">
                               {formatChatDateTime(msg.created_at)}
                             </span>
                           </div>
                         </div>
                       </div>
                     )}
-                    {renderChatMessageBody(msg.message)}
+                    <div className="text-gray-800 text-sm mt-1">
+                      {renderChatMessageBody(msg.message)}
+                    </div>
                   </div>
                 </div>
               );
@@ -580,23 +587,23 @@ const LiveChatWidget = () => {
           )}
         </div>
 
-        {chatError && <p className="px-4 py-2 text-xs text-red-400">{chatError}</p>}
+        {chatError && <p className="px-4 py-2 text-xs font-bold text-red-600 bg-red-50 border-t border-gray-900">{chatError}</p>}
 
         {user ? (
-          <form onSubmit={handleSubmitChat} className="px-3 py-3 border-t border-white/10 space-y-2">
+          <form onSubmit={handleSubmitChat} className="px-3 py-3 border-t-2 border-gray-900 bg-white space-y-2">
             {stickerPickerOpen && (
               <div
                 ref={stickerTrayRef}
-                className="rounded-2xl border border-white/15 bg-black/50 p-2"
+                className="rounded-xl border-2 border-gray-900 bg-[#FBF8F1] p-2"
                 role="region"
                 aria-label="Pilih stiker"
               >
-                <p className="px-2 pt-0.5 pb-2 text-xs font-semibold text-gray-400">Stiker</p>
+                <p className="px-2 pt-0.5 pb-2 text-xs font-extrabold uppercase text-gray-600">Stiker</p>
                 <div className="max-h-44 overflow-y-auto px-1">
                   {stickersLoading ? (
                     <div className="py-6 text-center text-xs text-gray-500">Memuat stiker…</div>
                   ) : stickersError ? (
-                    <div className="py-4 px-2 text-center text-xs text-red-400">{stickersError}</div>
+                    <div className="py-4 px-2 text-center text-xs text-red-600">{stickersError}</div>
                   ) : stickers.length === 0 ? (
                     <div className="py-6 text-center text-xs text-gray-500">Belum ada stiker.</div>
                   ) : (
@@ -608,7 +615,7 @@ const LiveChatWidget = () => {
                           disabled={chatSending}
                           onClick={() => handlePickSticker(s.image_path)}
                           title={s.name || "Stiker"}
-                          className="aspect-square rounded-xl bg-white/5 p-1.5 hover:bg-white/10 disabled:opacity-50 transition-colors border border-white/5"
+                          className="aspect-square rounded-xl bg-white p-1.5 hover:bg-[#CAFF33] disabled:opacity-50 transition-colors border-2 border-gray-900"
                         >
                           <img
                             src={getImageUrl(s.image_path)}
@@ -625,11 +632,11 @@ const LiveChatWidget = () => {
             )}
 
             {/* BBCode formatting toolbar */}
-            <div className="flex items-center gap-1 pb-1 border-b border-white/10">
+            <div className="flex items-center gap-1 pb-1.5 border-b border-gray-200">
               <button
                 type="button"
                 onClick={() => insertBbCode('b')}
-                className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-xs font-bold text-gray-300"
+                className="px-2 py-1 rounded-lg border border-gray-900 bg-[#FBF8F1] hover:bg-[#CAFF33] text-xs font-bold text-gray-900"
                 title="Teks Tebal [b]"
               >
                 B
@@ -637,7 +644,7 @@ const LiveChatWidget = () => {
               <button
                 type="button"
                 onClick={() => insertBbCode('i')}
-                className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-xs italic font-serif text-gray-300"
+                className="px-2 py-1 rounded-lg border border-gray-900 bg-[#FBF8F1] hover:bg-[#CAFF33] text-xs italic font-serif text-gray-900"
                 title="Teks Miring [i]"
               >
                 I
@@ -645,7 +652,7 @@ const LiveChatWidget = () => {
               <button
                 type="button"
                 onClick={() => insertBbCode('s')}
-                className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-xs line-through text-gray-300"
+                className="px-2 py-1 rounded-lg border border-gray-900 bg-[#FBF8F1] hover:bg-[#CAFF33] text-xs line-through text-gray-900"
                 title="Coret [s]"
               >
                 S
@@ -653,13 +660,13 @@ const LiveChatWidget = () => {
               <button
                 type="button"
                 onClick={() => insertBbCode('spoiler')}
-                className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[10px] font-semibold text-red-400 flex items-center gap-1"
+                className="px-2 py-1 rounded-lg border border-gray-900 bg-[#FFD43B] hover:bg-[#f7c825] text-[10px] font-extrabold text-gray-900 flex items-center gap-1"
                 title="Tambah Spoiler [spoiler]"
               >
                 <Eye className="h-3 w-3" /> Spoiler
               </button>
-              <label className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[10px] font-semibold text-gray-300 cursor-pointer flex items-center gap-1">
-                <ImageIcon className="h-3 w-3 text-blue-400" /> Gambar
+              <label className="px-2 py-1 rounded-lg border border-gray-900 bg-[#FBF8F1] hover:bg-[#CAFF33] text-[10px] font-bold text-gray-900 cursor-pointer flex items-center gap-1">
+                <ImageIcon className="h-3 w-3 text-[#6D4AFF]" /> Gambar
                 <input
                   type="file"
                   accept="image/*"
@@ -675,14 +682,14 @@ const LiveChatWidget = () => {
               onChange={(e) => setChatInput(e.target.value)}
               rows={3}
               placeholder="Tulis pesan..."
-              className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500 resize-y min-h-[4.5rem]"
+              className="w-full rounded-xl border-2 border-gray-900 bg-[#FBF8F1] focus:bg-white px-3 py-2 text-sm font-medium text-gray-900 placeholder:text-gray-500 focus:outline-none resize-y min-h-[4.5rem]"
             />
             <div className="flex items-center justify-between gap-2 pt-1">
               <button
                 ref={stickerToggleRef}
                 type="button"
                 onClick={() => setStickerPickerOpen((o) => !o)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/50 text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-gray-900 bg-[#FBF8F1] text-gray-900 hover:bg-[#CAFF33] transition-colors shadow-nb-sm"
                 aria-label={stickerPickerOpen ? "Tutup panel stiker" : "Buka stiker"}
                 aria-expanded={stickerPickerOpen}
               >
@@ -691,7 +698,7 @@ const LiveChatWidget = () => {
               <button
                 type="submit"
                 disabled={chatSending || chatCooldown > 0 || !chatInput.trim()}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-red-700 px-4 py-2.5 text-sm font-semibold hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="nb-btn-primary px-4 py-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Send className="h-4 w-4" />
                 {chatSending
@@ -703,11 +710,11 @@ const LiveChatWidget = () => {
             </div>
           </form>
         ) : (
-          <div className="px-4 py-3 border-t border-white/10 text-sm text-gray-300 flex items-center justify-between gap-3">
+          <div className="px-4 py-3 border-t-2 border-gray-900 bg-white text-sm font-semibold text-gray-700 flex items-center justify-between gap-3">
             <span>Login dulu untuk kirim chat.</span>
             <Link
-              to="/akun"
-              className="inline-flex items-center justify-center rounded-xl bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-600 transition-colors"
+              to="/login"
+              className="nb-btn-primary px-4 py-2 text-xs"
             >
               Masuk
             </Link>
@@ -717,7 +724,7 @@ const LiveChatWidget = () => {
 
       <div className="flex flex-col items-end">
         {!chatOpen && (
-          <div className="mb-2 rounded-full border border-white/15 bg-gray-950/95 px-3 py-1 text-xs font-semibold text-gray-200 shadow-lg backdrop-blur-sm">
+          <div className="mb-2 rounded-xl border-2 border-gray-900 bg-[#CAFF33] px-3 py-1 text-xs font-extrabold text-gray-900 shadow-nb-sm">
             Chat Room
           </div>
         )}
@@ -725,8 +732,8 @@ const LiveChatWidget = () => {
           type="button"
           onClick={() => setChatOpen((prev) => !prev)}
           aria-label={chatOpen ? "Tutup live chat" : "Buka live chat"}
-          className={`relative h-14 w-14 rounded-full bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-[0_12px_35px_rgba(225,29,72,0.45)] transition-all duration-300 hover:scale-110 active:scale-95 ${
-            chatOpen ? "rotate-180" : ""
+          className={`relative h-14 w-14 rounded-2xl border-2 border-gray-900 bg-[#6D4AFF] text-white shadow-nb hover:bg-[#5B3DF5] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-nb-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-200 ${
+            chatOpen ? "rotate-90" : ""
           }`}
         >
           <span className="relative z-10 flex items-center justify-center">

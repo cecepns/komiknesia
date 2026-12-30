@@ -3,10 +3,10 @@
 @import 'tailwindcss/utilities';
 
 :root {
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 @layer components {
@@ -16,66 +16,77 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  
+
   .line-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  
+
   .line-clamp-3 {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-}
 
-/* React Quill Dark Theme */
-.dark .ql-toolbar {
-  border-color: #374151 !important;
-  background-color: #374151 !important;
-}
+  /* Neo-Brutalism Reusable Classes */
+  .nb-dot-bg {
+    background-color: #FBF8F1;
+    background-image: radial-gradient(#d6d0c4 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+  }
 
-.dark .ql-container {
-  border-color: #374151 !important;
-  background-color: #1f2937 !important;
-  color: #f9fafb !important;
-}
+  .dark .nb-dot-bg {
+    background-color: #111318;
+    background-image: radial-gradient(#262a35 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+  }
 
-.dark .ql-editor {
-  color: #f9fafb !important;
-}
+  .nb-card {
+    @apply bg-white dark:bg-gray-900 border-2 border-gray-900 dark:border-gray-200 rounded-2xl shadow-nb transition-all duration-150;
+  }
 
-.dark .ql-stroke {
-  stroke: #9ca3af !important;
-}
+  .nb-card-hover:hover {
+    @apply -translate-x-0.5 -translate-y-0.5 shadow-nb-lg;
+  }
 
-.dark .ql-fill {
-  fill: #9ca3af !important;
-}
+  .nb-btn {
+    @apply inline-flex items-center justify-center gap-1.5 font-bold border-2 border-gray-900 dark:border-gray-200 rounded-xl shadow-nb-sm transition-all duration-150 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
 
-.dark .ql-picker-label {
-  color: #9ca3af !important;
-}
+  .nb-btn:hover {
+    @apply -translate-x-[1px] -translate-y-[1px] shadow-nb;
+  }
 
-.dark .ql-picker-options {
-  background-color: #374151 !important;
-  border-color: #4b5563 !important;
-}
+  .nb-btn-primary {
+    @apply nb-btn bg-[#6D4AFF] text-white hover:bg-[#5B3DF5];
+  }
 
-.dark .ql-picker-item:hover {
-  background-color: #4b5563 !important;
-  color: #f9fafb !important;
+  .nb-btn-lime {
+    @apply nb-btn bg-[#CAFF33] text-gray-900 hover:bg-[#bce830];
+  }
+
+  .nb-btn-amber {
+    @apply nb-btn bg-[#FFD43B] text-gray-900 hover:bg-[#f7c825];
+  }
+
+  .nb-btn-white {
+    @apply nb-btn bg-white text-gray-900 hover:bg-gray-50;
+  }
+
+  .nb-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider border-2 border-gray-900 rounded-lg;
+  }
 }
 
 /* Smooth transitions */
 * {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Chapter reader webtoon strip: hundreds of nodes + global * = heavy style work while scrolling */
+/* Chapter reader webtoon strip: disable heavy transitions */
 .webtoon-pages * {
   transition-property: none;
 }
@@ -100,98 +111,50 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #1e293b;
+  background: #FBF8F1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #111827;
   border-radius: 4px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #475569;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
-}
-
-/* ── Chapter Card Rotating Border Animation ── */
-/* --border-angle is set per-element (not on :root) by a visibility-aware RAF loop */
-/* ::before (animated gradient) only renders when IntersectionObserver marks element visible */
-
+/* Chapter card borders */
 .chapter-border-anim {
   position: relative;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   overflow: hidden;
 }
 
-/* Animated gradient — DISABLED by default (off-screen = no GPU cost) */
-.chapter-border-anim::before {
-  content: none;
-}
-
-/* Animated gradient — ENABLED only when element is visible on screen */
-.chapter-border-anim.chapter-anim-visible::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--border-angle, 0deg),
-    transparent 0%,
-    transparent 75%,
-    var(--border-glow-color) 95%,
-    #ffffff 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Static border — always visible (very cheap to render) */
 .chapter-border-anim::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 1px solid var(--border-static-color);
+  border: 2px solid var(--border-static-color);
   pointer-events: none;
   z-index: 0;
 }
 
 .chapter-border-unlocked {
-  --border-glow-color: #dc2626;
-  --border-static-color: rgba(220, 38, 38, 0.15);
+  --border-glow-color: #6D4AFF;
+  --border-static-color: #111827;
 }
 
 .chapter-border-locked {
-  --border-glow-color: #fbbf24;
-  --border-static-color: rgba(251, 191, 36, 0.15);
+  --border-glow-color: #FFD43B;
+  --border-static-color: #111827;
 }
 
-/* ── Static border (unlocked chapters) ── */
 .chapter-border-static {
   position: relative;
-  border-radius: 0.5rem;
-  border: 1px solid rgba(220, 38, 38, 0.35);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 0.75rem;
+  border: 2px solid #111827;
+  box-shadow: 2px 2px 0px #111827;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .chapter-border-static:hover {
-  border-color: rgba(220, 38, 38, 0.8);
-  box-shadow: 0 0 8px rgba(220, 38, 38, 0.2);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #111827;
 }

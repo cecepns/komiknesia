@@ -467,9 +467,9 @@ const ChapterReader = () => {
   if (loading || authLoading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-center">
-          <Loader2 className="h-10 w-10 animate-spin text-red-600 mx-auto mb-3" />
-          <p className="text-gray-400 text-sm">Memuat chapter...</p>
+        <div className="nb-card p-8 text-center">
+          <Loader2 className="h-10 w-10 animate-spin text-[#6D4AFF] mx-auto mb-3" />
+          <p className="text-gray-700 font-bold text-sm">Memuat chapter...</p>
         </div>
       </div>
     );
@@ -477,12 +477,12 @@ const ChapterReader = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-primary-950 flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-red-400 mb-4">{error}</p>
+      <div className="min-h-screen nb-dot-bg flex items-center justify-center p-4">
+        <div className="nb-card p-8 text-center max-w-md">
+          <p className="text-red-600 font-bold mb-4">{error}</p>
           <button
             onClick={() => navigate(mangaSlug ? `/komik/${mangaSlug}` : '/')}
-            className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+            className="nb-btn-primary px-6 py-2.5 text-sm"
           >
             {mangaSlug ? 'Kembali ke Detail Manga' : 'Kembali ke Beranda'}
           </button>
@@ -493,9 +493,9 @@ const ChapterReader = () => {
 
   if (!chapterData) {
     return (
-      <div className="min-h-screen bg-primary-950 flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-gray-400">Chapter tidak ditemukan</p>
+      <div className="min-h-screen nb-dot-bg flex items-center justify-center p-4">
+        <div className="nb-card p-8 text-center">
+          <p className="text-gray-700 font-bold">Chapter tidak ditemukan</p>
         </div>
       </div>
     );
@@ -505,16 +505,16 @@ const ChapterReader = () => {
     findChapterInList(allChapters, chapterSlug) ||
     (currentChapterIndex >= 0 ? allChapters[currentChapterIndex] : null);
   const chapterNumber = currentChapter?.number || chapterData?.number;
-  const mangaTitle = mangaData?.title || chapterData?.title || 'KomikNesia';
-  const pageTitle = `${mangaTitle} Chapter ${chapterNumber} Bahasa Indonesia | KomikNesia`;
-  const pageDescription = `Baca ${mangaTitle} chapter ${chapterNumber} bahasa Indonesia terbaru di KomikNesia. Episode terbaru, Update cepat, kualitas gambar jernih, dan mudah dibaca.`;
+  const mangaTitle = mangaData?.title || chapterData?.title || 'KingKomik';
+  const pageTitle = `${mangaTitle} Chapter ${chapterNumber} Bahasa Indonesia | KingKomik`;
+  const pageDescription = `Baca ${mangaTitle} chapter ${chapterNumber} bahasa Indonesia terbaru di KingKomik. Episode terbaru, Update cepat, kualitas gambar jernih, dan mudah dibaca.`;
   const chapterShareTitle = `${mangaTitle} Chapter ${chapterNumber}`;
 
   return (
     <div
       ref={topRef}
       onClick={handleMainAreaClick}
-      className="min-h-screen bg-[#0d0e12] text-gray-100 relative select-none"
+      className="min-h-screen nb-dot-bg text-gray-900 relative select-none"
     >
       <Helmet>
         <title>{pageTitle}</title>
@@ -522,7 +522,7 @@ const ChapterReader = () => {
         <link rel="canonical" href={chapterShareUrl} />
       </Helmet>
 
-      {/* Floating Top Header Pill (Gambar 1) */}
+      {/* Floating Top Header Pill */}
       <header
         className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 w-[92%] max-w-xl ${
           isControlsVisible
@@ -530,35 +530,35 @@ const ChapterReader = () => {
             : 'opacity-0 -translate-y-6 pointer-events-none'
         }`}
       >
-        <div className="bg-[#181920]/90 backdrop-blur-md border border-white/10 rounded-full px-4 py-2.5 shadow-2xl flex items-center justify-between text-white">
+        <div className="bg-white border-2 border-gray-900 rounded-2xl px-4 py-2.5 shadow-nb flex items-center justify-between text-gray-900">
           <button
             onClick={() => navigate(mangaSlug ? `/komik/${mangaSlug}` : '/')}
-            className="p-1.5 rounded-full hover:bg-white/10 transition-colors text-gray-300 hover:text-white"
+            className="p-1.5 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] hover:bg-[#CAFF33] transition-colors text-gray-900"
             title="Kembali ke detail manga"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
 
           <div className="text-center mx-3 min-w-0 flex-1">
-            <h1 className="text-xs sm:text-sm font-semibold truncate tracking-wide text-gray-200 uppercase">
+            <h1 className="font-display text-xs sm:text-sm font-extrabold truncate tracking-wide text-gray-900 uppercase">
               {mangaData?.title || 'Loading...'}
             </h1>
-            <p className="text-[11px] font-bold text-red-600 uppercase tracking-wider">
+            <p className="text-[11px] font-extrabold text-[#6D4AFF] uppercase tracking-wider">
               CHAPTER {currentChapter?.number || chapterData?.number}
             </p>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => setChapterSharePopupOpen(true)}
-              className="p-1.5 rounded-full hover:bg-white/10 transition-colors text-gray-300 hover:text-white"
+              className="p-1.5 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] hover:bg-[#CAFF33] transition-colors text-gray-900"
               title="Bagikan chapter"
             >
               <Share2 className="h-4.5 w-4.5" />
             </button>
             <button
               onClick={() => navigate('/')}
-              className="p-1.5 rounded-full hover:bg-white/10 transition-colors text-gray-300 hover:text-white"
+              className="p-1.5 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] hover:bg-[#CAFF33] transition-colors text-gray-900"
               title="Ke beranda"
             >
               <Home className="h-4.5 w-4.5" />
@@ -569,39 +569,39 @@ const ChapterReader = () => {
 
       {/* Chapter List Modal */}
       {showChapterList && (
-        <div className="fixed inset-0 bg-black/80 z-[70] flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm">
-          <div className="bg-[#14151b] border border-white/10 rounded-2xl max-w-2xl w-full max-h-[85vh] sm:max-h-[80vh] overflow-hidden flex flex-col shadow-2xl">
-            <div className="flex justify-between items-center p-4 border-b border-white/10">
-              <h2 className="text-base sm:text-lg font-bold text-white">Daftar Chapter</h2>
+        <div className="fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm">
+          <div className="nb-card max-w-2xl w-full max-h-[85vh] sm:max-h-[80vh] overflow-hidden flex flex-col">
+            <div className="flex justify-between items-center p-4 border-b-2 border-gray-900 bg-[#CAFF33]">
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-gray-900 uppercase">Daftar Chapter</h2>
               <button
                 onClick={() => setShowChapterList(false)}
-                className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
+                className="p-1.5 rounded-xl border-2 border-gray-900 bg-white text-gray-900 hover:bg-gray-100 transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="overflow-y-auto flex-1 p-3 sm:p-4 space-y-2">
+            <div className="overflow-y-auto flex-1 p-3 sm:p-4 space-y-2 bg-[#FBF8F1]">
               {allChapters.map((chapter, index) => (
                 <button
                   key={chapter.id}
                   onClick={() => handleChapterSelect(chapter)}
-                  className={`w-full text-left p-3.5 rounded-xl transition-all ${
+                  className={`w-full text-left p-3.5 rounded-xl border-2 border-gray-900 transition-all shadow-nb-sm ${
                     chapter.slug === chapterSlug
-                      ? 'bg-red-600 text-white font-semibold shadow-md'
-                      : 'bg-white/5 hover:bg-white/10 text-gray-300'
+                      ? 'bg-[#6D4AFF] text-white font-bold'
+                      : 'bg-white hover:bg-[#CAFF33] text-gray-900 font-semibold'
                   }`}
                 >
                   <div className="flex justify-between items-center">
                     <span className="text-sm">Chapter {chapter.number}</span>
                     {index === 0 && (
-                      <span className="text-[10px] bg-red-600 text-white px-2 py-0.5 rounded font-bold">
+                      <span className="nb-badge bg-[#FFD43B] text-gray-900">
                         NEW
                       </span>
                     )}
                   </div>
                   {chapter.title && chapter.title !== `Chapter ${chapter.number}` && (
-                    <p className="text-xs text-gray-400 mt-1 truncate">{chapter.title}</p>
+                    <p className={`text-xs mt-1 truncate ${chapter.slug === chapterSlug ? 'text-white/80' : 'text-gray-500'}`}>{chapter.title}</p>
                   )}
                 </button>
               ))}
@@ -627,17 +627,19 @@ const ChapterReader = () => {
 
           {chapterLocked ? (
             <div className="px-4 py-24 text-center">
-              <p className="mb-2 text-lg font-semibold text-white">Chapter Terkunci</p>
-              <p className="mb-6 text-sm text-gray-400 max-w-md mx-auto">
-                Chapter ini baru rilis kurang dari 2 jam. Login untuk membaca sekarang, atau tunggu hingga 2 jam setelah rilis untuk baca tanpa login.
-              </p>
-              <button
-                type="button"
-                onClick={() => setLoginOpen(true)}
-                className="rounded-xl bg-red-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700 shadow-lg"
-              >
-                Login untuk Melanjutkan
-              </button>
+              <div className="nb-card p-8 max-w-md mx-auto">
+                <p className="mb-2 font-display text-lg font-extrabold text-gray-900">Chapter Terkunci</p>
+                <p className="mb-6 text-sm font-medium text-gray-600">
+                  Chapter ini baru rilis kurang dari 2 jam. Login untuk membaca sekarang, atau tunggu hingga 2 jam setelah rilis untuk baca tanpa login.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setLoginOpen(true)}
+                  className="nb-btn-primary px-6 py-3 text-sm"
+                >
+                  Login untuk Melanjutkan
+                </button>
+              </div>
             </div>
           ) : (
             <div className="webtoon-pages flex flex-col gap-0 p-0 m-0 select-none">
@@ -680,36 +682,36 @@ const ChapterReader = () => {
 
           {/* Bagikan chapter, Discord, Donasi, Lapor error */}
           <div className="px-4 pt-8 pb-4">
-            <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
               <button
                 type="button"
                 onClick={() => setChapterSharePopupOpen(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-black/90 backdrop-blur-md px-3 py-3 shadow-md transition-all hover:scale-[1.02] hover:border-white/20 hover:bg-white/10"
+                className="nb-btn-white w-full py-3 px-3 text-xs sm:text-sm"
               >
-                <Share2 className="h-5 w-5 text-red-600 shrink-0" />
-                <span className="text-xs font-bold text-white sm:text-sm">Bagikan chapter</span>
+                <Share2 className="h-5 w-5 text-[#6D4AFF] shrink-0" />
+                <span>Bagikan chapter</span>
               </button>
 
               <a
                 href={discordInviteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-black/90 backdrop-blur-md px-3 py-3 shadow-md transition-all hover:scale-[1.02] hover:border-white/20 hover:bg-white/10"
+                className="nb-btn-white w-full py-3 px-3 text-xs sm:text-sm"
               >
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5865F2]">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-gray-900 bg-[#5865F2]">
                   <img src={discordIcon} alt="" className="h-4 w-4" aria-hidden />
                 </div>
-                <span className="text-xs font-bold text-white sm:text-sm">Discord</span>
+                <span>Discord</span>
               </a>
 
               <a
                 href={donateUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-black/90 backdrop-blur-md px-3 py-2.5 shadow-md transition-all hover:scale-[1.02] hover:border-white/20 hover:bg-white/10"
+                className="nb-btn-amber w-full py-2.5 px-3 text-xs sm:text-sm"
               >
-                <Heart className="h-5 w-5 text-amber-400 fill-amber-400 shrink-0" />
-                <span className="text-xs font-bold text-white sm:text-sm">Donasi</span>
+                <Heart className="h-5 w-5 text-gray-900 shrink-0" />
+                <span>Donasi</span>
               </a>
 
               <button
@@ -724,20 +726,20 @@ const ChapterReader = () => {
                   if (title) q.set('judul', title);
                   navigate(`/contact?${q.toString()}`);
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-black/90 backdrop-blur-md px-3 py-3 shadow-md transition-all hover:scale-[1.02] hover:border-white/20 hover:bg-white/10"
+                className="nb-btn-white w-full py-3 px-3 text-xs sm:text-sm"
               >
-                <AlertTriangle className="h-5 w-5 text-red-600 shrink-0" />
-                <span className="text-xs font-bold text-white sm:text-sm">Lapor error</span>
+                <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" />
+                <span>Lapor error</span>
               </button>
             </div>
           </div>
 
           {/* Reaksi chapter */}
           <div className="px-4 py-4">
-            <div className="rounded-2xl border border-white/10 bg-[#16171e] p-6">
+            <div className="nb-card p-6">
               <div className="mb-4 text-center">
-                <h3 className="text-lg font-bold text-white">Reaksi chapter ini</h3>
-                <p className="mt-1 text-xs text-gray-400">
+                <h3 className="font-display text-lg font-extrabold text-gray-900">Reaksi chapter ini</h3>
+                <p className="mt-1 text-xs font-semibold text-gray-500">
                   {sumReactionCounts(chapterReactionData).toLocaleString('id-ID')} reaksi
                 </p>
               </div>
@@ -748,10 +750,10 @@ const ChapterReader = () => {
                     type="button"
                     onClick={() => handleChapterReaction(opt.id)}
                     disabled={chapterReactionLoading}
-                    className={`flex min-w-[4.5rem] flex-col items-center rounded-xl border px-3 py-2.5 transition-all ${
+                    className={`flex min-w-[4.5rem] flex-col items-center rounded-xl border-2 border-gray-900 px-3 py-2.5 shadow-nb-sm transition-all ${
                       selectedChapterReaction === opt.id
-                        ? 'border-purple-500 bg-purple-950/50 ring-2 ring-purple-400/60'
-                        : 'border-white/10 bg-white/5 hover:border-white/20'
+                        ? 'bg-[#CAFF33] -translate-x-[1px] -translate-y-[1px] shadow-nb'
+                        : 'bg-[#FBF8F1] hover:bg-white'
                     } ${chapterReactionLoading ? 'cursor-not-allowed opacity-50' : ''}`}
                   >
                     <img
@@ -759,10 +761,10 @@ const ChapterReader = () => {
                       alt={opt.label}
                       className="h-10 w-10 object-contain"
                     />
-                    <span className="mt-1 text-[11px] font-medium text-gray-300">
+                    <span className="mt-1 text-[11px] font-bold text-gray-900">
                       {opt.label}
                     </span>
-                    <span className="mt-0.5 text-xs font-semibold text-gray-200">
+                    <span className="mt-0.5 text-xs font-extrabold text-[#6D4AFF]">
                       {chapterReactionData[opt.id] ?? 0}
                     </span>
                   </button>
@@ -771,17 +773,17 @@ const ChapterReader = () => {
             </div>
           </div>
 
-          {/* Prev & Next Ch Navigation (Dibawah Reaction) */}
+          {/* Prev & Next Ch Navigation */}
           <div className="px-4 py-3">
             <div className="flex items-center gap-3 mb-3">
               <button
                 type="button"
                 onClick={handlePrevChapter}
                 disabled={!hasPrevChapter}
-                className={`flex-1 flex items-center justify-center gap-2 rounded-2xl border py-3.5 px-4 font-semibold text-sm sm:text-base transition-colors ${
+                className={`flex-1 flex items-center justify-center gap-2 rounded-2xl border-2 border-gray-900 py-3.5 px-4 font-bold text-sm sm:text-base transition-all ${
                   hasPrevChapter
-                    ? 'border-red-600/40 bg-red-600 hover:bg-red-700 text-white cursor-pointer shadow-md'
-                    : 'border-white/10 bg-[#16171e] text-gray-600 opacity-50 cursor-not-allowed'
+                    ? 'bg-[#6D4AFF] hover:bg-[#5B3DF5] text-white cursor-pointer shadow-nb'
+                    : 'bg-gray-200 text-gray-500 opacity-60 cursor-not-allowed'
                 }`}
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -792,10 +794,10 @@ const ChapterReader = () => {
                 type="button"
                 onClick={handleNextChapter}
                 disabled={!hasNextChapter}
-                className={`flex-1 flex items-center justify-center gap-2 rounded-2xl border py-3.5 px-4 font-semibold text-sm sm:text-base transition-colors ${
+                className={`flex-1 flex items-center justify-center gap-2 rounded-2xl border-2 border-gray-900 py-3.5 px-4 font-bold text-sm sm:text-base transition-all ${
                   hasNextChapter
-                    ? 'border-red-600/40 bg-red-600 hover:bg-red-700 text-white cursor-pointer shadow-md'
-                    : 'border-white/10 bg-[#16171e] text-gray-600 opacity-50 cursor-not-allowed'
+                    ? 'bg-[#CAFF33] hover:bg-[#bce830] text-gray-900 cursor-pointer shadow-nb'
+                    : 'bg-gray-200 text-gray-500 opacity-60 cursor-not-allowed'
                 }`}
               >
                 <span>Next Ch</span>
@@ -806,10 +808,10 @@ const ChapterReader = () => {
             <button
               type="button"
               onClick={() => setShowChapterList(true)}
-              className="w-full flex items-center justify-between rounded-2xl border border-white/10 bg-[#16171e] py-3.5 px-5 font-semibold text-sm sm:text-base text-white hover:bg-white/10 transition-colors"
+              className="nb-btn-white w-full justify-between py-3.5 px-5 text-sm sm:text-base"
             >
               <span>Chapter {chapterNumber}</span>
-              <List className="h-5 w-5 text-gray-400" />
+              <List className="h-5 w-5 text-gray-900" />
             </button>
           </div>
 
@@ -831,7 +833,7 @@ const ChapterReader = () => {
         </div>
       </main>
 
-      {/* Floating Bottom Navigation Toolbar (Gambar 1) */}
+      {/* Floating Bottom Navigation Toolbar */}
       <div
         className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 max-w-[95vw] ${
           isControlsVisible
@@ -839,15 +841,15 @@ const ChapterReader = () => {
             : 'opacity-0 translate-y-6 pointer-events-none'
         }`}
       >
-        <div className="bg-[#181920]/95 backdrop-blur-md border border-white/10 rounded-full px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xl flex items-center justify-center gap-1.5 xs:gap-2.5 sm:gap-4 text-gray-300 max-w-full overflow-x-auto no-scrollbar">
+        <div className="bg-white border-2 border-gray-900 rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-nb flex items-center justify-center gap-1.5 xs:gap-2.5 sm:gap-4 text-gray-900 max-w-full overflow-x-auto no-scrollbar">
           {/* Prev Chapter */}
           <button
             onClick={handlePrevChapter}
             disabled={!hasPrevChapter}
-            className={`p-1.5 sm:p-2 rounded-full transition-colors ${
+            className={`p-1.5 sm:p-2 rounded-xl transition-colors ${
               hasPrevChapter
-                ? 'hover:bg-red-600/30 text-red-600 hover:text-white'
-                : 'text-gray-600 cursor-not-allowed'
+                ? 'hover:bg-[#CAFF33] text-gray-900'
+                : 'text-gray-400 cursor-not-allowed'
             }`}
             title="Prev Chapter"
           >
@@ -857,22 +859,22 @@ const ChapterReader = () => {
           {/* Settings Button */}
           <button
             onClick={handleOpenSettings}
-            className="p-1.5 sm:p-2 rounded-full hover:bg-white/10 hover:text-white transition-colors relative"
+            className="p-1.5 sm:p-2 rounded-xl hover:bg-[#CAFF33] text-gray-900 transition-colors relative"
             title="Reader Settings"
           >
             <Settings className="h-4 w-4 sm:h-5 sm:w-5" />
             {!isPremiumUser && (
-              <Crown className="h-3 w-3 text-amber-400 absolute -top-0.5 -right-0.5" />
+              <Crown className="h-3 w-3 text-[#6D4AFF] absolute -top-0.5 -right-0.5" />
             )}
           </button>
 
           {/* Auto Scroll Play/Pause Button */}
           <button
             onClick={handleToggleAutoScroll}
-            className={`p-2 sm:p-2.5 rounded-full transition-all shadow-md ${
+            className={`p-2 sm:p-2.5 rounded-xl border-2 border-gray-900 transition-all shadow-nb-sm ${
               autoScrollEnabled
-                ? 'bg-red-600 text-white ring-2 ring-red-400'
-                : 'bg-red-600/80 hover:bg-red-600 text-white'
+                ? 'bg-[#CAFF33] text-gray-900'
+                : 'bg-[#6D4AFF] hover:bg-[#5B3DF5] text-white'
             }`}
             title={autoScrollEnabled ? 'Pause Auto Scroll' : 'Play Auto Scroll'}
           >
@@ -886,7 +888,7 @@ const ChapterReader = () => {
           {/* Chapter List Modal Trigger */}
           <button
             onClick={() => setShowChapterList(true)}
-            className="p-1.5 sm:p-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+            className="p-1.5 sm:p-2 rounded-xl hover:bg-[#CAFF33] text-gray-900 transition-colors"
             title="Daftar Chapter"
           >
             <List className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -896,7 +898,7 @@ const ChapterReader = () => {
           <button
             onClick={handleDownloadPdf}
             disabled={downloadingPdf}
-            className="p-1.5 sm:p-2 rounded-full hover:bg-white/10 hover:text-amber-400 transition-colors text-amber-500/90"
+            className="p-1.5 sm:p-2 rounded-xl hover:bg-[#FFD43B] transition-colors text-amber-600"
             title="Unduh Chapter (PDF)"
           >
             <Download className={`h-4 w-4 sm:h-5 sm:w-5 ${downloadingPdf ? 'animate-bounce' : ''}`} />
@@ -905,7 +907,7 @@ const ChapterReader = () => {
           {/* Scroll to Comments */}
           <button
             onClick={scrollToComments}
-            className="p-1.5 sm:p-2 rounded-full hover:bg-white/10 hover:text-white transition-colors"
+            className="p-1.5 sm:p-2 rounded-xl hover:bg-[#CAFF33] text-gray-900 transition-colors"
             title="Ke Komentar"
           >
             <MessageSquare className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -915,10 +917,10 @@ const ChapterReader = () => {
           <button
             onClick={handleNextChapter}
             disabled={!hasNextChapter}
-            className={`p-1.5 sm:p-2 rounded-full transition-colors ${
+            className={`p-1.5 sm:p-2 rounded-xl transition-colors ${
               hasNextChapter
-                ? 'hover:bg-red-600/30 text-red-600 hover:text-white'
-                : 'text-gray-600 cursor-not-allowed'
+                ? 'hover:bg-[#CAFF33] text-gray-900'
+                : 'text-gray-400 cursor-not-allowed'
             }`}
             title="Next Chapter"
           >
@@ -927,7 +929,7 @@ const ChapterReader = () => {
         </div>
       </div>
 
-      {/* Right Side Navigation Buttons (Gambar 1) */}
+      {/* Right Side Navigation Buttons */}
       <div
         className={`fixed right-4 bottom-24 z-40 flex flex-col gap-2 transition-all duration-300 ${
           isControlsVisible
@@ -937,47 +939,47 @@ const ChapterReader = () => {
       >
         <button
           onClick={scrollUp}
-          className="p-3 bg-[#181920]/80 backdrop-blur-md border border-white/10 text-white rounded-full shadow-xl hover:bg-white/20 transition-all active:scale-95"
+          className="nb-btn-white p-3 rounded-2xl hover:bg-[#CAFF33]"
           title="Scroll Ke Atas"
         >
           <ChevronUp className="h-5 w-5" />
         </button>
         <button
           onClick={scrollDown}
-          className="p-3 bg-[#181920]/80 backdrop-blur-md border border-white/10 text-white rounded-full shadow-xl hover:bg-white/20 transition-all active:scale-95"
+          className="nb-btn-white p-3 rounded-2xl hover:bg-[#CAFF33]"
           title="Scroll Ke Bawah"
         >
           <ChevronDown className="h-5 w-5" />
         </button>
       </div>
 
-      {/* Reader Settings Drawer / Sidebar (Gambar 2) */}
+      {/* Reader Settings Drawer / Sidebar */}
       {showSettingsDrawer && (
-        <div className="fixed inset-0 z-[80] flex justify-end bg-black/60 backdrop-blur-sm transition-opacity duration-300">
-          <div className="bg-[#121319] border-l border-white/10 w-full max-w-md h-full p-6 flex flex-col overflow-y-auto shadow-2xl text-white">
+        <div className="fixed inset-0 z-[80] flex justify-end bg-black/50 backdrop-blur-sm transition-opacity duration-300">
+          <div className="bg-white border-l-2 border-gray-900 w-full max-w-md h-full p-6 flex flex-col overflow-y-auto shadow-nb-lg text-gray-900">
             {/* Header Drawer */}
-            <div className="flex justify-between items-center pb-4 border-b border-white/10">
-              <h2 className="text-xl font-bold tracking-tight italic">Reader Settings</h2>
+            <div className="flex justify-between items-center pb-4 border-b-2 border-gray-900">
+              <h2 className="font-display text-xl font-extrabold tracking-tight uppercase">Reader Settings</h2>
               <button
                 onClick={() => setShowSettingsDrawer(false)}
-                className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                className="nb-btn-white p-1.5"
               >
-                <X className="h-6 w-6" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Settings Options */}
             <div className="py-6 space-y-6 flex-1">
               {/* Fit To Width Toggle */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center justify-between">
-                <span className="font-semibold text-sm tracking-wider uppercase">FIT TO WIDTH</span>
+              <div className="bg-[#FBF8F1] border-2 border-gray-900 rounded-2xl p-4 flex items-center justify-between">
+                <span className="font-extrabold text-sm tracking-wider uppercase">FIT TO WIDTH</span>
                 <button
                   type="button"
                   onClick={() => setFitToWidth((prev) => !prev)}
-                  className={`px-3 py-1 rounded-md text-xs font-bold transition-all ${
+                  className={`nb-btn px-3.5 py-1 text-xs ${
                     fitToWidth
-                      ? 'bg-emerald-500 text-white shadow-md'
-                      : 'bg-red-900/60 text-red-300 border border-red-600/30'
+                      ? 'bg-[#CAFF33] text-gray-900'
+                      : 'bg-white text-gray-700'
                   }`}
                 >
                   {fitToWidth ? 'ON' : 'OFF'}
@@ -986,7 +988,7 @@ const ChapterReader = () => {
 
               {/* Image Width Slider */}
               <div className="space-y-2">
-                <div className="flex justify-between text-xs font-semibold tracking-wider text-gray-300">
+                <div className="flex justify-between text-xs font-extrabold tracking-wider text-gray-700">
                   <span>IMAGE WIDTH: {fitToWidth ? 'FIT (100%)' : `${readerImageWidth}PX`}</span>
                 </div>
                 <input

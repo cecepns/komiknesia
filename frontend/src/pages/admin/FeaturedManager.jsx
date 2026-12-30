@@ -161,9 +161,9 @@ const FeaturedManager = () => {
     setSyncingChapters(prev => ({ ...prev, [manga.slug]: true }));
     
     try {
-      const result = await apiClient.syncIkiruManga(manga.slug, { mode: 'delta' });
+      const result = await apiClient.syncKomikuManga(manga.slug, { mode: 'delta' });
       alert(
-        `Sync berhasil!\n\nAction: ${result.action || 'updated'}\nChapters inserted: ${result.chaptersInserted ?? 0}\nChapters skipped: ${result.chaptersSkipped ?? 0}`
+        `Sync berhasil!\n\nChapters synced: ${result.chaptersSynced ?? 0}`
       );
       // Refresh the list to show updated data
       fetchFeaturedItems();

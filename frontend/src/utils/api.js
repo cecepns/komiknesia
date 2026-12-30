@@ -1,7 +1,7 @@
 import { decryptResponseAddress } from './decryptor';
 
-export const API_BASE_URL = 'http://localhost:3001/api';
-export const API_BASE_URL_WITHOUT_API = 'http://localhost:3001/';
+export const API_BASE_URL = 'https://api.kingkomik.cloud/api';
+export const API_BASE_URL_WITHOUT_API = 'https://api.kingkomik.cloud/';
 
 /**
  * Map legacy /uploads-komiknesia/... to public /uploads/... (Express serves disk folder at /uploads).
@@ -658,139 +658,34 @@ class APIClient {
     });
   }
 
-  // Admin: Ikiru sync
-  syncIkiruLatest(body = {}) {
-    return this.request('/admin/ikiru-sync/latest', {
-      method: 'POST',
-      body,
-    });
-  }
-
-  syncIkiruProject(body = {}) {
-    return this.request('/admin/ikiru-sync/project', {
-      method: 'POST',
-      body,
-    });
-  }
-
-  getIkiruSyncFeed(type = 'latest', page = 1) {
+  // Admin: Komiku sync
+  getKomikuSyncFeed({ page = 1, q = '', letter = '', type = 'all' } = {}) {
     const params = new URLSearchParams({
-      type: String(type || 'latest'),
       page: String(page || 1),
+      ...(q ? { q: String(q) } : {}),
+      ...(letter ? { letter: String(letter) } : {}),
+      ...(type && type !== 'all' ? { type: String(type) } : {}),
     });
-    return this.request(`/admin/ikiru-sync/feed?${params.toString()}`);
+    return this.request(`/admin/komiku-sync/feed?${params.toString()}`);
   }
 
-  getIkiruCloudflareCookiesMeta() {
-    return this.request('/admin/ikiru-sync/cloudflare-cookies');
-  }
-
-  putIkiruCloudflareCookies(cookies) {
-    return this.request('/admin/ikiru-sync/cloudflare-cookies', {
-      method: 'PUT',
-      body: { cookies },
-    });
-  }
-
-  syncIkiruSelected(slugs, body = {}) {
-    return this.request('/admin/ikiru-sync/selected', {
-      method: 'POST',
-      body: { slugs, ...body },
-    });
-  }
-
-  syncIkiruManga(slug, body = {}) {
-    return this.request(`/admin/ikiru-sync/manga/${encodeURIComponent(slug)}`, {
+  syncKomikuManga(slug, body = {}) {
+    return this.request(`/admin/komiku-sync/manga/${encodeURIComponent(slug)}`, {
       method: 'POST',
       body,
     });
   }
 
-  // Init + return chapter queue plan (does upsert manga cover/meta).
-  syncIkiruMangaInit(slug, body = {}) {
-    return this.request(`/admin/ikiru-sync/manga/${encodeURIComponent(slug)}/init`, {
+  syncKomikuMangaInit(slug, body = {}) {
+    return this.request(`/admin/komiku-sync/manga/${encodeURIComponent(slug)}/init`, {
       method: 'POST',
       body,
     });
   }
 
-  // Sync a single chapter (optionally images) for progress queue.
-  syncIkiruChapter(slug, chapterSlug, body = {}) {
+  syncKomikuChapterImages(mangaSlug, chapterSlug, body = {}) {
     return this.request(
-      `/admin/ikiru-sync/manga/${encodeURIComponent(slug)}/chapter/${encodeURIComponent(
-        chapterSlug
-      )}`,
-      {
-        method: 'POST',
-        body,
-      }
-    );
-  }
-
-  syncIkiruChapterImages(mangaSlug, chapterSlug, body = {}) {
-    return this.request(
-      `/admin/ikiru-sync/manga/${encodeURIComponent(mangaSlug)}/chapter/${encodeURIComponent(
-        chapterSlug
-      )}/images`,
-      {
-        method: 'POST',
-        body,
-      }
-    );
-  }
-
-  // Admin: Apkomik sync
-  syncApkomikLatest(type = 'manga', body = {}) {
-    return this.request('/admin/apkomik-sync/latest', {
-      method: 'POST',
-      body: { type, ...body },
-    });
-  }
-
-  getApkomikSyncFeed(type = 'manga', page = 1) {
-    const params = new URLSearchParams({
-      type: String(type || 'manga'),
-      page: String(page || 1),
-    });
-    return this.request(`/admin/apkomik-sync/feed?${params.toString()}`);
-  }
-
-  syncApkomikSelected(slugs, body = {}) {
-    return this.request('/admin/apkomik-sync/selected', {
-      method: 'POST',
-      body: { slugs, ...body },
-    });
-  }
-
-  syncApkomikManga(slug, body = {}) {
-    return this.request(`/admin/apkomik-sync/manga/${encodeURIComponent(slug)}`, {
-      method: 'POST',
-      body,
-    });
-  }
-
-  syncApkomikMangaInit(slug, body = {}) {
-    return this.request(`/admin/apkomik-sync/manga/${encodeURIComponent(slug)}/init`, {
-      method: 'POST',
-      body,
-    });
-  }
-
-  syncApkomikChapter(slug, chapterSlug, body = {}) {
-    return this.request(
-      `/admin/apkomik-sync/manga/${encodeURIComponent(slug)}/chapter/${encodeURIComponent(
-        chapterSlug
-      )}`,
-      {
-        method: 'POST',
-        body,
-      }
-    );
-  }
-
-  syncApkomikChapterImages(mangaSlug, chapterSlug, body = {}) {
-    return this.request(
-      `/admin/apkomik-sync/manga/${encodeURIComponent(mangaSlug)}/chapter/${encodeURIComponent(
+      `/admin/komiku-sync/manga/${encodeURIComponent(mangaSlug)}/chapter/${encodeURIComponent(
         chapterSlug
       )}/images`,
       {
@@ -1125,37 +1020,6 @@ class APIClient {
 
     const queryString = queryParams.toString();
     return this.request(`/contents${queryString ? `?${queryString}` : ''}`);
-  }
-
-  // R2 Manga Migration
-  getMigrationManga(params = {}) {
-    const queryParams = new URLSearchParams();
-    if (params.page) queryParams.append('page', params.page.toString());
-    if (params.limit) queryParams.append('limit', params.limit.toString());
-    if (params.search) queryParams.append('search', params.search);
-    if (params.status) queryParams.append('status', params.status);
-    const queryString = queryParams.toString();
-    return this.request(`/admin/migration/manga${queryString ? `?${queryString}` : ''}`);
-  }
-
-  startMigration(mangaIds) {
-    return this.request('/admin/migration/start', {
-      method: 'POST',
-      body: JSON.stringify({ mangaIds }),
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
-  }
-
-  getMigrationStatus(taskId) {
-    return this.request(`/admin/migration/status/${taskId}`);
-  }
-
-  abortMigration(taskId) {
-    return this.request(`/admin/migration/abort/${taskId}`, {
-      method: 'POST',
-    });
   }
 }
 

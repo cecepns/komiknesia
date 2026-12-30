@@ -226,8 +226,6 @@ const update = async (req, res) => {
         'INSERT INTO settings (`key`, `value`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = ?',
         ['cdn_domain', String(cdn_domain).trim(), String(cdn_domain).trim()]
       );
-      const { refreshCdnDomain } = require('../utils/s3Upload');
-      await refreshCdnDomain().catch(() => {});
     }
 
     if (quick_links !== undefined && Array.isArray(quick_links)) {
@@ -245,17 +243,12 @@ const update = async (req, res) => {
           const oldBanners = JSON.parse(existingRows[0].value);
           if (Array.isArray(oldBanners)) {
             const newImages = new Set(hero_banners.map((b) => b.image).filter(Boolean));
-            const { deleteUrlFromS3 } = require('../utils/s3Upload');
             const { deleteFile } = require('../utils/files');
 
             for (const oldBanner of oldBanners) {
               const oldImg = oldBanner.image || oldBanner.cover;
-              if (oldImg && !newImages.has(oldImg)) {
-                if (oldImg.startsWith('/uploads/')) {
-                  deleteFile(oldImg);
-                } else {
-                  deleteUrlFromS3(oldImg).catch(() => {});
-                }
+              if (oldImg && !newImages.has(oldImg) && oldImg.startsWith('/uploads/')) {
+                deleteFile(oldImg);
               }
             }
           }
@@ -284,27 +277,13 @@ const uploadBanner = async (req, res) => {
       return res.status(400).json({ error: 'No image file uploaded' });
     }
 
-    const { uploadFileToS3, s3Client } = require('../utils/s3Upload');
     const path = require('path');
     const fs = require('fs');
 
     const ext = path.extname(req.file.originalname).toLowerCase() || '.png';
     const filename = `banner_${Date.now()}_${Math.round(Math.random() * 1e6)}${ext}`;
-    const s3Key = `banners/${filename}`;
 
     let savedPath = '';
-
-    if (s3Client) {
-      try {
-        await uploadFileToS3(s3Key, req.file.path, req.file.mimetype);
-        savedPath = s3Key;
-        if (fs.existsSync(req.file.path)) {
-          fs.unlinkSync(req.file.path);
-        }
-      } catch (s3Err) {
-        console.error('Error uploading banner to S3, falling back to local:', s3Err);
-      }
-    }
 
     if (!savedPath) {
       const bannersDir = path.join(__dirname, '..', 'uploads-komiknesia', 'banners');

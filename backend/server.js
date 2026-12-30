@@ -27,10 +27,7 @@ const comicRoutes = require('./routes/comicRoutes');
 const adsRoutes = require('./routes/adsRoutes');
 const featuredItemsRoutes = require('./routes/featuredItemsRoutes');
 const sitemapRoutes = require('./routes/sitemapRoutes');
-const ikiruRoutes = require('./routes/ikiruRoutes');
-const ikiruSyncRoutes = require('./routes/ikiruSyncRoutes');
-const apkomikSyncRoutes = require('./routes/apkomikSyncRoutes');
-const apkomikRoutes = require('./routes/apkomikRoutes');
+const komikuSyncRoutes = require('./routes/komikuSyncRoutes');
 const settingsRoutes = require('./routes/settingsRoutes');
 const contactInfoRoutes = require('./routes/contactInfoRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
@@ -40,9 +37,7 @@ const premiumOrderRoutes = require('./routes/premiumOrderRoutes');
 const stickerRoutes = require('./routes/stickerRoutes');
 const liveChatRoutes = require('./routes/liveChatRoutes');
 const imageProxyRoutes = require('./routes/imageProxyRoutes');
-const migrationRoutes = require('./routes/migrationRoutes');
 const scrapperSyncRoutes = require('./routes/scrapperSyncRoutes');
-const { toProxiedImagePathIfNeeded } = require('./utils/ikiruCdnImage');
 const { CHAPTER_RELEASED_WHERE, isScheduledReleaseInFuture } = require('./utils/chapterRelease');
 const { validateApiOrigin } = require('./middlewares/validateApiOrigin');
 const { globalApiLimiter } = require('./middlewares/rateLimiter');
@@ -217,57 +212,6 @@ io.on('connection', (socket) => {
   });
 });
 
-// Middleware to dynamically rewrite S3/R2 image keys to use the current dynamic CDN domain
-const { tryParseS3KeyFromUrl, getDynamicCdnDomainSync } = require('./utils/s3Upload');
-
-function transformUrls(obj, cdnUrl) {
-  if (obj === null || obj === undefined) return obj;
-
-  if (obj instanceof Date) {
-    return obj;
-  }
-
-  if (typeof obj === 'string') {
-    if (obj.startsWith('/uploads/')) {
-      return obj;
-    }
-    const key = tryParseS3KeyFromUrl(obj);
-    if (key) {
-      const cleanCdn = cdnUrl.replace(/\/$/, '');
-      return `${cleanCdn}/${key}`;
-    }
-    return obj;
-  }
-
-  if (Array.isArray(obj)) {
-    return obj.map(item => transformUrls(item, cdnUrl));
-  }
-
-  if (typeof obj === 'object') {
-    const newObj = {};
-    for (const key in obj) {
-      if (Object.prototype.hasOwnProperty.call(obj, key)) {
-        newObj[key] = transformUrls(obj[key], cdnUrl);
-      }
-    }
-    return newObj;
-  }
-
-  return obj;
-}
-
-app.use((req, res, next) => {
-  const originalJson = res.json;
-  res.json = function (body) {
-    if (body) {
-      const cdnUrl = getDynamicCdnDomainSync();
-      body = transformUrls(body, cdnUrl);
-    }
-    return originalJson.call(this, body);
-  };
-  next();
-});
-
 // Apply global API rate limiter
 app.use('/api', globalApiLimiter);
 
@@ -294,11 +238,7 @@ app.use('/api/premium-orders', premiumOrderRoutes);
 app.use('/api/stickers', encryptResponseMiddleware, stickerRoutes);
 app.use('/api/live-chat', liveChatRoutes);
 app.use('/api', imageProxyRoutes);
-app.use('/api/ikiru', ikiruRoutes);
-app.use('/api/apkomik', apkomikRoutes);
-app.use('/api/admin/ikiru-sync', ikiruSyncRoutes);
-app.use('/api/admin/apkomik-sync', apkomikSyncRoutes);
-app.use('/api/admin/migration', migrationRoutes);
+app.use('/api/admin/komiku-sync', komikuSyncRoutes);
 app.use('/api/admin/scrapper-sync', scrapperSyncRoutes);
 app.post('/api/upload-image', authenticateToken, upload.single('image'), CommentController.uploadImage);
 app.use('/', sitemapRoutes);
@@ -386,17 +326,14 @@ app.get('/api/v/:chapterSlug', encryptResponseMiddleware, async (req, res) => {
           WHERE mg.manga_id = ?
         `, [chapter.manga_id]);
 
-        // Format response to match WestManga API format
         const responseData = {
           images: images.map(img => {
-            // Convert relative paths to full URLs if needed
             if (img.image_path && !img.image_path.startsWith('http')) {
-              const localUrl = img.image_path.startsWith('/uploads/')
+              return img.image_path.startsWith('/uploads/')
                 ? `${req.protocol}://${req.get('host')}${img.image_path}`
                 : img.image_path;
-              return toProxiedImagePathIfNeeded(localUrl, req);
             }
-            return toProxiedImagePathIfNeeded(img.image_path, req);
+            return img.image_path;
           }),
           content: {
             id: chapter.manga_id,
@@ -405,7 +342,7 @@ app.get('/api/v/:chapterSlug', encryptResponseMiddleware, async (req, res) => {
             alternative_name: null,
             author: chapter.manga_author || 'Unknown',
             sinopsis: chapter.manga_sinopsis || null,
-            cover: toProxiedImagePathIfNeeded(chapter.manga_cover || null, req),
+            cover: chapter.manga_cover || null,
             content_type: chapter.content_type || 'comic',
             country_id: chapter.country_id || null,
             color: chapter.color ? true : false,

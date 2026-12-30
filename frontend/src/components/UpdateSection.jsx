@@ -1,75 +1,47 @@
-import { useState, useEffect, useMemo } from "react";
-import { useIsMdUp } from "../hooks/useIsMdUp";
-import { Link, useNavigate } from "react-router-dom";
-import { ChevronRight, Clock, LayoutGrid, List } from "lucide-react";
-import LazyImage from "./LazyImage";
+import { useState, useEffect, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
+import { Clock, ChevronRight, LayoutGrid, List } from "lucide-react";
 import AdBanner from "./AdBanner";
+import MangaCard from "./MangaCard";
 import { useAds } from "../hooks/useAds";
-import { apiClient, getImageUrl } from "../utils/api";
-import { getChapterTimeAgo } from "../utils/chapterTime";
-import ChapterAccessLink from "./ChapterAccessLink";
-
-/** Sama dengan Content.jsx — filter tidak aktif & CTA sky */
-const contentBtnTrans = "transition-all duration-200";
-const contentFilterInactive = `rounded-xl border ${contentBtnTrans} border-slate-200 bg-slate-50 text-slate-700 shadow-[0_3px_0_0_#e2e8f0] hover:-translate-y-0.5 hover:shadow-[0_4px_0_0_#cbd5e1] active:translate-y-px active:shadow-[0_2px_0_0_#e2e8f0] dark:border-primary-600 dark:bg-primary-800 dark:text-gray-200 dark:shadow-[0_3px_0_0_#1e3a5f] dark:hover:bg-primary-800`;
-const contentCtaClearAll = `rounded-xl border border-sky-500/25 bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_5px_0_0_#0369a1] ${contentBtnTrans} hover:-translate-y-0.5 hover:shadow-[0_6px_0_0_#0369a1] active:translate-y-0.5 active:shadow-[0_3px_0_0_#0369a1] dark:border-cyan-200/20 dark:bg-[#0a2d52] dark:text-cyan-50 dark:shadow-[0_5px_0_0_#0ea5e9] dark:hover:shadow-[0_6px_0_0_#38bdf8] dark:active:shadow-[0_3px_0_0_#0369a1] dark:hover:brightness-110`;
-
-const MOBILE_HOME_SECTION_CAP = 14;
+import { useIsMdUp } from "../hooks/useIsMdUp";
+import { apiClient } from "../utils/api";
 
 const UpdateSection = () => {
   const navigate = useNavigate();
-  const { ads: updateTopAds } = useAds("update-top");
+  const isMdUp = useIsMdUp();
   const [mangaList, setMangaList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cardLayout, setCardLayout] = useState("vertical");
-  const isMdUp = useIsMdUp();
+  const { ads: updateTopAds } = useAds("update-top");
 
-  const visibleManga = useMemo(
-    () => (isMdUp ? mangaList : mangaList.slice(0, MOBILE_HOME_SECTION_CAP)),
-    [isMdUp, mangaList],
-  );
+  const visibleManga = isMdUp ? mangaList.slice(0, 15) : mangaList.slice(0, 8);
 
-  useEffect(() => {
-    fetchUpdateManga();
-  }, []);
-
-  const fetchUpdateManga = async () => {
+  const fetchUpdateManga = useCallback(async () => {
     try {
       setLoading(true);
-      // Use /api/contents endpoint with page=1, orderBy=Update, per_page=14
       const response = await apiClient.getContents({
         page: 1,
         per_page: 15,
         orderBy: "Update",
       });
 
-      // Extract manga data from response
-      const mangaData = response.data || [];
-
-      // Transform to match expected format
-      const transformed = mangaData
-        .filter((manga) => manga.lastChapters && manga.lastChapters.length > 0)
-        .map((manga) => ({
-          id: manga.id,
-          title: manga.title,
-          slug: manga.slug,
-          cover: manga.cover,
-          country_id: manga.country_id,
-          color: manga.color,
-          hot: manga.hot,
-          rating: manga.rating,
-          total_views: manga.total_views,
-          lastChapters: manga.lastChapters || [],
-        }));
-
-      setMangaList(transformed);
+      if (response.status && response.data) {
+        setMangaList(response.data);
+      } else {
+        setMangaList([]);
+      }
     } catch (error) {
       console.error("Error fetching update manga:", error);
       setMangaList([]);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchUpdateManga();
+  }, [fetchUpdateManga]);
 
   return (
     <>
@@ -78,183 +50,83 @@ const UpdateSection = () => {
           <AdBanner ads={updateTopAds} layout="grid" columns={2} />
         </div>
       )}
-      <div className="mb-12">
-        {/* Title Bar with Red Background */}
-        <div className="w-full bg-red-600 dark:bg-red-600 text-white rounded-xl px-4 py-3 mb-6 flex items-center justify-between shadow-lg shadow-red-900/20">
+      <section className="mb-14">
+        {/* Neo-Brutalist Section Header */}
+        <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl border-2 border-gray-900 bg-white px-4 py-3.5 shadow-nb">
           <div className="flex items-center gap-3">
-            <Clock className="h-5 w-5 sm:h-6 sm:w-6 text-white shrink-0" />
-            <h2 className="text-base sm:text-lg font-bold tracking-wide uppercase text-white">
-              LAST UPDATE
-            </h2>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-gray-900 bg-[#6D4AFF] shadow-nb-sm">
+              <Clock className="h-5 w-5 text-white" />
+            </div>
+            <div>
+              <span className="block text-[11px] font-extrabold uppercase tracking-widest text-gray-500">
+                02 / Rilis Terbaru
+              </span>
+              <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight uppercase text-gray-900">
+                UPDATE TERBARU
+              </h2>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                setCardLayout((prev) =>
-                  prev === "vertical" ? "horizontal" : "vertical"
-                )
-              }
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-black/20 text-white transition-colors hover:bg-black/40"
-              title={
-                cardLayout === "vertical"
-                  ? "Tampilan baris (horizontal)"
-                  : "Tampilan grid (vertical)"
-              }
-              aria-label="Ubah mode tampilan"
-            >
-              {cardLayout === "vertical" ? (
-                <List className="h-4 w-4" aria-hidden />
-              ) : (
-                <LayoutGrid className="h-4 w-4" aria-hidden />
-              )}
-            </button>
-          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              setCardLayout((prev) =>
+                prev === "vertical" ? "horizontal" : "vertical"
+              )
+            }
+            className="nb-btn-white h-9 w-9 p-0"
+            title={
+              cardLayout === "vertical"
+                ? "Tampilan baris (horizontal)"
+                : "Tampilan grid (vertical)"
+            }
+            aria-label="Ubah mode tampilan"
+          >
+            {cardLayout === "vertical" ? (
+              <List className="h-4 w-4" aria-hidden />
+            ) : (
+              <LayoutGrid className="h-4 w-4" aria-hidden />
+            )}
+          </button>
         </div>
 
         {/* Manga Grid */}
         {loading ? (
-          <div className="text-center py-12 bg-gray-900/60 rounded-xl border border-gray-800">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-red-500 mx-auto"></div>
-            <p className="text-gray-400 mt-4 text-sm">Memuat...</p>
+          <div className="nb-card p-12 text-center">
+            <div className="animate-spin rounded-full h-10 w-10 border-4 border-gray-900 border-t-[#6D4AFF] mx-auto" />
+            <p className="text-gray-700 font-bold mt-4 text-sm">Memuat komik terbaru...</p>
           </div>
         ) : mangaList.length === 0 ? (
-          <div className="text-center py-12 bg-gray-900/60 rounded-xl border border-gray-800">
-            <p className="text-gray-400">
-              Tidak ada manga update terbaru
+          <div className="nb-card p-12 text-center">
+            <p className="text-gray-700 font-bold">
+              Belum ada komik update terbaru. Silakan sync dari Admin &rarr; Komiku Sync.
             </p>
           </div>
         ) : (
           <div
             className={
               cardLayout === "vertical"
-                ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-4"
+                ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"
                 : "flex flex-col gap-3"
             }
           >
             {visibleManga.map((manga) => (
-              <div
-                key={manga.id}
-                onClick={() => navigate(`/komik/${manga.slug}`)}
-                className={`bg-white dark:bg-white/[0.06] dark:border dark:border-white/10 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer ${cardLayout === "horizontal"
-                    ? "flex flex-row gap-3 p-3 sm:gap-4 sm:p-4"
-                    : "flex flex-col"
-                  }`}
-              >
-                {/* Cover Image */}
-                <div
-                  className={
-                    cardLayout === "vertical"
-                      ? "relative aspect-[3/4] overflow-hidden"
-                      : "relative aspect-[3/4] w-[5.5rem] shrink-0 overflow-hidden rounded-md sm:w-28"
-                  }
-                >
-                  <LazyImage
-                    src={getImageUrl(manga.cover)}
-                    alt={manga.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    wrapperClassName="w-full h-full"
-                  />
-
-                  {/* Rating Badge */}
-                  {/* {manga.rating > 0 && (
-                  <div className="absolute top-2 left-2 h-8 w-8 rounded-full bg-yellow-500/95 text-white shadow-lg backdrop-blur-sm flex items-center justify-center">
-                    <span className="text-[11px] font-bold leading-none">
-                      {Number(manga.rating).toFixed(1)}
-                    </span>
-                  </div>
-                )} */}
-                </div>
-
-                {/* Info Section */}
-                <div
-                  className={
-                    cardLayout === "vertical"
-                      ? "p-3 flex flex-col h-[192px]"
-                      : "flex min-w-0 flex-1 flex-col justify-between gap-2 py-0.5"
-                  }
-                >
-                  {!!manga.hot && (
-                    <div
-                      className={`max-w-fit rounded-full bg-red-500/90 px-2 py-1 backdrop-blur-sm ${cardLayout === "vertical" ? "mb-1" : "mb-0"
-                        }`}
-                    >
-                      <span className="text-xs font-bold text-white">HOT</span>
-                    </div>
-                  )}
-                  {/* Title */}
-                  <div
-                    className={
-                      cardLayout === "vertical"
-                        ? "min-h-[2.75rem] md:min-h-[3rem] mb-2 flex items-center"
-                        : "mb-0 flex items-start"
-                    }
-                  >
-                    <Link
-                      to={`/komik/${manga.slug}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="block w-full"
-                    >
-                      <h3
-                        className={`font-bold line-clamp-2 text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${cardLayout === "vertical" ? "text-xs md:text-sm" : "text-sm sm:text-base"
-                          }`}
-                      >
-                        {manga.title}
-                      </h3>
-                    </Link>
-                  </div>
-
-                  {manga.lastChapters?.length > 0 ? (
-                    <div
-                      className={
-                        cardLayout === "vertical"
-                          ? "mb-1 mt-auto space-y-2"
-                          : "flex flex-col gap-1.5 sm:gap-2"
-                      }
-                    >
-                      {manga.lastChapters.slice(0, 3).map((chapter, chapterIndex) => (
-                        <ChapterAccessLink
-                          key={chapter.slug}
-                          chapter={chapter}
-                          to={`/view/${chapter.slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          accent="red"
-                          className={
-                            cardLayout === "vertical"
-                              ? "text-xs"
-                              : "px-2 py-1.5 text-[11px] sm:px-2.5 sm:py-2 sm:text-xs"
-                          }
-                          label={`Chapter ${chapter.number || "N/A"}`}
-                          meta={getChapterTimeAgo(chapter) || null}
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <div
-                      className={`text-xs text-gray-500 ${cardLayout === "vertical" ? "mb-1 mt-auto" : ""
-                        }`}
-                    >
-                      Chapter N/A
-                    </div>
-                  )}
-                </div>
-              </div>
+              <MangaCard key={manga.id} manga={manga} cardLayout={cardLayout} />
             ))}
           </div>
         )}
 
-        {/* Button "Lihat Semuanya" at bottom of UpdateSection */}
-        <div className="mt-6 flex justify-center">
+        <div className="mt-7 flex justify-center">
           <button
             type="button"
-            onClick={() => navigate("/content")}
-            className="group inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-red-900/30 hover:bg-red-700 hover:scale-105 active:scale-95 transition-all"
+            onClick={() => navigate("/content?order=Update")}
+            className="nb-btn-lime px-5 py-2.5 text-xs sm:text-sm uppercase tracking-wider"
           >
-            Lihat semua
-            <ChevronRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+            Lihat Semua Update
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
-      </div>
+      </section>
     </>
   );
 };

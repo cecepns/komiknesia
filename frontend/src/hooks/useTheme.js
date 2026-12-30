@@ -1,22 +1,22 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 
 const THEME_KEY = 'komiknesia-theme';
 
 export function getStoredTheme() {
-  return 'dark';
+  return 'light';
 }
 
 export function applyTheme() {
-  document.documentElement.classList.add('dark');
+  document.documentElement.classList.remove('dark');
 }
 
 export const useTheme = () => {
   useEffect(() => {
-    localStorage.setItem(THEME_KEY, 'dark');
+    localStorage.setItem(THEME_KEY, 'light');
     applyTheme();
   }, []);
 
   const toggleTheme = () => {};
 
-  return { theme: 'dark', toggleTheme };
+  return { theme: 'light', toggleTheme };
 };

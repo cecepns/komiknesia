@@ -11,16 +11,14 @@ export function getChapterAccessLinkClassName({
   compact = false,
 }) {
   const base = compact
-    ? 'relative inline-flex max-w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-xs font-medium transition-all md:text-sm'
-    : 'relative flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs text-left transition-all sm:px-3';
+    ? 'relative inline-flex max-w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-bold border-2 border-gray-900 shadow-nb-sm transition-all md:text-sm'
+    : 'relative flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-left border-2 border-gray-900 shadow-nb-sm transition-all sm:px-3 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-nb';
 
-  const unlocked = compact
-    ? 'chapter-border-anim chapter-border-unlocked bg-[#0f0f14] text-slate-200 dark:bg-black dark:text-white'
-    : 'chapter-border-anim chapter-border-unlocked bg-[#0f0f14] text-gray-200 dark:bg-black dark:text-white';
+  const unlocked =
+    'bg-[#FBF8F1] text-gray-900 hover:bg-[#CAFF33]';
 
-  const lockedCls = compact
-    ? 'chapter-border-anim chapter-border-locked bg-black text-amber-50 dark:bg-black dark:text-amber-50'
-    : 'chapter-border-anim chapter-border-locked bg-black text-gray-100 dark:bg-black dark:text-gray-100';
+  const lockedCls =
+    'bg-[#FFD43B] text-gray-900 hover:bg-[#f7c825]';
 
   return [base, locked ? lockedCls : unlocked, className].filter(Boolean).join(' ');
 }

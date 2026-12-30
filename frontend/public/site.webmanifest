@@ -1,6 +1,6 @@
 {
-  "name": "KomikNesia",
-  "short_name": "KomikNesia",
+  "name": "KingKomik",
+  "short_name": "KingKomik",
   "icons": [
     {
       "src": "/pwa-192x192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#000000",
+  "theme_color": "#FBF8F1",
+  "background_color": "#FBF8F1",
   "display": "standalone"
 }

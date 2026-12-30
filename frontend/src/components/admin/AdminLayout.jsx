@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Hop as Home, BookOpen, List, FileText, Menu, X, ChartBar as BarChart3, Mail, LogOut, Users, ReceiptText, Sticker, Link2, Image as ImageIcon } from 'lucide-react';
+import { Hop as Home, BookOpen, List, FileText, Menu, X, ChartBar as BarChart3, Mail, LogOut, Users, ReceiptText, Sticker, Link2, Image as ImageIcon, CloudDownload } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
 const AdminLayout = ({ children }) => {
@@ -18,6 +18,7 @@ const AdminLayout = ({ children }) => {
     { id: 'dashboard', label: 'Dashboard', icon: BarChart3, path: '/admin/dashboard' },
     { id: 'categories', label: 'Kategori', icon: List, path: '/admin/categories' },
     { id: 'manga', label: 'Manga', icon: BookOpen, path: '/admin/manga' },
+    { id: 'komiku-sync', label: 'Komiku Sync', icon: CloudDownload, path: '/admin/komiku-sync' },
     { id: 'banners', label: 'Banner Slider', icon: ImageIcon, path: '/admin/banners' },
     { id: 'quick-links', label: 'Quick Links', icon: Link2, path: '/admin/quick-links' },
     { id: 'users', label: 'Users', icon: Users, path: '/admin/users' },

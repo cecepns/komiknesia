@@ -61,9 +61,9 @@ function ScheduleCard({ item }) {
   return (
     <Link
       to={`/komik/${item.manga.slug}`}
-      className="group flex gap-3 rounded-xl border border-white/10 bg-white/5 p-3 transition hover:border-red-500/50 hover:bg-white/10 shadow-md"
+      className="group flex gap-3 rounded-xl border-2 border-gray-900 bg-white p-3 shadow-nb-sm transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-[#CAFF33]/40 hover:shadow-nb"
     >
-      <div className="h-[4.5rem] w-[3.25rem] shrink-0 overflow-hidden rounded-lg bg-gray-900 sm:h-20 sm:w-14">
+      <div className="h-[4.5rem] w-[3.25rem] shrink-0 overflow-hidden rounded-lg border-2 border-gray-900 bg-gray-100 sm:h-20 sm:w-14">
         {cover ? (
           <LazyImage
             src={cover}
@@ -72,19 +72,21 @@ function ScheduleCard({ item }) {
             wrapperClassName="h-full w-full"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-[10px] text-gray-500">No cover</div>
+          <div className="flex h-full w-full items-center justify-center text-[10px] font-bold text-gray-500">
+            No cover
+          </div>
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-sm font-semibold leading-snug text-gray-100 group-hover:text-red-400">
+        <p className="font-display line-clamp-2 text-sm font-bold leading-snug text-gray-900 group-hover:text-[#6D4AFF]">
           {item.manga.title}
         </p>
-        <p className="mt-0.5 line-clamp-1 text-xs text-gray-400">
+        <p className="mt-0.5 line-clamp-1 text-xs font-semibold text-gray-600">
           Ch. {item.chapter_number}
           {item.title ? ` — ${item.title}` : ''}
         </p>
         {releaseTime ? (
-          <p className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-red-950/60 border border-red-500/30 px-2 py-0.5 text-[11px] font-medium text-red-300">
+          <p className="mt-1.5 inline-flex items-center gap-1 rounded-lg border border-gray-900 bg-[#FFD43B] px-2 py-0.5 text-[11px] font-extrabold text-gray-900">
             <Clock className="h-3 w-3 shrink-0" aria-hidden />
             {releaseTime} WIB
           </p>
@@ -94,42 +96,40 @@ function ScheduleCard({ item }) {
   );
 }
 
-function DaySection({ dayKey, dayLabel, dateLabel, items, isToday }) {
+function DaySection({ dayLabel, dateLabel, items, isToday }) {
   const isEmpty = items.length === 0;
 
   return (
     <section
-      className={`rounded-2xl border transition-colors ${
-        isToday
-          ? 'border-red-500/50 bg-red-950/20'
-          : 'border-white/10 bg-white/[0.03]'
+      className={`rounded-2xl border-2 border-gray-900 transition-colors ${
+        isToday ? 'bg-[#CAFF33]/35 shadow-nb' : 'bg-[#FBF8F1]'
       } ${isEmpty ? 'px-4 py-3 md:px-5 md:py-3.5' : 'p-4 md:p-5'}`}
     >
       <div className={`flex items-center gap-3 ${isEmpty ? '' : 'mb-4'}`}>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-white md:text-base">
+            <h2 className="font-display text-sm font-extrabold uppercase tracking-wide text-gray-900 md:text-base">
               {dayLabel}
             </h2>
             {isToday ? (
-              <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-md">
+              <span className="nb-badge bg-[#6D4AFF] text-white shadow-nb-sm">
                 Hari ini
               </span>
             ) : null}
             {!isEmpty ? (
-              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-gray-300 border border-white/10">
+              <span className="rounded-lg border-2 border-gray-900 bg-white px-2 py-0.5 text-[10px] font-extrabold text-gray-900">
                 {items.length} chapter
               </span>
             ) : null}
           </div>
           {dateLabel ? (
-            <p className="mt-0.5 text-xs text-gray-400">{dateLabel}</p>
+            <p className="mt-0.5 text-xs font-semibold text-gray-600">{dateLabel}</p>
           ) : null}
         </div>
       </div>
 
       {isEmpty ? (
-        <p className="text-sm text-gray-500">Tidak ada jadwal</p>
+        <p className="text-sm font-medium text-gray-500 mt-1">Tidak ada jadwal</p>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((item) => (
@@ -145,11 +145,11 @@ function ScheduleSkeleton() {
   return (
     <div className="space-y-3">
       {DAY_ORDER.map((day) => (
-        <div key={day} className="animate-pulse rounded-2xl border border-white/10 p-5 bg-white/5">
-          <div className="mb-4 h-4 w-32 rounded bg-white/10" />
+        <div key={day} className="animate-pulse rounded-2xl border-2 border-gray-900 p-5 bg-[#FBF8F1]">
+          <div className="mb-4 h-4 w-32 rounded bg-gray-200" />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            <div className="h-20 rounded-xl bg-white/10" />
-            <div className="hidden h-20 rounded-xl bg-white/10 sm:block" />
+            <div className="h-20 rounded-xl bg-gray-200" />
+            <div className="hidden h-20 rounded-xl bg-gray-200 sm:block" />
           </div>
         </div>
       ))}
@@ -192,30 +192,34 @@ const Jadwal = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black pb-24 pt-5 text-gray-100 md:pt-20">
+    <div className="min-h-screen pb-24 pt-4 text-gray-900 md:pt-8">
       <Helmet>
-        <title>Jadwal Rilis | KomikNesia</title>
+        <title>Jadwal Rilis | KingKomik</title>
         <meta
           name="description"
-          content="Jadwal rilis chapter komik mingguan — Senin sampai Minggu."
+          content="Jadwal rilis chapter komik mingguan — Senin sampai Minggu di KingKomik."
         />
       </Helmet>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-md shadow-2xl">
-          <div className="border-b border-white/10 px-6 py-5">
+        <div className="nb-card overflow-hidden">
+          <div className="border-b-2 border-gray-900 bg-white px-6 py-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-red-500 font-bold">
-                  Release Schedule
-                </p>
-                <h1 className="mt-1 flex items-center gap-2 text-2xl font-extrabold text-white md:text-3xl">
-                  <CalendarDays className="h-7 w-7 text-red-500" />
-                  Jadwal Rilis
-                </h1>
-                <p className="mt-1 text-sm text-gray-400">
-                  Daftar chapter terjadwal untuk minggu ini, minggu depan, dan seterusnya.
-                </p>
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-gray-900 bg-[#CAFF33] shadow-nb-sm">
+                  <CalendarDays className="h-6 w-6 text-gray-900" />
+                </div>
+                <div>
+                  <p className="text-[11px] uppercase tracking-widest text-[#6D4AFF] font-extrabold">
+                    Release Schedule
+                  </p>
+                  <h1 className="font-display mt-0.5 text-2xl font-extrabold text-gray-900 md:text-3xl">
+                    Jadwal Rilis
+                  </h1>
+                  <p className="mt-1 text-sm font-medium text-gray-600">
+                    Daftar chapter terjadwal untuk minggu ini, minggu depan, dan seterusnya.
+                  </p>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -223,18 +227,18 @@ const Jadwal = () => {
                   type="button"
                   onClick={() => setWeekOffset((w) => w - 1)}
                   disabled={weekOffset <= 0}
-                  className="rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/10 text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors"
+                  className="nb-btn-white p-2 disabled:opacity-40 disabled:cursor-not-allowed"
                   aria-label="Minggu sebelumnya"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
-                <div className="min-w-[11rem] flex-1 text-center text-sm font-semibold text-white sm:flex-none sm:min-w-[14rem]">
-                  {formatWeekRange(schedule?.week_start, schedule?.week_end)}
+                <div className="min-w-[11rem] flex-1 text-center text-sm font-extrabold text-gray-900 sm:flex-none sm:min-w-[14rem] rounded-xl border-2 border-gray-900 bg-[#FBF8F1] px-3 py-2">
+                  {formatWeekRange(schedule?.week_start, schedule?.week_end) || 'Minggu Ini'}
                 </div>
                 <button
                   type="button"
                   onClick={() => setWeekOffset((w) => w + 1)}
-                  className="rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/10 text-white transition-colors"
+                  className="nb-btn-white p-2"
                   aria-label="Minggu berikutnya"
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -243,7 +247,7 @@ const Jadwal = () => {
                   <button
                     type="button"
                     onClick={() => setWeekOffset(0)}
-                    className="rounded-xl border border-sky-500/40 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700 dark:border-cyan-400/30 dark:bg-cyan-950/40 dark:text-cyan-200"
+                    className="nb-btn-lime px-3 py-2 text-xs"
                   >
                     Minggu ini
                   </button>
@@ -252,18 +256,18 @@ const Jadwal = () => {
             </div>
           </div>
 
-          <div className="p-4 md:p-6">
+          <div className="p-4 md:p-6 bg-white">
             {loading ? (
               <ScheduleSkeleton />
             ) : error ? (
-              <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
+              <p className="rounded-xl border-2 border-red-600 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">
                 {error}
               </p>
             ) : total === 0 ? (
-              <div className="rounded-2xl border border-dashed border-gray-300 px-6 py-16 text-center dark:border-white/15">
-                <CalendarDays className="mx-auto h-10 w-10 text-gray-400" />
-                <p className="mt-3 font-medium text-gray-700 dark:text-gray-300">Belum ada jadwal minggu ini</p>
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <div className="rounded-2xl border-2 border-dashed border-gray-900/40 bg-[#FBF8F1] px-6 py-16 text-center">
+                <CalendarDays className="mx-auto h-10 w-10 text-gray-900" />
+                <p className="mt-3 font-display font-bold text-gray-900">Belum ada jadwal minggu ini</p>
+                <p className="mt-1 text-sm font-medium text-gray-600">
                   Chapter dengan timer rilis akan tampil di sini sebelum jam tayang.
                 </p>
               </div>
@@ -275,7 +279,6 @@ const Jadwal = () => {
                   return (
                     <DaySection
                       key={dayKey}
-                      dayKey={dayKey}
                       dayLabel={dayLabels[dayKey] || dayKey}
                       dateLabel={getDayDateLabel(schedule?.week_start, dayIndex)}
                       items={items}

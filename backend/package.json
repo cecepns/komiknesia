@@ -6,11 +6,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "migrate:unique": "node scripts/migrate-unique-indexes.js",
-    "ikiru:cf:refresh": "node scripts/refresh-ikiru-cf-cookie.js"
+    "migrate:unique": "node scripts/migrate-unique-indexes.js"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.750.0",
     "adm-zip": "^0.5.17",
     "axios": "^1.7.9",
     "axios-cookiejar-support": "^5.0.5",

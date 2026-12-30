@@ -21,15 +21,15 @@ import { removeFromHistory, clearHistory } from "../utils/historyManager";
 import { useAuth } from "../contexts/AuthContext";
 import ChapterAccessLink from "../components/ChapterAccessLink";
 
-/** Tombol — selaras Tema Merah (chip + bayangan offset) */
-const contentBtnTrans = "transition-all duration-200";
-const contentFilterInactive = `rounded-xl border ${contentBtnTrans} border-slate-200 bg-slate-50 text-slate-700 shadow-[0_3px_0_0_#e2e8f0] hover:-translate-y-0.5 hover:shadow-[0_4px_0_0_#cbd5e1] active:translate-y-px active:shadow-[0_2px_0_0_#e2e8f0] dark:border-red-900/60 dark:bg-[#0b1628] dark:text-gray-200 dark:shadow-[0_3px_0_0_#7f1d1d] dark:hover:border-red-600/80 dark:hover:bg-[#0f1d35]`;
-const contentFilterActive = `rounded-xl border ${contentBtnTrans} border-red-500/50 bg-red-600 text-white shadow-[0_4px_0_0_#991b1b] dark:border-red-400/40 dark:bg-red-600 dark:text-white dark:shadow-[0_4px_0_0_#991b1b]`;
-const contentCtaPrimary = `rounded-xl border border-red-500/25 bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_5px_0_0_#991b1b] ${contentBtnTrans} hover:-translate-y-0.5 hover:shadow-[0_6px_0_0_#991b1b] active:translate-y-0.5 active:shadow-[0_3px_0_0_#991b1b] dark:border-red-400/20 dark:bg-red-600 dark:text-white dark:shadow-[0_5px_0_0_#991b1b] dark:hover:shadow-[0_6px_0_0_#dc2626] dark:active:shadow-[0_3px_0_0_#991b1b] dark:hover:brightness-110`;
-const paginationBtnClass = `${contentFilterInactive} px-4 py-2.5 text-sm font-semibold disabled:pointer-events-none disabled:opacity-45 disabled:hover:translate-y-0 disabled:hover:shadow-[0_3px_0_0_#e2e8f0] dark:disabled:opacity-40`;
-const dangerIconBtnClass = `rounded-xl border border-red-500/40 bg-red-600 p-2 text-white shadow-[0_3px_0_0_rgb(127,29,29)] transition-all duration-200 hover:brightness-105 active:translate-y-px active:shadow-[0_2px_0_0_rgb(127,29,29)] dark:border-red-500/30 dark:shadow-[0_3px_0_0_rgb(69,10,10)]`;
-const dangerOutlineBtnClass = `inline-flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_0_0_rgb(127,29,29)] ${contentBtnTrans} hover:brightness-105 active:translate-y-px active:shadow-[0_2px_0_0_rgb(127,29,29)] dark:shadow-[0_4px_0_0_rgb(69,10,10)]`;
-const linkChipBtnClass = `max-w-fit rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-left text-xs font-medium text-slate-800 shadow-[0_2px_0_0_#e2e8f0] transition-all duration-200 hover:-translate-y-px hover:bg-white hover:shadow-[0_3px_0_0_#cbd5e1] dark:border-white/10 dark:bg-black dark:text-gray-200 shadow-sm md:text-sm`;
+/** Tombol — selaras Tema KingKomik Neo-Brutalism */
+const contentBtnTrans = "transition-all duration-150";
+const contentFilterInactive = `nb-btn-white font-bold text-gray-900 hover:bg-[#CAFF33]`;
+const contentFilterActive = `nb-btn-primary font-bold text-white`;
+const contentCtaPrimary = `nb-btn-primary px-4 py-2.5 text-sm font-bold text-white`;
+const paginationBtnClass = `${contentFilterInactive} px-4 py-2.5 text-sm font-bold disabled:pointer-events-none disabled:opacity-45`;
+const dangerIconBtnClass = `nb-btn bg-[#FFD43B] p-2 text-gray-900 hover:bg-[#f7c825]`;
+const dangerOutlineBtnClass = `nb-btn-amber px-4 py-2.5 text-sm font-bold text-gray-900`;
+const linkChipBtnClass = `max-w-fit rounded-xl border-2 border-gray-900 bg-[#FBF8F1] px-3 py-1.5 text-left text-xs font-bold text-gray-900 shadow-nb-sm transition-all duration-150 hover:bg-[#CAFF33] md:text-sm`;
 
 const VALID_TABS = ["bookmark", "readlist", "history"];
 const VALID_POPULAR_TYPES = ["manga", "manhwa", "manhua"];
@@ -320,12 +320,12 @@ const Library = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-transparent text-gray-900 dark:text-gray-100">
+    <div className="min-h-screen text-gray-900">
       <Helmet>
-        <title>Library | KomikNesia</title>
+        <title>Library | KingKomik</title>
         <meta
           name="description"
-          content="Bookmark, readlist, dan riwayat baca komik di KomikNesia. Kelola koleksi favoritmu dengan mudah."
+          content="Bookmark, readlist, dan riwayat baca komik di KingKomik. Kelola koleksi favoritmu dengan mudah."
         />
       </Helmet>
       {/* Library Top Ads - 6 ads */}
@@ -408,7 +408,7 @@ const Library = () => {
                   </div>
                   {bookmarkLoading ? (
                     <div className="text-center py-12 bg-gray-100 dark:bg-white/[0.04] dark:border dark:border-white/10 rounded-lg">
-                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500 mx-auto"></div>
+                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#6D4AFF] mx-auto"></div>
                       <p className="text-gray-500 dark:text-gray-400 mt-4">
                         Memuat bookmark...
                       </p>
@@ -542,7 +542,7 @@ const Library = () => {
                   </button>
                   {readlistDetailLoading || !readlistDetail ? (
                     <div className="text-center py-12 bg-gray-100 dark:bg-white/[0.04] dark:border dark:border-white/10 rounded-lg">
-                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500 mx-auto" />
+                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#6D4AFF] mx-auto" />
                       <p className="text-gray-500 dark:text-gray-400 mt-4">Memuat readlist...</p>
                     </div>
                   ) : (
@@ -695,7 +695,7 @@ const Library = () => {
                   </div>
                   {readlistsLoading ? (
                     <div className="text-center py-12 bg-gray-100 dark:bg-white/[0.04] dark:border dark:border-white/10 rounded-lg">
-                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500 mx-auto" />
+                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#6D4AFF] mx-auto" />
                       <p className="text-gray-500 dark:text-gray-400 mt-4">Memuat readlist...</p>
                     </div>
                   ) : readlists.length === 0 ? (
@@ -756,7 +756,7 @@ const Library = () => {
                                   apiClient.deleteReadlist(rl.id).then(() => loadReadlists());
                                 }
                               }}
-                              className={`rounded-lg px-3 py-1.5 text-xs font-semibold border border-red-500/40 bg-red-600 text-white`}
+                              className="nb-btn bg-[#FFD43B] px-3 py-1.5 text-xs font-extrabold text-gray-900"
                             >
                               Hapus
                             </button>
@@ -926,7 +926,7 @@ const Library = () => {
 
               {popularMangaLoading ? (
                 <div className="text-center py-12 bg-gray-100 dark:bg-white/[0.04] dark:border dark:border-white/10 rounded-lg">
-                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500 mx-auto"></div>
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#6D4AFF] mx-auto"></div>
                   <p className="text-gray-500 dark:text-gray-400 mt-4">
                     Memuat manga populer...
                   </p>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
-import { Search, Sparkles, MessageSquare, Trophy, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import crownImage from "../assets/leaderboard/crown.png";
 import { apiClient, getImageUrl } from "../utils/api";
 import { useAuth } from "../contexts/AuthContext";
@@ -9,12 +9,12 @@ import LiveChatWidget from "../components/LiveChatWidget";
 
 function avatarSeed(name) {
   const colors = [
-    "bg-cyan-500",
-    "bg-fuchsia-500",
-    "bg-indigo-500",
-    "bg-emerald-500",
-    "bg-orange-500",
-    "bg-pink-500",
+    "bg-[#6D4AFF] text-white",
+    "bg-[#CAFF33] text-gray-900",
+    "bg-[#FFD43B] text-gray-900",
+    "bg-emerald-400 text-gray-900",
+    "bg-sky-400 text-gray-900",
+    "bg-pink-400 text-gray-900",
   ];
   const total = (name || "U").split("").reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
   return colors[total % colors.length];
@@ -25,30 +25,30 @@ function getLevelBadgeStyle(level) {
   if (lvl >= 6) {
     return {
       label: `LVL ${lvl} • MYTHIC`,
-      badgeClass: "bg-purple-600/30 text-purple-300 border border-purple-500/50 shadow-sm",
+      badgeClass: "bg-[#6D4AFF] text-white border-2 border-gray-900 shadow-nb-sm",
     };
   }
   if (lvl >= 5) {
     return {
       label: `LVL ${lvl} • CHAMPION`,
-      badgeClass: "bg-amber-500/30 text-amber-300 border border-amber-500/50 shadow-sm",
+      badgeClass: "bg-[#FFD43B] text-gray-900 border-2 border-gray-900 shadow-nb-sm",
     };
   }
   if (lvl >= 4) {
     return {
       label: `LVL ${lvl} • WARRIOR`,
-      badgeClass: "bg-orange-600/30 text-orange-300 border border-orange-500/50 shadow-sm",
+      badgeClass: "bg-orange-400 text-gray-900 border-2 border-gray-900 shadow-nb-sm",
     };
   }
   if (lvl >= 3) {
     return {
       label: `LVL ${lvl} • ELITE`,
-      badgeClass: "bg-blue-600/30 text-blue-300 border border-blue-500/50 shadow-sm",
+      badgeClass: "bg-sky-300 text-gray-900 border-2 border-gray-900 shadow-nb-sm",
     };
   }
   return {
     label: `LVL ${lvl} • RECRUIT`,
-    badgeClass: "bg-red-950/60 text-red-300 border border-red-500/40 shadow-sm",
+    badgeClass: "bg-[#CAFF33] text-gray-900 border-2 border-gray-900 shadow-nb-sm",
   };
 }
 
@@ -110,47 +110,51 @@ const Leaderboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-gray-100 pt-5 md:pt-20 pb-24">
+    <div className="min-h-screen text-gray-900 pt-4 md:pt-8 pb-24">
       <Helmet>
-        <title>Leaderboard | KomikNesia</title>
+        <title>Leaderboard | KingKomik</title>
         <meta
           name="description"
-          content="Lihat leaderboard komunitas KomikNesia dan cek posisi peringkatmu hari ini."
+          content="Lihat leaderboard komunitas KingKomik dan cek posisi peringkatmu hari ini."
         />
       </Helmet>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
         {/* Header Title */}
         <div className="text-center pt-2">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-red-950/60 border border-red-600/30 text-[11px] font-bold text-red-400 uppercase tracking-widest shadow-md">
-            <Sparkles className="h-3.5 w-3.5" /> Tiga Besar KomikNesia
+          <span className="nb-badge bg-[#CAFF33] text-gray-900 shadow-nb-sm">
+            <Sparkles className="h-3.5 w-3.5 mr-1" /> Peringkat Komunitas KingKomik
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
-            Leaderboard Komunitas
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3 tracking-tight uppercase">
+            Leaderboard Pembaca
           </h1>
+          {totalUsers > 0 && (
+            <p className="text-xs sm:text-sm text-gray-600 font-semibold mt-1">
+              Total {totalUsers.toLocaleString()} pembaca aktif bulan ini
+              {currentUserRank?.rank ? ` • Peringkat kamu: #${currentUserRank.rank}` : ""}
+            </p>
+          )}
         </div>
 
         {/* 1. TOP 3 PODIUM CARDS */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end animate-pulse">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-end animate-pulse">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-64 rounded-3xl bg-white/5 border border-white/10" />
+              <div key={i} className="h-64 rounded-2xl bg-white border-2 border-gray-900 shadow-nb" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 items-end">
-            
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-end pt-4">
             {/* RANK 2 */}
             {secondPlace && (
               <div
                 onClick={() => secondPlace.username && navigate(`/profile/${encodeURIComponent(secondPlace.username)}`)}
-                className="relative rounded-3xl border border-white/10 bg-[#14141c] p-6 text-center cursor-pointer transition-all hover:border-white/20 hover:scale-[1.02] shadow-xl order-2 md:order-1"
+                className="relative nb-card nb-card-hover p-6 text-center cursor-pointer order-2 md:order-1"
               >
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-slate-700 text-white font-extrabold text-xs shadow-md ring-4 ring-black">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-xl border-2 border-gray-900 bg-gray-200 text-gray-900 font-extrabold text-sm shadow-nb-sm">
                   2
                 </div>
-                <div className="relative mx-auto mb-3 h-20 w-20 rounded-full border-2 border-slate-400 overflow-hidden shadow-lg">
+                <div className="relative mx-auto mb-3 mt-2 h-20 w-20 rounded-full border-2 border-gray-900 overflow-hidden shadow-nb-sm">
                   {secondPlace.profile_image && !brokenImageIds.has(secondPlace.id) ? (
                     <img
                       src={getImageUrl(secondPlace.profile_image)}
@@ -164,17 +168,17 @@ const Leaderboard = () => {
                     </div>
                   )}
                 </div>
-                <h3 className="text-base font-bold text-white truncate">{secondPlace.name}</h3>
-                <p className="text-xs text-gray-400 truncate">@{secondPlace.username || 'user'}</p>
+                <h3 className="font-display text-base font-bold text-gray-900 truncate">{secondPlace.name}</h3>
+                <p className="text-xs font-semibold text-gray-500 truncate">@{secondPlace.username || "user"}</p>
 
-                <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-black/40 border border-white/5 p-2.5 text-center">
+                <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] p-2.5 text-center">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-gray-400">Level</p>
-                    <p className="text-xs font-black text-white mt-0.5">{secondPlace.level || 1}</p>
+                    <p className="text-[10px] uppercase font-extrabold text-gray-500">Level</p>
+                    <p className="text-xs font-black text-gray-900 mt-0.5">{secondPlace.level || 1}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-gray-400">XP Bulanan</p>
-                    <p className="text-xs font-black text-red-400 mt-0.5">{(secondPlace.points || 0).toLocaleString()}</p>
+                    <p className="text-[10px] uppercase font-extrabold text-gray-500">XP Bulanan</p>
+                    <p className="text-xs font-black text-[#6D4AFF] mt-0.5">{(secondPlace.points || 0).toLocaleString()}</p>
                   </div>
                 </div>
               </div>
@@ -184,15 +188,15 @@ const Leaderboard = () => {
             {firstPlace && (
               <div
                 onClick={() => firstPlace.username && navigate(`/profile/${encodeURIComponent(firstPlace.username)}`)}
-                className="relative rounded-3xl border-2 border-red-500/70 bg-gradient-to-b from-[#221217] to-[#14141c] p-7 text-center cursor-pointer transition-all hover:scale-[1.03] shadow-[0_0_30px_rgba(220,38,38,0.2)] order-1 md:order-2"
+                className="relative rounded-2xl border-2 border-gray-900 bg-[#CAFF33] shadow-nb-lg p-7 text-center cursor-pointer transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 order-1 md:order-2"
               >
-                <div className="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center">
-                  <img src={crownImage} alt="Mahkota" className="h-8 w-8 drop-shadow-md" />
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center justify-center">
+                  <img src={crownImage} alt="Mahkota" className="h-9 w-9 drop-shadow-md" />
                 </div>
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-amber-500 text-slate-950 font-black text-xs shadow-md ring-4 ring-black mt-4">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-xl border-2 border-gray-900 bg-[#FFD43B] text-gray-900 font-black text-sm shadow-nb-sm mt-4">
                   1
                 </div>
-                <div className="relative mx-auto mb-3 h-24 w-24 rounded-full border-4 border-amber-400 overflow-hidden shadow-2xl mt-3">
+                <div className="relative mx-auto mb-3 h-24 w-24 rounded-full border-4 border-gray-900 overflow-hidden shadow-nb mt-4 bg-white">
                   {firstPlace.profile_image && !brokenImageIds.has(firstPlace.id) ? (
                     <img
                       src={getImageUrl(firstPlace.profile_image)}
@@ -206,17 +210,17 @@ const Leaderboard = () => {
                     </div>
                   )}
                 </div>
-                <h3 className="text-lg font-extrabold text-white truncate">{firstPlace.name}</h3>
-                <p className="text-xs text-red-400 font-medium truncate">@{firstPlace.username || 'user'}</p>
+                <h3 className="font-display text-lg font-extrabold text-gray-900 truncate">{firstPlace.name}</h3>
+                <p className="text-xs text-gray-800 font-bold truncate">@{firstPlace.username || "user"}</p>
 
-                <div className="mt-5 grid grid-cols-2 gap-2 rounded-2xl bg-black/60 border border-red-500/20 p-3 text-center shadow-inner">
+                <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl border-2 border-gray-900 bg-white p-3 text-center shadow-nb-sm">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-gray-400">Level</p>
-                    <p className="text-sm font-black text-amber-400 mt-0.5">{firstPlace.level || 1}</p>
+                    <p className="text-[10px] uppercase font-extrabold text-gray-500">Level</p>
+                    <p className="text-sm font-black text-gray-900 mt-0.5">{firstPlace.level || 1}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-gray-400">XP Bulanan</p>
-                    <p className="text-sm font-black text-red-400 mt-0.5">{(firstPlace.points || 0).toLocaleString()}</p>
+                    <p className="text-[10px] uppercase font-extrabold text-gray-500">XP Bulanan</p>
+                    <p className="text-sm font-black text-[#6D4AFF] mt-0.5">{(firstPlace.points || 0).toLocaleString()}</p>
                   </div>
                 </div>
               </div>
@@ -226,12 +230,12 @@ const Leaderboard = () => {
             {thirdPlace && (
               <div
                 onClick={() => thirdPlace.username && navigate(`/profile/${encodeURIComponent(thirdPlace.username)}`)}
-                className="relative rounded-3xl border border-white/10 bg-[#14141c] p-6 text-center cursor-pointer transition-all hover:border-white/20 hover:scale-[1.02] shadow-xl order-3"
+                className="relative nb-card nb-card-hover p-6 text-center cursor-pointer order-3"
               >
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-amber-700 text-white font-extrabold text-xs shadow-md ring-4 ring-black">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-xl border-2 border-gray-900 bg-amber-300 text-gray-900 font-extrabold text-sm shadow-nb-sm">
                   3
                 </div>
-                <div className="relative mx-auto mb-3 h-20 w-20 rounded-full border-2 border-amber-600 overflow-hidden shadow-lg">
+                <div className="relative mx-auto mb-3 mt-2 h-20 w-20 rounded-full border-2 border-gray-900 overflow-hidden shadow-nb-sm">
                   {thirdPlace.profile_image && !brokenImageIds.has(thirdPlace.id) ? (
                     <img
                       src={getImageUrl(thirdPlace.profile_image)}
@@ -245,17 +249,17 @@ const Leaderboard = () => {
                     </div>
                   )}
                 </div>
-                <h3 className="text-base font-bold text-white truncate">{thirdPlace.name}</h3>
-                <p className="text-xs text-gray-400 truncate">@{thirdPlace.username || 'user'}</p>
+                <h3 className="font-display text-base font-bold text-gray-900 truncate">{thirdPlace.name}</h3>
+                <p className="text-xs font-semibold text-gray-500 truncate">@{thirdPlace.username || "user"}</p>
 
-                <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-black/40 border border-white/5 p-2.5 text-center">
+                <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] p-2.5 text-center">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-gray-400">Level</p>
-                    <p className="text-xs font-black text-white mt-0.5">{thirdPlace.level || 1}</p>
+                    <p className="text-[10px] uppercase font-extrabold text-gray-500">Level</p>
+                    <p className="text-xs font-black text-gray-900 mt-0.5">{thirdPlace.level || 1}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-gray-400">XP Bulanan</p>
-                    <p className="text-xs font-black text-red-400 mt-0.5">{(thirdPlace.points || 0).toLocaleString()}</p>
+                    <p className="text-[10px] uppercase font-extrabold text-gray-500">XP Bulanan</p>
+                    <p className="text-xs font-black text-[#6D4AFF] mt-0.5">{(thirdPlace.points || 0).toLocaleString()}</p>
                   </div>
                 </div>
               </div>
@@ -263,41 +267,42 @@ const Leaderboard = () => {
           </div>
         )}
 
-        {/* 2. SEARCH BAR & CONTROLS */}
-        <div className="rounded-2xl border border-white/10 bg-[#14141c] p-3 sm:p-4 shadow-xl">
+        {/* 2. SEARCH BAR */}
+        <div className="nb-card p-3 sm:p-4">
           <div className="relative flex items-center">
-            <Search className="absolute left-3.5 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3.5 h-4 w-4 text-gray-900" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari username..."
-              className="w-full rounded-xl border border-white/10 bg-black/50 pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-red-500/60 focus:outline-none"
+              className="w-full rounded-xl border-2 border-gray-900 bg-[#FBF8F1] focus:bg-white pl-10 pr-4 py-2.5 text-sm font-semibold text-gray-900 placeholder-gray-500 focus:outline-none"
             />
           </div>
         </div>
 
         {/* 3. USER RANK LIST TABLE */}
-        <div className="rounded-3xl border border-white/10 bg-[#14141c] overflow-hidden shadow-2xl">
-          {/* Table Header */}
-          <div className="hidden sm:grid grid-cols-12 gap-3 px-6 py-4 border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+        <div className="nb-card overflow-hidden">
+          <div className="hidden sm:grid grid-cols-12 gap-3 px-6 py-4 border-b-2 border-gray-900 bg-[#FBF8F1] text-[11px] font-extrabold uppercase tracking-wider text-gray-700">
             <div className="col-span-1">Rank</div>
             <div className="col-span-5">Pengguna</div>
             <div className="col-span-3 text-center">Tingkatan Level</div>
             <div className="col-span-3 text-right">XP Bulan Ini</div>
           </div>
 
-          <div className="divide-y divide-white/5">
+          <div className="divide-y-2 divide-gray-900/15">
             {loading ? (
               <div className="p-6 space-y-4">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-12 rounded-xl bg-white/5 animate-pulse" />
+                  <div key={i} className="h-12 rounded-xl bg-gray-100 animate-pulse" />
                 ))}
               </div>
             ) : error ? (
-              <div className="p-8 text-center text-red-500 text-sm font-semibold">{error}</div>
+              <div className="p-8 text-center text-red-600 text-sm font-bold">{error}</div>
             ) : filteredLeaderboard.length === 0 ? (
-              <div className="p-8 text-center text-gray-400 text-sm">Tidak ada data pengguna ditemukan.</div>
+              <div className="p-8 text-center text-gray-600 text-sm font-bold">
+                Tidak ada data pengguna ditemukan.
+              </div>
             ) : (
               filteredLeaderboard.map((player) => {
                 const isUserRow = player.id === user?.id;
@@ -306,34 +311,36 @@ const Leaderboard = () => {
                 return (
                   <Link
                     key={player.id || player.rank}
-                    to={player.username ? `/profile/${encodeURIComponent(player.username)}` : '#'}
+                    to={player.username ? `/profile/${encodeURIComponent(player.username)}` : "#"}
                     className={`flex flex-col sm:grid sm:grid-cols-12 gap-3 px-4 sm:px-6 py-4 transition-colors items-center ${
                       isUserRow
-                        ? "bg-red-950/40 border-l-4 border-red-600 ring-1 ring-red-500/40"
-                        : "hover:bg-white/[0.04]"
+                        ? "bg-[#CAFF33]/50 border-l-4 border-l-[#6D4AFF]"
+                        : "hover:bg-[#FBF8F1]"
                     }`}
                   >
                     {/* Rank Number */}
                     <div className="col-span-1 flex items-center gap-2 sm:justify-start w-full sm:w-auto">
                       <div
-                        className={`flex h-7 w-7 items-center justify-center rounded-full font-black text-xs ${
+                        className={`flex h-8 w-8 items-center justify-center rounded-xl border-2 border-gray-900 font-black text-xs shadow-nb-sm ${
                           player.rank === 1
-                            ? "bg-amber-500 text-slate-950"
+                            ? "bg-[#FFD43B] text-gray-900"
                             : player.rank === 2
-                            ? "bg-slate-400 text-slate-950"
-                            : player.rank === 3
-                            ? "bg-amber-700 text-white"
-                            : "bg-white/10 text-gray-300"
+                              ? "bg-gray-200 text-gray-900"
+                              : player.rank === 3
+                                ? "bg-amber-300 text-gray-900"
+                                : "bg-white text-gray-900"
                         }`}
                       >
                         {player.rank}
                       </div>
-                      <span className="sm:hidden text-xs text-gray-400 font-semibold">Rank #{player.rank}</span>
+                      <span className="sm:hidden text-xs text-gray-600 font-bold">
+                        Rank #{player.rank}
+                      </span>
                     </div>
 
                     {/* User Info */}
                     <div className="col-span-5 flex items-center gap-3 w-full">
-                      <div className="h-10 w-10 shrink-0 rounded-full overflow-hidden border border-white/10">
+                      <div className="h-10 w-10 shrink-0 rounded-full overflow-hidden border-2 border-gray-900">
                         {player.profile_image && !brokenImageIds.has(player.id) ? (
                           <img
                             src={getImageUrl(player.profile_image)}
@@ -342,36 +349,39 @@ const Leaderboard = () => {
                             onError={() => markImageBroken(player.id)}
                           />
                         ) : (
-                          <div className={`h-full w-full ${avatarSeed(player.name)} flex items-center justify-center font-extrabold text-sm text-white`}>
+                          <div className={`h-full w-full ${avatarSeed(player.name)} flex items-center justify-center font-extrabold text-sm`}>
                             {player.name.charAt(0)}
                           </div>
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <p className="font-bold text-white text-sm truncate">{player.name}</p>
-                          {player.role === 'vip' || player.membership_active ? (
-                            <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-black text-amber-300 border border-amber-500/30">
+                          <p className="font-bold text-gray-900 text-sm truncate">{player.name}</p>
+                          {player.role === "vip" || player.membership_active ? (
+                            <span className="rounded-md bg-[#FFD43B] px-1.5 py-0.5 text-[9px] font-black text-gray-900 border border-gray-900">
                               VIP
                             </span>
                           ) : null}
                         </div>
-                        <p className="text-xs text-gray-400 truncate">@{player.username || 'user'}</p>
+                        <p className="text-xs font-medium text-gray-500 truncate">
+                          @{player.username || "user"}
+                        </p>
                       </div>
                     </div>
 
                     {/* Level Badge */}
                     <div className="col-span-3 flex justify-start sm:justify-center w-full">
-                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide uppercase ${badgeClass}`}>
+                      <span className={`px-2.5 py-1 rounded-lg text-[10px] font-extrabold tracking-wide uppercase ${badgeClass}`}>
                         {badgeLabel}
                       </span>
                     </div>
 
-                    {/* XP Only */}
+                    {/* XP */}
                     <div className="col-span-3 flex items-center justify-between sm:justify-end gap-2 w-full text-right">
-                      <div>
-                        <p className="text-sm font-black text-red-400">{(player.points || 0).toLocaleString()} <span className="text-[10px] text-gray-400 font-semibold">XP</span></p>
-                      </div>
+                      <p className="text-sm font-black text-[#6D4AFF]">
+                        {(player.points || 0).toLocaleString()}{" "}
+                        <span className="text-[10px] text-gray-500 font-bold">XP</span>
+                      </p>
                     </div>
                   </Link>
                 );
@@ -381,24 +391,24 @@ const Leaderboard = () => {
 
           {/* Pagination Controls */}
           {!loading && !error && totalPages > 1 && (
-            <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between gap-3 text-sm">
+            <div className="px-6 py-4 border-t-2 border-gray-900 bg-[#FBF8F1] flex items-center justify-between gap-3 text-sm">
               <button
                 type="button"
                 onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                 disabled={currentPage <= 1}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white disabled:opacity-40 disabled:hover:bg-transparent"
+                className="nb-btn-white px-3.5 py-1.5 text-xs disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Sebelumnya</span>
               </button>
-              <span className="text-xs font-semibold text-gray-400">
+              <span className="text-xs font-extrabold text-gray-700">
                 Halaman {currentPage} / {totalPages}
               </span>
               <button
                 type="button"
                 onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
                 disabled={currentPage >= totalPages}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white disabled:opacity-40 disabled:hover:bg-transparent"
+                className="nb-btn-white px-3.5 py-1.5 text-xs disabled:opacity-40"
               >
                 <span>Berikutnya</span>
                 <ChevronRight className="h-4 w-4" />
