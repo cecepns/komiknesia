@@ -369,26 +369,26 @@ const Library = () => {
           {activeTabId === "bookmark" && (
             <>
               {!isAuthenticated ? (
-                <div className="flex flex-col items-center justify-center py-12">
-                  <div className="max-w-md w-full bg-gray-900 dark:bg-[#060d1f]/85 dark:backdrop-blur-md dark:border dark:border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-                    <div className="aspect-[4/3]">
+                <div className="flex flex-col items-center justify-center py-10">
+                  <div className="max-w-md w-full nb-card overflow-hidden">
+                    <div className="aspect-[4/3] bg-[#FBF8F1] border-b-2 border-gray-900 p-4">
                       <img
                         src={comingSoonImage}
                         alt="Login Required"
                         className="w-full h-full object-contain"
                       />
                     </div>
-                    <div className="p-6 text-center">
-                      <h2 className="text-2xl font-bold text-white mb-2">
+                    <div className="p-6 text-center bg-white">
+                      <h2 className="font-display text-2xl font-extrabold text-gray-900 mb-2">
                         Bookmark
                       </h2>
-                      <p className="text-gray-300 mb-6 text-sm">
+                      <p className="text-gray-600 font-medium mb-6 text-sm">
                         Silakan login untuk melihat daftar bookmark kamu
                       </p>
                       <button
                         type="button"
                         onClick={() => navigate("/akun")}
-                        className={`flex w-full items-center justify-center gap-2 py-3 text-base font-semibold ${contentCtaPrimary}`}
+                        className={`flex w-full items-center justify-center gap-2 py-3 text-base font-bold ${contentCtaPrimary}`}
                       >
                         <LogIn className="h-5 w-5 shrink-0" aria-hidden />
                         <span>Masuk</span>
@@ -505,24 +505,26 @@ const Library = () => {
           {activeTabId === "readlist" && (
             <>
               {!isAuthenticated ? (
-                <div className="flex flex-col items-center justify-center py-12">
-                  <div className="max-w-md w-full bg-gray-900 dark:bg-[#060d1f]/85 dark:backdrop-blur-md dark:border dark:border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-                    <div className="aspect-[4/3]">
+                <div className="flex flex-col items-center justify-center py-10">
+                  <div className="max-w-md w-full nb-card overflow-hidden">
+                    <div className="aspect-[4/3] bg-[#FBF8F1] border-b-2 border-gray-900 p-4">
                       <img
                         src={comingSoonImage}
                         alt="Login Required"
                         className="w-full h-full object-contain"
                       />
                     </div>
-                    <div className="p-6 text-center">
-                      <h2 className="text-2xl font-bold text-white mb-2">Readlist</h2>
-                      <p className="text-gray-300 mb-6 text-sm">
+                    <div className="p-6 text-center bg-white">
+                      <h2 className="font-display text-2xl font-extrabold text-gray-900 mb-2">
+                        Readlist
+                      </h2>
+                      <p className="text-gray-600 font-medium mb-6 text-sm">
                         Login untuk membuat readlist dan mengatur daftar baca kamu
                       </p>
                       <button
                         type="button"
                         onClick={() => navigate("/akun")}
-                        className={`flex w-full items-center justify-center gap-2 py-3 text-base font-semibold ${contentCtaPrimary}`}
+                        className={`flex w-full items-center justify-center gap-2 py-3 text-base font-bold ${contentCtaPrimary}`}
                       >
                         <LogIn className="h-5 w-5 shrink-0" aria-hidden />
                         <span>Masuk</span>

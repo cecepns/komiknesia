@@ -414,43 +414,35 @@ const Akun = () => {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-transparent">
-        <Loader2 className="h-10 w-10 animate-spin text-sky-600 dark:text-cyan-400" />
+      <div className="nb-dot-bg flex min-h-screen items-center justify-center">
+        <Loader2 className="h-10 w-10 animate-spin text-[#6D4AFF]" />
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50 text-gray-900 dark:bg-transparent dark:text-gray-100">
+    <div className="nb-dot-bg relative min-h-screen overflow-hidden text-gray-900">
       <Helmet>
-        <title>Akun | KomikNesia</title>
-        <meta name="description" content="Kelola akun KomikNesia: login, daftar, dan profil." />
+        <title>Akun | KingKomik</title>
+        <meta name="description" content="Kelola akun KingKomik: login, daftar, dan profil." />
       </Helmet>
 
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-45"
-        aria-hidden
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(14,165,233,0.12),transparent_42%),radial-gradient(circle_at_88%_78%,rgba(250,204,21,0.1),transparent_40%)] dark:bg-[radial-gradient(circle_at_18%_12%,rgba(56,189,248,0.14),transparent_40%),radial-gradient(circle_at_85%_80%,rgba(250,204,21,0.08),transparent_38%)]" />
-        <div className="absolute inset-0 [--grid:rgba(14,165,233,0.07)] [background-image:linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)] [background-size:40px_40px] dark:[--grid:rgba(56,189,248,0.1)]" />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-md px-4 py-14 md:py-24">
+      <div className="relative z-10 mx-auto max-w-md px-4 py-12 md:py-20">
         {isAuthenticated ? (
           /* Profile Page for Logged In Users */
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md shadow-2xl sm:p-8">
+          <div className="nb-card p-6 sm:p-8">
             <div className="mb-6 text-center">
-              <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
                 Profil
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-gray-400">
+              <p className="mt-2 text-sm font-medium leading-relaxed text-gray-600">
                 Kelola foto, data akun, dan keamanan password.
               </p>
             </div>
 
             <div className="mb-6 flex flex-col items-center">
               <div className="relative inline-block">
-                <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full bg-white/10 ring-4 ring-red-500/40">
+                <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-gray-900 bg-[#FBF8F1] shadow-nb-sm">
                   {user?.profile_image ? (
                     <img
                       src={getImageUrl(user.profile_image)}
@@ -458,12 +450,12 @@ const Akun = () => {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <span className="text-4xl font-bold text-red-400">
+                    <span className="font-display text-4xl font-extrabold text-[#6D4AFF]">
                       {(user?.username || 'U').charAt(0).toUpperCase()}
                     </span>
                   )}
                 </div>
-                <label className="absolute bottom-0 right-0 cursor-pointer rounded-full border border-red-500/50 bg-red-600 p-2.5 text-white shadow-lg transition-all duration-200 hover:bg-red-700 active:scale-95">
+                <label className="absolute bottom-0 right-0 cursor-pointer rounded-full border-2 border-gray-900 bg-[#CAFF33] p-2.5 text-gray-900 shadow-nb-sm transition-all duration-150 hover:bg-[#b8f020] active:scale-95">
                   <input
                     type="file"
                     accept="image/*"
@@ -478,28 +470,28 @@ const Akun = () => {
                   )}
                 </label>
               </div>
-              <p className="mt-3 text-xs text-gray-400">Tap ikon kamera untuk ganti foto</p>
+              <p className="mt-3 text-xs font-medium text-gray-500">Tap ikon kamera untuk ganti foto</p>
             </div>
 
             {user?.membership_active && (
-              <div className="mb-6 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-left text-sm text-amber-200 shadow-md">
-                <p className="font-semibold text-amber-300">Premium Member</p>
-                <p className="mt-0.5 text-amber-200/90">
+              <div className="mb-6 rounded-2xl border-2 border-gray-900 bg-[#FFD43B] px-4 py-3 text-left text-sm text-gray-900 shadow-nb-sm">
+                <p className="font-extrabold text-gray-900">Premium Member</p>
+                <p className="mt-0.5 font-medium text-gray-800">
                   Aktif sampai{' '}
                   {formatMembershipDate(user?.membership_expires_at) || 'waktu yang tidak ditentukan'}
                 </p>
               </div>
             )}
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-xl sm:p-6">
-              <h2 className="mb-4 text-left text-sm font-bold uppercase tracking-wide text-white">
+            <div className="rounded-2xl border-2 border-gray-900 bg-[#FBF8F1] p-5 shadow-nb-sm sm:p-6">
+              <h2 className="mb-4 text-left font-display text-sm font-extrabold uppercase tracking-wide text-gray-900">
                 Data profil
               </h2>
-              <form onSubmit={handleUpdateProfileInfo} className="space-y-5 text-left">
+              <form onSubmit={handleUpdateProfileInfo} className="space-y-4 text-left">
                 <div>
                   <label
                     htmlFor="akun-profile-name"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-300"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Nama
                   </label>
@@ -508,7 +500,7 @@ const Akun = () => {
                     type="text"
                     value={profileName}
                     onChange={(e) => setProfileName(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     disabled={profileLoading}
                     required
                     autoComplete="name"
@@ -517,7 +509,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-profile-username"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-300"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Username
                   </label>
@@ -526,7 +518,7 @@ const Akun = () => {
                     type="text"
                     value={profileUsername}
                     onChange={(e) => setProfileUsername(e.target.value.toLowerCase().replace(/\s+/g, ''))}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     disabled={profileLoading}
                     minLength={3}
                     required
@@ -536,7 +528,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-profile-email"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-300"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Email
                   </label>
@@ -545,7 +537,7 @@ const Akun = () => {
                     type="email"
                     value={profileEmail}
                     onChange={(e) => setProfileEmail(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     disabled={profileLoading}
                     placeholder="email@contoh.com"
                     autoComplete="email"
@@ -554,7 +546,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-profile-bio"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-300"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Bio
                   </label>
@@ -562,20 +554,20 @@ const Akun = () => {
                     id="akun-profile-bio"
                     value={profileBio}
                     onChange={(e) => setProfileBio(e.target.value)}
-                    className="min-h-[7rem] w-full resize-y rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="min-h-[7rem] w-full resize-y rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     disabled={profileLoading}
                     rows={4}
                     maxLength={500}
                     placeholder="Tulis bio singkat tentang kamu..."
                   />
-                  <p className="mt-1.5 text-xs text-gray-400">
+                  <p className="mt-1.5 text-xs font-medium text-gray-500">
                     {profileBio.length}/500 karakter
                   </p>
                 </div>
                 <button
                   type="submit"
                   disabled={profileLoading}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-red-600 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-red-700 active:scale-98 disabled:pointer-events-none disabled:opacity-55"
+                  className="nb-btn nb-btn-primary w-full py-3.5 text-[15px] font-extrabold disabled:pointer-events-none disabled:opacity-55"
                 >
                   {profileLoading ? <Loader2 className="h-5 w-5 shrink-0 animate-spin" /> : null}
                   Simpan profil
@@ -583,15 +575,15 @@ const Akun = () => {
               </form>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-xl sm:p-6">
-              <h2 className="mb-4 text-left text-sm font-bold uppercase tracking-wide text-white">
+            <div className="mt-6 rounded-2xl border-2 border-gray-900 bg-[#FBF8F1] p-5 shadow-nb-sm sm:p-6">
+              <h2 className="mb-4 text-left font-display text-sm font-extrabold uppercase tracking-wide text-gray-900">
                 Ubah password
               </h2>
-              <form onSubmit={handleUpdatePassword} className="space-y-5 text-left">
+              <form onSubmit={handleUpdatePassword} className="space-y-4 text-left">
                 <div>
                   <label
                     htmlFor="akun-pw-current"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-300"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Password lama
                   </label>
@@ -600,16 +592,16 @@ const Akun = () => {
                     type="password"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     disabled={passwordLoading}
                     autoComplete="current-password"
                   />
                 </div>
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
                     <label
                       htmlFor="akun-pw-new"
-                      className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-300"
+                      className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                     >
                       Password baru
                     </label>
@@ -618,7 +610,7 @@ const Akun = () => {
                       type="password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                      className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                       disabled={passwordLoading}
                       autoComplete="new-password"
                     />
@@ -626,7 +618,7 @@ const Akun = () => {
                   <div>
                     <label
                       htmlFor="akun-pw-confirm"
-                      className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-300"
+                      className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                     >
                       Konfirmasi password baru
                     </label>
@@ -635,7 +627,7 @@ const Akun = () => {
                       type="password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                      className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                       disabled={passwordLoading}
                       autoComplete="new-password"
                     />
@@ -644,7 +636,7 @@ const Akun = () => {
                 <button
                   type="submit"
                   disabled={passwordLoading}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-red-600 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-red-700 active:scale-98 disabled:pointer-events-none disabled:opacity-55"
+                  className="nb-btn nb-btn-primary w-full py-3.5 text-[15px] font-extrabold disabled:pointer-events-none disabled:opacity-55"
                 >
                   {passwordLoading ? <Loader2 className="h-5 w-5 shrink-0 animate-spin" /> : null}
                   Simpan password
@@ -658,7 +650,7 @@ const Akun = () => {
                 logout();
                 toast.success('Berhasil keluar.');
               }}
-              className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 py-3.5 text-[15px] font-bold text-gray-200 shadow-md transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-98"
+              className="nb-btn nb-btn-white mt-6 w-full py-3.5 text-[15px] font-extrabold text-gray-900"
             >
               <LogOut className="h-5 w-5 shrink-0" />
               Keluar
@@ -666,19 +658,19 @@ const Akun = () => {
           </div>
         ) : (
           /* Authentication Forms */
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md shadow-2xl sm:p-8">
+          <div className="nb-card p-6 sm:p-8">
             {/* Header */}
             <div className="mb-6 text-center">
-              <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
                 {mode === 'login' && 'Masuk Akun'}
                 {mode === 'register' && 'Daftar Akun Baru'}
                 {mode === 'register_otp' && 'Verifikasi Email'}
                 {mode === 'forgot_password' && 'Lupa Password'}
                 {mode === 'reset_password' && 'Atur Password Baru'}
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-gray-400">
+              <p className="mt-2 text-sm font-medium leading-relaxed text-gray-600">
                 {mode === 'login' && 'Masuk untuk mengakses bookmark, histori baca, dan fitur premium.'}
-                {mode === 'register' && 'Buat akun KomikNesia gratis untuk pengalaman membaca terbaik.'}
+                {mode === 'register' && 'Buat akun KingKomik gratis untuk pengalaman membaca terbaik.'}
                 {mode === 'register_otp' && `Masukkan 6 digit kode OTP yang telah dikirim ke ${email}.`}
                 {mode === 'forgot_password' && 'Masukkan username atau email Anda untuk menerima kode reset.'}
                 {mode === 'reset_password' && `Masukkan kode OTP yang dikirim ke ${maskedEmail || resetEmail}.`}
@@ -687,14 +679,14 @@ const Akun = () => {
 
             {/* Mode Switcher Tabs for Login / Register */}
             {(mode === 'login' || mode === 'register') && (
-              <div className="mb-6 flex gap-1 rounded-2xl border border-white/10 bg-white/5 p-1">
+              <div className="mb-6 flex gap-2 rounded-2xl border-2 border-gray-900 bg-[#FBF8F1] p-1.5">
                 <button
                   type="button"
                   onClick={() => setMode('login')}
-                  className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all duration-200 ${
+                  className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-extrabold transition-all duration-150 ${
                     mode === 'login'
-                      ? 'bg-red-600 text-white shadow-md'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white'
+                      ? 'border-2 border-gray-900 bg-[#6D4AFF] text-white shadow-nb-sm'
+                      : 'text-gray-700 hover:bg-white hover:text-gray-900'
                   }`}
                 >
                   <LogIn className="h-4 w-4 shrink-0" />
@@ -703,10 +695,10 @@ const Akun = () => {
                 <button
                   type="button"
                   onClick={() => setMode('register')}
-                  className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all duration-200 ${
+                  className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-extrabold transition-all duration-150 ${
                     mode === 'register'
-                      ? 'bg-red-600 text-white shadow-md'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white'
+                      ? 'border-2 border-gray-900 bg-[#6D4AFF] text-white shadow-nb-sm'
+                      : 'text-gray-700 hover:bg-white hover:text-gray-900'
                   }`}
                 >
                   <UserPlus className="h-4 w-4 shrink-0" />
@@ -717,11 +709,11 @@ const Akun = () => {
 
             {/* 1. LOGIN FORM */}
             {mode === 'login' && (
-              <form onSubmit={handleLogin} className="space-y-5">
+              <form onSubmit={handleLogin} className="space-y-4">
                 <div>
                   <label
                     htmlFor="akun-login-username"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Username atau email
                   </label>
@@ -730,7 +722,7 @@ const Akun = () => {
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="Username atau email"
                     required
                     disabled={loading}
@@ -738,10 +730,10 @@ const Akun = () => {
                   />
                 </div>
                 <div>
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="mb-1.5 flex items-center justify-between">
                     <label
                       htmlFor="akun-login-password"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                      className="block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                     >
                       Password
                     </label>
@@ -751,7 +743,7 @@ const Akun = () => {
                         setForgotIdentifier(username || '');
                         setMode('forgot_password');
                       }}
-                      className="text-xs font-medium text-red-500 hover:text-red-400 underline transition-colors"
+                      className="text-xs font-bold text-[#6D4AFF] hover:underline transition-colors"
                     >
                       Lupa password?
                     </button>
@@ -761,7 +753,7 @@ const Akun = () => {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="••••••••"
                     required
                     disabled={loading}
@@ -772,7 +764,7 @@ const Akun = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-red-700 active:scale-98 disabled:pointer-events-none disabled:opacity-55"
+                  className="nb-btn nb-btn-primary mt-2 w-full py-3.5 text-[15px] font-extrabold disabled:pointer-events-none disabled:opacity-55"
                 >
                   {loading ? (
                     <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
@@ -790,7 +782,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-reg-name"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Nama Lengkap *
                   </label>
@@ -799,7 +791,7 @@ const Akun = () => {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="Nama Anda"
                     required
                     disabled={loading}
@@ -809,7 +801,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-reg-username"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Username * (min. 3 karakter)
                   </label>
@@ -818,7 +810,7 @@ const Akun = () => {
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s+/g, ''))}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="username_kamu"
                     required
                     minLength={3}
@@ -829,7 +821,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-reg-email"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Email Aktif * (untuk verifikasi OTP)
                   </label>
@@ -838,7 +830,7 @@ const Akun = () => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="nama@email.com"
                     required
                     disabled={loading}
@@ -848,7 +840,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-reg-password"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Password * (min. 6 karakter)
                   </label>
@@ -857,7 +849,7 @@ const Akun = () => {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="••••••••"
                     required
                     minLength={6}
@@ -870,7 +862,7 @@ const Akun = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-red-700 active:scale-98 disabled:pointer-events-none disabled:opacity-55"
+                    className="nb-btn nb-btn-primary w-full py-3.5 text-[15px] font-extrabold disabled:pointer-events-none disabled:opacity-55"
                   >
                     {loading ? (
                       <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
@@ -886,13 +878,13 @@ const Akun = () => {
             {/* 3. REGISTER OTP VERIFICATION - STEP 2 */}
             {mode === 'register_otp' && (
               <form onSubmit={handleVerifyRegisterOtp} className="space-y-5">
-                <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-center">
-                  <Mail className="mx-auto h-8 w-8 text-red-400 mb-2" />
-                  <p className="text-xs text-gray-300">
+                <div className="rounded-2xl border-2 border-gray-900 bg-[#FFD43B]/35 p-4 text-center">
+                  <Mail className="mx-auto mb-2 h-8 w-8 text-[#6D4AFF]" />
+                  <p className="text-xs font-medium text-gray-700">
                     Kami telah mengirimkan 6 digit kode OTP ke:
                   </p>
-                  <p className="font-semibold text-white mt-1 text-sm">{email}</p>
-                  <p className="text-[11px] text-gray-400 mt-1">
+                  <p className="mt-1 text-sm font-extrabold text-gray-900">{email}</p>
+                  <p className="mt-1 text-[11px] font-medium text-gray-600">
                     Cek folder Inbox atau Spam email Anda.
                   </p>
                 </div>
@@ -900,7 +892,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-reg-otp"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200 text-center"
+                    className="mb-2 block text-center text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Kode OTP (6 Digit)
                   </label>
@@ -910,7 +902,7 @@ const Akun = () => {
                     maxLength={6}
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center font-mono text-2xl tracking-[8px] font-bold text-red-400 placeholder:text-gray-600 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-center font-mono text-2xl font-extrabold tracking-[8px] text-[#6D4AFF] placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="••••••"
                     required
                     disabled={loading}
@@ -918,13 +910,13 @@ const Akun = () => {
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-gray-400">
+                <div className="flex items-center justify-between text-xs font-medium text-gray-600">
                   <span>Tidak menerima kode?</span>
                   <button
                     type="button"
                     onClick={handleResendRegisterOtp}
                     disabled={resendCooldown > 0 || loading}
-                    className="font-semibold text-red-500 hover:text-red-400 disabled:text-gray-500 transition-colors flex items-center gap-1"
+                    className="flex items-center gap-1 font-bold text-[#6D4AFF] hover:underline disabled:text-gray-400 transition-colors"
                   >
                     <RefreshCw className="h-3 w-3" />
                     {resendCooldown > 0 ? `Kirim ulang (${resendCooldown}s)` : 'Kirim Ulang OTP'}
@@ -934,7 +926,7 @@ const Akun = () => {
                 <button
                   type="submit"
                   disabled={loading || otpCode.length < 6}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-red-700 active:scale-98 disabled:pointer-events-none disabled:opacity-55"
+                  className="nb-btn nb-btn-primary w-full py-3.5 text-[15px] font-extrabold disabled:pointer-events-none disabled:opacity-55"
                 >
                   {loading ? (
                     <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
@@ -947,7 +939,7 @@ const Akun = () => {
                 <button
                   type="button"
                   onClick={() => setMode('register')}
-                  className="flex w-full items-center justify-center gap-2 text-xs font-medium text-gray-400 hover:text-white transition-colors"
+                  className="flex w-full items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Ubah data pendaftaran
@@ -961,7 +953,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-forgot-identifier"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Email atau Username Terdaftar
                   </label>
@@ -970,7 +962,7 @@ const Akun = () => {
                     type="text"
                     value={forgotIdentifier}
                     onChange={(e) => setForgotIdentifier(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="nama@email.com atau username"
                     required
                     disabled={loading}
@@ -981,7 +973,7 @@ const Akun = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-red-700 active:scale-98 disabled:pointer-events-none disabled:opacity-55"
+                  className="nb-btn nb-btn-primary w-full py-3.5 text-[15px] font-extrabold disabled:pointer-events-none disabled:opacity-55"
                 >
                   {loading ? (
                     <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
@@ -994,7 +986,7 @@ const Akun = () => {
                 <button
                   type="button"
                   onClick={() => setMode('login')}
-                  className="flex w-full items-center justify-center gap-2 text-xs font-medium text-gray-400 hover:text-white transition-colors"
+                  className="flex w-full items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Kembali ke Halaman Login
@@ -1005,18 +997,18 @@ const Akun = () => {
             {/* 5. RESET PASSWORD - STEP 2 */}
             {mode === 'reset_password' && (
               <form onSubmit={handleVerifyResetPassword} className="space-y-4">
-                <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-center">
-                  <KeyRound className="mx-auto h-7 w-7 text-red-400 mb-1" />
-                  <p className="text-xs text-gray-300">
+                <div className="rounded-2xl border-2 border-gray-900 bg-[#FFD43B]/35 p-4 text-center">
+                  <KeyRound className="mx-auto mb-1 h-7 w-7 text-[#6D4AFF]" />
+                  <p className="text-xs font-medium text-gray-700">
                     Kode verifikasi reset telah dikirim ke:
                   </p>
-                  <p className="font-semibold text-white text-sm mt-0.5">{maskedEmail || resetEmail}</p>
+                  <p className="mt-0.5 text-sm font-extrabold text-gray-900">{maskedEmail || resetEmail}</p>
                 </div>
 
                 <div>
                   <label
                     htmlFor="akun-reset-otp"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Kode OTP (6 Digit) *
                   </label>
@@ -1026,7 +1018,7 @@ const Akun = () => {
                     maxLength={6}
                     value={resetOtpCode}
                     onChange={(e) => setResetOtpCode(e.target.value.replace(/\D/g, ''))}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-center text-xl tracking-[6px] font-bold text-red-400 placeholder:text-gray-600 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-2.5 text-center font-mono text-xl font-extrabold tracking-[6px] text-[#6D4AFF] placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="••••••"
                     required
                     disabled={loading}
@@ -1037,7 +1029,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-reset-newpw"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Password Baru * (min. 6 karakter)
                   </label>
@@ -1046,7 +1038,7 @@ const Akun = () => {
                     type="password"
                     value={resetNewPassword}
                     onChange={(e) => setResetNewPassword(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="Password baru Anda"
                     required
                     minLength={6}
@@ -1058,7 +1050,7 @@ const Akun = () => {
                 <div>
                   <label
                     htmlFor="akun-reset-confirmpw"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-gray-200"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900"
                   >
                     Konfirmasi Password Baru *
                   </label>
@@ -1067,7 +1059,7 @@ const Akun = () => {
                     type="password"
                     value={resetConfirmPassword}
                     onChange={(e) => setResetConfirmPassword(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-gray-100 placeholder:text-gray-500 outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+                    className="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm"
                     placeholder="Ulangi password baru"
                     required
                     minLength={6}
@@ -1076,13 +1068,13 @@ const Akun = () => {
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-gray-400 pt-1">
+                <div className="flex items-center justify-between pt-1 text-xs font-medium text-gray-600">
                   <span>Tidak menerima kode?</span>
                   <button
                     type="button"
                     onClick={handleRequestForgotOtp}
                     disabled={resendCooldown > 0 || loading}
-                    className="font-semibold text-red-500 hover:text-red-400 disabled:text-gray-500 transition-colors flex items-center gap-1"
+                    className="flex items-center gap-1 font-bold text-[#6D4AFF] hover:underline disabled:text-gray-400 transition-colors"
                   >
                     <RefreshCw className="h-3 w-3" />
                     {resendCooldown > 0 ? `Kirim ulang (${resendCooldown}s)` : 'Kirim Ulang OTP'}
@@ -1093,7 +1085,7 @@ const Akun = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-200 hover:bg-red-700 active:scale-98 disabled:pointer-events-none disabled:opacity-55"
+                    className="nb-btn nb-btn-primary w-full py-3.5 text-[15px] font-extrabold disabled:pointer-events-none disabled:opacity-55"
                   >
                     {loading ? (
                       <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
@@ -1107,7 +1099,7 @@ const Akun = () => {
                 <button
                   type="button"
                   onClick={() => setMode('login')}
-                  className="flex w-full items-center justify-center gap-2 text-xs font-medium text-gray-400 hover:text-white transition-colors"
+                  className="flex w-full items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Batal & Kembali ke Login

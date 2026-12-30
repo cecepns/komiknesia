@@ -164,15 +164,15 @@ const ChapterAccessLink = ({
         >
           {label != null || meta != null ? (
             <>
-              <span className="relative z-10 flex min-w-0 items-center gap-2 font-semibold">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b]" />
-                <span className="truncate text-amber-300">{label}</span>
+              <span className="relative z-10 flex min-w-0 items-center gap-2 font-bold">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-gray-900" />
+                <span className="truncate text-gray-900">{label}</span>
                 {showLockIcon ? (
-                  <Lock className="h-3.5 w-3.5 shrink-0 text-amber-400 dark:text-amber-300" aria-hidden />
+                  <Lock className="h-3.5 w-3.5 shrink-0 text-gray-900" aria-hidden />
                 ) : null}
               </span>
               {meta ? (
-                <span className="relative z-10 shrink-0 pl-2 text-[11px] md:text-xs text-amber-200/75 dark:text-amber-200/70">
+                <span className="relative z-10 shrink-0 pl-2 text-[11px] md:text-xs font-semibold text-gray-800">
                   {meta}
                 </span>
               ) : null}
@@ -203,12 +203,12 @@ const ChapterAccessLink = ({
     >
       {label != null || meta != null ? (
         <>
-          <span className="relative z-10 flex min-w-0 items-center gap-2 font-semibold">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-red-600 shadow-[0_0_6px_#dc2626]" />
-            <span className="truncate text-gray-700 dark:text-white">{label}</span>
+          <span className="relative z-10 flex min-w-0 items-center gap-2 font-bold">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#6D4AFF]" />
+            <span className="truncate text-gray-900">{label}</span>
           </span>
           {meta ? (
-            <span className="relative z-10 shrink-0 pl-2 text-[11px] md:text-xs text-gray-500 dark:text-gray-400">
+            <span className="relative z-10 shrink-0 pl-2 text-[11px] md:text-xs font-semibold text-gray-600">
               {meta}
             </span>
           ) : null}
