@@ -682,7 +682,7 @@ const forgotPassword = async (req, res) => {
     );
 
     // Determine frontend URL for direct reset link
-    const origin = req.headers.origin || req.headers.referer || process.env.FRONTEND_URL || 'https://komiknesia.asia';
+    const origin = req.headers.origin || req.headers.referer || process.env.FRONTEND_URL || 'https://kingkomik.cloud';
     const frontendBase = String(origin).replace(/\/+$/, '').split('?')[0].replace(/\/akun$/, '');
     const resetLink = `${frontendBase}/akun?mode=reset_password&email=${encodeURIComponent(user.email)}&otp=${otpCode}`;
 
