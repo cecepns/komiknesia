@@ -1070,20 +1070,20 @@ const ChapterReader = () => {
           aria-modal="true"
           aria-label="Bagikan Chapter Ini"
         >
-          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-slate-900 p-5 text-left shadow-2xl">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-white">Bagikan Chapter Ini</h3>
+          <div className="nb-card max-h-[90vh] w-full max-w-md overflow-y-auto p-5 text-left">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="font-display text-lg font-extrabold text-gray-900">Bagikan Chapter Ini</h3>
               <button
                 type="button"
                 onClick={() => setChapterSharePopupOpen(false)}
-                className="rounded-lg p-1.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-lg border-2 border-gray-900 bg-[#FBF8F1] p-1.5 text-gray-900 transition-colors hover:bg-[#CAFF33]"
                 aria-label="Tutup"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <p className="mb-4 text-sm text-slate-400">
+            <p className="mb-4 text-sm font-medium text-gray-600">
               Pilih cara membagikan tautan chapter komik ini ke teman atau medsos kamu.
             </p>
 
@@ -1093,9 +1093,9 @@ const ChapterReader = () => {
                 onClick={() => {
                   copyChapterShareLink('default');
                 }}
-                className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-left text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="flex w-full items-center gap-3 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] px-3 py-3 text-left text-sm font-bold text-gray-900 shadow-nb-sm transition-colors hover:bg-[#CAFF33]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-600">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-2 border-gray-900 bg-[#6D4AFF] text-white">
                   <Copy className="h-5 w-5" aria-hidden />
                 </span>
                 <span>Salin tautan</span>
@@ -1105,7 +1105,7 @@ const ChapterReader = () => {
                 url={chapterShareUrl}
                 title={chapterShareTitle}
                 separator=" — "
-                className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-left text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="flex w-full items-center gap-3 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] px-3 py-3 text-left text-sm font-bold text-gray-900 shadow-nb-sm transition-colors hover:bg-[#CAFF33]"
                 resetButtonStyle={false}
                 onClick={() => setChapterSharePopupOpen(false)}
               >
@@ -1116,7 +1116,7 @@ const ChapterReader = () => {
               <TwitterShareButton
                 url={chapterShareUrl}
                 title={chapterShareTitle}
-                className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-left text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="flex w-full items-center gap-3 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] px-3 py-3 text-left text-sm font-bold text-gray-900 shadow-nb-sm transition-colors hover:bg-[#CAFF33]"
                 resetButtonStyle={false}
                 onClick={() => setChapterSharePopupOpen(false)}
               >
@@ -1127,9 +1127,9 @@ const ChapterReader = () => {
               <button
                 type="button"
                 onClick={() => copyChapterShareLink('tiktok')}
-                className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-left text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="flex w-full items-center gap-3 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] px-3 py-3 text-left text-sm font-bold text-gray-900 shadow-nb-sm transition-colors hover:bg-[#CAFF33]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-black text-lg font-bold tracking-tight text-white ring-1 ring-white/20" aria-hidden>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-2 border-gray-900 bg-gray-900 text-lg font-bold tracking-tight text-white" aria-hidden>
                   TT
                 </span>
                 <span>TikTok</span>
@@ -1138,7 +1138,7 @@ const ChapterReader = () => {
               <TelegramShareButton
                 url={chapterShareUrl}
                 title={chapterShareTitle}
-                className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-left text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="flex w-full items-center gap-3 rounded-xl border-2 border-gray-900 bg-[#FBF8F1] px-3 py-3 text-left text-sm font-bold text-gray-900 shadow-nb-sm transition-colors hover:bg-[#CAFF33]"
                 resetButtonStyle={false}
                 onClick={() => setChapterSharePopupOpen(false)}
               >

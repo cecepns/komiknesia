@@ -6,13 +6,13 @@ import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'react-toastify';
 
 const labelClass =
-  'mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-300';
+  'mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gray-900';
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-white shadow-sm outline-none transition-all placeholder:text-gray-500 focus:border-red-500/60 focus:ring-2 focus:ring-red-500/25';
+  'w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-3 text-[15px] font-medium text-gray-900 placeholder:text-gray-400 outline-none transition-all focus:border-[#6D4AFF] focus:shadow-nb-sm';
 
 const primaryBtnClass =
-  'mt-1 flex w-full items-center justify-center gap-2 rounded-2xl bg-red-600 py-3.5 text-[15px] font-bold text-white shadow-lg transition-all duration-200 hover:bg-red-500 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-55';
+  'nb-btn nb-btn-primary mt-1 w-full py-3.5 text-[15px] font-extrabold disabled:pointer-events-none disabled:opacity-55';
 
 const LoginModal = ({ open, onClose, onSuccess, title, description }) => {
   const { login, register } = useAuth();
@@ -155,13 +155,13 @@ const LoginModal = ({ open, onClose, onSuccess, title, description }) => {
 
       <div className="relative z-[1] flex min-h-[100dvh] min-h-full items-center justify-center px-4 py-8 sm:px-6 sm:py-10">
         <div className="relative w-full max-w-md pb-5">
-          <div className="relative overflow-visible rounded-3xl border border-white/10 bg-slate-900/95 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+          <div className="nb-card relative overflow-visible p-6 sm:p-8">
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); onClose?.(); }}
             onMouseDown={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
-            className="absolute right-4 top-4 rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
+            className="absolute right-4 top-4 rounded-lg border-2 border-gray-900 bg-[#FBF8F1] p-1.5 text-gray-900 transition-colors hover:bg-[#CAFF33]"
             aria-label="Tutup"
           >
             <X className="h-5 w-5" />
@@ -170,24 +170,24 @@ const LoginModal = ({ open, onClose, onSuccess, title, description }) => {
           <div className="mb-6 pr-10 text-center">
             <h2
               id="login-modal-title"
-              className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+              className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl"
             >
               {title || 'Login diperlukan'}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-400">
+            <p className="mt-2 text-sm font-medium leading-relaxed text-gray-600">
               {description ||
                 'Chapter terbaru dapat dibaca setelah login. Setelah 2 jam dari rilis, chapter ini bisa dibaca tanpa login.'}
             </p>
           </div>
 
-          <div className="mb-6 flex gap-1 rounded-2xl border border-white/10 bg-white/5 p-1">
+          <div className="mb-6 flex gap-2 rounded-2xl border-2 border-gray-900 bg-[#FBF8F1] p-1.5">
             <button
               type="button"
               onClick={() => setMode('login')}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all duration-200 ${
+              className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-extrabold transition-all duration-150 ${
                 mode === 'login'
-                  ? 'bg-red-600 text-white shadow-md font-bold'
-                  : 'text-gray-400 hover:text-gray-200'
+                  ? 'border-2 border-gray-900 bg-[#6D4AFF] text-white shadow-nb-sm'
+                  : 'text-gray-700 hover:bg-white hover:text-gray-900'
               }`}
             >
               <LogIn className="h-4 w-4 shrink-0" />
@@ -196,10 +196,10 @@ const LoginModal = ({ open, onClose, onSuccess, title, description }) => {
             <button
               type="button"
               onClick={() => setMode('register')}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all duration-200 ${
+              className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-extrabold transition-all duration-150 ${
                 mode === 'register'
-                  ? 'bg-red-600 text-white shadow-md font-bold'
-                  : 'text-gray-400 hover:text-gray-200'
+                  ? 'border-2 border-gray-900 bg-[#6D4AFF] text-white shadow-nb-sm'
+                  : 'text-gray-700 hover:bg-white hover:text-gray-900'
               }`}
             >
               <UserPlus className="h-4 w-4 shrink-0" />
@@ -208,7 +208,7 @@ const LoginModal = ({ open, onClose, onSuccess, title, description }) => {
           </div>
 
           {mode === 'login' ? (
-            <form onSubmit={handleLogin} className="space-y-5">
+            <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <label htmlFor="login-modal-username" className={labelClass}>
                   Username atau email
@@ -241,16 +241,15 @@ const LoginModal = ({ open, onClose, onSuccess, title, description }) => {
                   autoComplete="current-password"
                 />
               </div>
-              <p className="text-center text-sm leading-relaxed text-gray-400">
+              <p className="text-center text-sm font-medium leading-relaxed text-gray-600">
                 Lupa sandi?{' '}
                 <Link
-                  to="/contact"
+                  to="/login?mode=forgot_password"
                   onClick={onClose}
-                  className="font-semibold text-red-400 underline decoration-red-500/40 underline-offset-2 transition-colors hover:text-red-300"
+                  className="font-bold text-[#6D4AFF] underline underline-offset-2 transition-colors hover:text-[#5B3DF5]"
                 >
-                  Hubungi admin
+                  Reset password
                 </Link>
-                .
               </p>
               <div className="pb-1">
                 <button type="submit" disabled={loading} className={primaryBtnClass}>

@@ -557,65 +557,72 @@ const syncChapterImages = async (req, res) => {
   }
 };
 
+async function syncMangaDeltaBySlug(slug, { mode = 'delta', withImages = true } = {}) {
+  const detail = await fetchKomikuMangaDetail(slug);
+  const { mangaId, mangaCreated } = await upsertKomikuMangaRecord(detail);
+
+  const [existingChapters] = await db.execute(
+    'SELECT slug, chapter_number FROM chapters WHERE manga_id = ?',
+    [mangaId]
+  );
+  const existingSlugs = new Set(existingChapters.map((c) => c.slug));
+  const existingNums = new Set(existingChapters.map((c) => String(c.chapter_number)));
+
+  const targetChapters =
+    mode === 'full'
+      ? detail.chapters
+      : detail.chapters.filter(
+          (c) => !existingSlugs.has(c.slug) && !existingNums.has(String(c.chapterNumber))
+        );
+
+  const chapterResults = [];
+  for (const ch of targetChapters) {
+    const { chapterId, chapterCreated } = await ensureChapterRecord(mangaId, ch);
+    let imagesCount = 0;
+    if (withImages) {
+      const images = await fetchKomikuChapterImages(ch.slug);
+      if (images.length > 0) {
+        await db.execute('DELETE FROM chapter_images WHERE chapter_id = ?', [chapterId]);
+        for (let i = 0; i < images.length; i++) {
+          await db.execute(
+            'INSERT INTO chapter_images (chapter_id, image_path, page_number) VALUES (?, ?, ?)',
+            [chapterId, images[i], i + 1]
+          );
+        }
+        imagesCount = images.length;
+      }
+    }
+    chapterResults.push({
+      chapterId,
+      chapterCreated,
+      slug: ch.slug,
+      imagesCount,
+    });
+  }
+
+  await refreshMangaChapterActivity(mangaId);
+  invalidateContentsCaches();
+
+  return {
+    source: SOURCE,
+    mangaId,
+    mangaCreated,
+    title: detail.title,
+    slug: detail.slug,
+    chaptersSynced: chapterResults.length,
+    chapters: chapterResults,
+  };
+}
+
 const syncMangaBySlug = async (req, res) => {
   try {
     const { slug } = req.params;
     const { mode = 'delta', withImages = true } = req.body || {};
-
-    const detail = await fetchKomikuMangaDetail(slug);
-    const { mangaId, mangaCreated } = await upsertKomikuMangaRecord(detail);
-
-    const [existingChapters] = await db.execute(
-      'SELECT slug, chapter_number FROM chapters WHERE manga_id = ?',
-      [mangaId]
-    );
-    const existingSlugs = new Set(existingChapters.map((c) => c.slug));
-    const existingNums = new Set(existingChapters.map((c) => String(c.chapter_number)));
-
-    const targetChapters =
-      mode === 'full'
-        ? detail.chapters
-        : detail.chapters.filter(
-            (c) => !existingSlugs.has(c.slug) && !existingNums.has(String(c.chapterNumber))
-          );
-
-    const chapterResults = [];
-    for (const ch of targetChapters) {
-      const { chapterId, chapterCreated } = await ensureChapterRecord(mangaId, ch);
-      let imagesCount = 0;
-      if (withImages) {
-        const images = await fetchKomikuChapterImages(ch.slug);
-        if (images.length > 0) {
-          await db.execute('DELETE FROM chapter_images WHERE chapter_id = ?', [chapterId]);
-          for (let i = 0; i < images.length; i++) {
-            await db.execute(
-              'INSERT INTO chapter_images (chapter_id, image_path, page_number) VALUES (?, ?, ?)',
-              [chapterId, images[i], i + 1]
-            );
-          }
-          imagesCount = images.length;
-        }
-      }
-      chapterResults.push({
-        chapterId,
-        chapterCreated,
-        slug: ch.slug,
-        imagesCount,
-      });
-    }
-
-    await refreshMangaChapterActivity(mangaId);
-    invalidateContentsCaches();
+    const result = await syncMangaDeltaBySlug(slug, { mode, withImages });
 
     res.json({
       status: true,
-      source: SOURCE,
-      mangaId,
-      mangaCreated,
-      title: detail.title,
-      slug: detail.slug,
-      chaptersSynced: chapterResults.length,
-      chapters: chapterResults,
+      ...result,
     });
   } catch (error) {
     console.error('[KomikuSync] syncMangaBySlug error:', error?.message || error);
@@ -631,4 +638,6 @@ module.exports = {
   syncMangaInit,
   syncChapterImages,
   syncMangaBySlug,
+  fetchBrowseFeed,
+  syncMangaDeltaBySlug,
 };

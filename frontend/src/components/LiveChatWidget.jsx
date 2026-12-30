@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { MessageCircle, Send, Smile, X, Eye, EyeOff, Image as ImageIcon, Film } from "lucide-react";
 import { io } from "socket.io-client";
@@ -219,7 +220,7 @@ function renderChatMessageBody(text) {
       </div>
     );
   }
-  return <div className="mt-1 text-gray-300 text-xs sm:text-sm">{parseBBCode(text)}</div>;
+  return <div className="mt-1 text-gray-900 font-medium text-xs sm:text-sm">{parseBBCode(text)}</div>;
 }
 
 const LiveChatWidget = () => {
@@ -466,12 +467,23 @@ const LiveChatWidget = () => {
     });
   };
 
-  return (
+  useEffect(() => {
+    if (!chatOpen) return;
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+    if (!isMobile) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [chatOpen]);
+
+  return createPortal(
     <div
-      className="fixed right-4 z-[70] bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-5 md:right-5"
+      className="fixed right-4 z-[120] bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-5 md:right-5"
     >
       <div
-        className={`absolute bottom-[74px] right-0 w-[min(92vw,380px)] rounded-2xl border-2 border-gray-900 bg-white text-gray-900 shadow-nb-lg overflow-hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-[130] flex flex-col bg-white text-gray-900 overflow-hidden transition-all duration-300 md:absolute md:inset-auto md:bottom-[74px] md:right-0 md:z-auto md:block md:w-[380px] md:rounded-2xl md:border-2 md:border-gray-900 md:shadow-nb-lg ${
           chatOpen
             ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
             : "opacity-0 translate-y-4 scale-95 pointer-events-none"
@@ -480,7 +492,7 @@ const LiveChatWidget = () => {
         aria-modal="false"
         aria-label="Live chat komunitas"
       >
-        <div className="px-4 py-3 border-b-2 border-gray-900 bg-[#CAFF33] flex items-center justify-between">
+        <div className="shrink-0 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:pt-3 border-b-2 border-gray-900 bg-[#CAFF33] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 border border-gray-900 animate-pulse" />
             <h3 className="font-display font-extrabold text-base uppercase tracking-wide text-gray-900">
@@ -490,14 +502,17 @@ const LiveChatWidget = () => {
           <button
             type="button"
             onClick={() => setChatOpen(false)}
-            className="p-1 rounded-lg border-2 border-gray-900 bg-white text-gray-900 hover:bg-gray-100 transition-colors"
+            className="p-1.5 md:p-1 rounded-lg border-2 border-gray-900 bg-white text-gray-900 hover:bg-gray-100 transition-colors"
             aria-label="Tutup live chat"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div ref={chatListRef} className="max-h-[360px] overflow-y-auto px-4 py-2 space-y-3 bg-[#FBF8F1]">
+        <div
+          ref={chatListRef}
+          className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3 bg-[#FBF8F1] md:flex-none md:max-h-[360px]"
+        >
           {chatLoading ? (
             <div className="py-8 text-center text-sm font-semibold text-gray-500">Memuat chat...</div>
           ) : chatMessages.length === 0 ? (
@@ -590,7 +605,10 @@ const LiveChatWidget = () => {
         {chatError && <p className="px-4 py-2 text-xs font-bold text-red-600 bg-red-50 border-t border-gray-900">{chatError}</p>}
 
         {user ? (
-          <form onSubmit={handleSubmitChat} className="px-3 py-3 border-t-2 border-gray-900 bg-white space-y-2">
+          <form
+            onSubmit={handleSubmitChat}
+            className="shrink-0 px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-3 border-t-2 border-gray-900 bg-white space-y-2"
+          >
             {stickerPickerOpen && (
               <div
                 ref={stickerTrayRef}
@@ -710,11 +728,12 @@ const LiveChatWidget = () => {
             </div>
           </form>
         ) : (
-          <div className="px-4 py-3 border-t-2 border-gray-900 bg-white text-sm font-semibold text-gray-700 flex items-center justify-between gap-3">
+          <div className="shrink-0 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-3 border-t-2 border-gray-900 bg-white text-sm font-semibold text-gray-700 flex items-center justify-between gap-3">
             <span>Login dulu untuk kirim chat.</span>
             <Link
               to="/login"
-              className="nb-btn-primary px-4 py-2 text-xs"
+              onClick={() => setChatOpen(false)}
+              className="nb-btn-primary px-4 py-2 text-xs shrink-0"
             >
               Masuk
             </Link>
@@ -741,7 +760,8 @@ const LiveChatWidget = () => {
           </span>
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

@@ -52,10 +52,10 @@ function SpoilerBlock({ content }) {
           e.stopPropagation();
           setRevealed(true);
         }}
-        className="my-1.5 inline-flex items-center gap-1.5 rounded-xl bg-red-950/80 border border-red-700/60 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-900 transition-colors cursor-pointer select-none shadow-md"
+        className="my-1.5 inline-flex items-center gap-1.5 rounded-xl bg-[#FFD43B] border-2 border-gray-900 px-3 py-1.5 text-xs font-extrabold text-gray-900 hover:bg-[#CAFF33] transition-colors cursor-pointer select-none shadow-nb-sm"
         title="Klik untuk membuka spoiler"
       >
-        <EyeOff className="h-3.5 w-3.5 text-red-400 shrink-0" />
+        <EyeOff className="h-3.5 w-3.5 text-gray-900 shrink-0" />
         <span>SPOILER (Klik untuk membuka)</span>
       </span>
     );
@@ -67,10 +67,10 @@ function SpoilerBlock({ content }) {
         e.stopPropagation();
         setRevealed(false);
       }}
-      className="my-1.5 block rounded-xl bg-white/[0.05] border-l-4 border-red-500 p-3 text-sm text-gray-200 cursor-pointer hover:bg-white/[0.08] transition-colors"
+      className="my-1.5 block rounded-xl bg-[#FBF8F1] border-2 border-gray-900 border-l-4 border-l-[#6D4AFF] p-3 text-sm font-medium text-gray-900 cursor-pointer hover:bg-gray-100 transition-colors"
       title="Klik untuk menyembunyikan spoiler"
     >
-      <span className="text-[10px] font-extrabold uppercase tracking-wider text-red-400 mb-1 flex items-center gap-1 select-none">
+      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#6D4AFF] mb-1 flex items-center gap-1 select-none">
         <Eye className="h-3 w-3" /> SPOILER (Klik untuk tutup)
       </span>
       <span>{content}</span>
@@ -100,15 +100,15 @@ function parseFormattedText(text, keyPrefix = 'fmt') {
     const key = `${keyPrefix}-${m.index}`;
 
     if (tag === 'b') {
-      elements.push(<strong key={key} className="font-bold text-white">{val}</strong>);
+      elements.push(<strong key={key} className="font-bold text-gray-900">{val}</strong>);
     } else if (tag === 'i') {
       elements.push(<em key={key} className="italic">{val}</em>);
     } else if (tag === 's') {
-      elements.push(<del key={key} className="line-through text-gray-400">{val}</del>);
+      elements.push(<del key={key} className="line-through text-gray-500">{val}</del>);
     } else if (tag === 'img') {
       if (val) {
         elements.push(
-          <div key={key} className="my-2 max-w-sm rounded-xl overflow-hidden border border-white/10 bg-black/50 shadow-md">
+          <div key={key} className="my-2 max-w-sm rounded-xl overflow-hidden border-2 border-gray-900 bg-[#FBF8F1] shadow-nb-sm">
             <img
               src={getImageUrl(val)}
               alt="Gambar Komentar"
@@ -232,13 +232,13 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
   };
 
   return (
-    <div className="flex gap-3 py-4 border-b border-white/10 last:border-0">
+    <div className="flex gap-3 py-4 border-b-2 border-gray-900/10 last:border-0">
       {!isVipComment && (
-        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center overflow-hidden border border-white/10">
+        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#FBF8F1] flex items-center justify-center overflow-hidden border-2 border-gray-900">
           {avatarUrl ? (
             <img src={avatarUrl} alt="" className="w-full h-full object-cover" />
           ) : (
-            <span className="text-sm font-bold text-gray-300">
+            <span className="text-sm font-extrabold text-[#6D4AFF]">
               {(comment.username || 'U').charAt(0).toUpperCase()}
             </span>
           )}
@@ -247,7 +247,7 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
       <div className="flex-1 min-w-0">
         {isVipComment ? (
           <div className="mb-2">
-            <div className="relative h-14 md:h-28 overflow-hidden rounded-xl">
+            <div className="relative h-14 md:h-28 overflow-hidden rounded-xl border-2 border-gray-900">
               <img
                 src={vipProfileBanner}
                 alt=""
@@ -256,11 +256,11 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
               />
               <div className="absolute inset-0 flex items-center justify-between gap-2 px-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="h-9 w-9 md:h-12 md:w-12 rounded-full overflow-hidden bg-white shrink-0">
+                  <div className="h-9 w-9 md:h-12 md:w-12 rounded-full overflow-hidden bg-white border-2 border-gray-900 shrink-0">
                     {avatarUrl ? (
                       <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full bg-red-600 flex items-center justify-center">
+                      <div className="w-full h-full bg-[#6D4AFF] flex items-center justify-center">
                         <span className="text-sm font-bold text-white">
                           {(comment.username || 'U').charAt(0).toUpperCase()}
                         </span>
@@ -268,8 +268,8 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-bold text-white text-sm md:text-base truncate">{displayName}</p>
-                    <span className="text-[10px] md:text-xs text-gray-200">
+                    <p className="font-bold text-white text-sm md:text-base truncate drop-shadow-sm">{displayName}</p>
+                    <span className="text-[10px] md:text-xs text-gray-200 drop-shadow-sm">
                       {comment.created_at ? new Date(comment.created_at).toLocaleString('id-ID') : ''}
                     </span>
                   </div>
@@ -279,7 +279,7 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
                     type="button"
                     onClick={handleDelete}
                     disabled={deleting}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-red-600 text-white hover:bg-red-500 disabled:opacity-50"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border-2 border-gray-900 bg-white text-gray-900 hover:bg-[#FFD43B] disabled:opacity-50"
                     aria-label="Hapus komentar"
                   >
                     {deleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
@@ -290,8 +290,8 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
           </div>
         ) : (
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-bold text-white text-sm">{comment.username}</span>
-            <span className="text-xs text-gray-500">
+            <span className="font-extrabold text-gray-900 text-sm">{comment.username}</span>
+            <span className="text-xs font-medium text-gray-500">
               {comment.created_at ? new Date(comment.created_at).toLocaleString('id-ID') : ''}
             </span>
             {isOwner && (
@@ -299,7 +299,7 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-lg bg-red-600/80 text-white hover:bg-red-600 disabled:opacity-50"
+                className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-lg border-2 border-gray-900 bg-[#FBF8F1] text-gray-900 hover:bg-[#FFD43B] disabled:opacity-50"
                 aria-label="Hapus komentar"
               >
                 {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
@@ -307,13 +307,13 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
             )}
           </div>
         )}
-        {renderCommentBody(comment.body)}
+        <div className="text-sm font-medium text-gray-800">{renderCommentBody(comment.body)}</div>
         {isAuthenticated && (
           <>
             <button
               type="button"
               onClick={() => setShowReplyForm((v) => !v)}
-              className="mt-2 text-xs font-bold text-red-400 hover:text-red-300 flex items-center gap-1"
+              className="mt-2 text-xs font-extrabold text-[#6D4AFF] hover:underline flex items-center gap-1"
             >
               <Reply className="h-3 w-3" />
               Balas
@@ -325,13 +325,13 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
                   value={replyBody}
                   onChange={(e) => setReplyBody(e.target.value)}
                   placeholder="Tulis balasan..."
-                  className="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-100 text-sm placeholder-gray-500"
+                  className="flex-1 px-3 py-2 rounded-xl bg-[#FBF8F1] border-2 border-gray-900 text-gray-900 text-sm font-medium placeholder:text-gray-500 focus:bg-white focus:outline-none"
                   autoFocus
                 />
                 <button
                   type="submit"
                   disabled={!replyBody.trim() || submitting}
-                  className="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 rounded-xl text-white font-bold text-sm flex items-center gap-1"
+                  className="nb-btn nb-btn-primary px-4 py-2 text-sm font-extrabold disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </button>
@@ -340,15 +340,15 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
           </>
         )}
         {comment.replies && comment.replies.length > 0 && (
-          <div className="mt-3 pl-4 border-l-2 border-white/10 space-y-2">
+          <div className="mt-3 pl-4 border-l-2 border-gray-900/20 space-y-2">
             {comment.replies.map((reply) => (
               <div key={reply.id} className="flex gap-2 py-2">
                 {!isVipUser(reply) && (
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center overflow-hidden border border-white/10">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#FBF8F1] flex items-center justify-center overflow-hidden border-2 border-gray-900">
                     {reply.profile_image ? (
                       <img src={getImageUrl(reply.profile_image)} alt="" className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-xs font-bold text-gray-300">
+                      <span className="text-xs font-extrabold text-[#6D4AFF]">
                         {(reply.username || 'U').charAt(0).toUpperCase()}
                       </span>
                     )}
@@ -356,12 +356,12 @@ function CommentItem({ comment, onReply, getImageUrl, isAuthenticated, currentUs
                 )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-white text-xs">{reply.username}</span>
-                    <span className="text-[10px] text-gray-500">
+                    <span className="font-extrabold text-gray-900 text-xs">{reply.username}</span>
+                    <span className="text-[10px] font-medium text-gray-500">
                       {reply.created_at ? new Date(reply.created_at).toLocaleString('id-ID') : ''}
                     </span>
                   </div>
-                  {renderCommentBody(reply.body)}
+                  <div className="text-sm font-medium text-gray-800">{renderCommentBody(reply.body)}</div>
                 </div>
               </div>
             ))}
@@ -578,9 +578,9 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
   };
 
   return (
-    <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 md:p-8 backdrop-blur-md">
-      <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-white">
-        <MessageCircle className="h-5 w-5 text-red-500" />
+    <div className="nb-card bg-white p-5 sm:p-8">
+      <h3 className="font-display text-xl font-extrabold mb-4 flex items-center gap-2 text-gray-900">
+        <MessageCircle className="h-5 w-5 text-[#6D4AFF]" />
         KOMENTAR
       </h3>
 
@@ -589,18 +589,18 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
         {stickerPickerOpen && (
           <div
             ref={stickerTrayRef}
-            className="mb-3 rounded-2xl border border-white/10 bg-black/80 p-3 shadow-2xl"
+            className="mb-3 rounded-2xl border-2 border-gray-900 bg-[#FBF8F1] p-3 shadow-nb-sm"
             role="region"
             aria-label="Pilih stiker komentar"
           >
-            <p className="px-1 pb-2 text-xs font-bold text-gray-400">Stiker & GIF</p>
+            <p className="px-1 pb-2 text-xs font-extrabold text-gray-900">Stiker & GIF</p>
             <div className="max-h-40 overflow-y-auto">
               {stickersLoading ? (
-                <div className="py-4 text-center text-xs text-gray-500">Memuat stiker...</div>
+                <div className="py-4 text-center text-xs font-medium text-gray-500">Memuat stiker...</div>
               ) : stickersError ? (
-                <div className="py-4 px-2 text-center text-xs text-red-400">{stickersError}</div>
+                <div className="py-4 px-2 text-center text-xs font-bold text-red-600">{stickersError}</div>
               ) : stickers.length === 0 ? (
-                <div className="py-4 text-center text-xs text-gray-500">Belum ada stiker.</div>
+                <div className="py-4 text-center text-xs font-medium text-gray-500">Belum ada stiker.</div>
               ) : (
                 <div className="grid grid-cols-5 sm:grid-cols-7 gap-2">
                   {stickers.map((sticker) => (
@@ -610,7 +610,7 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
                       disabled={submitting}
                       onClick={() => handlePickSticker(sticker.image_path)}
                       title={sticker.name || 'Stiker'}
-                      className="aspect-square rounded-xl bg-white/5 border border-white/10 p-1.5 hover:bg-white/10 disabled:opacity-50 transition-colors"
+                      className="aspect-square rounded-xl bg-white border-2 border-gray-900 p-1.5 hover:bg-[#CAFF33] disabled:opacity-50 transition-colors"
                     >
                       <img
                         src={getImageUrl(sticker.image_path)}
@@ -626,7 +626,7 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
           </div>
         )}
 
-        <div className="bg-[#121218] border border-white/10 rounded-2xl overflow-hidden shadow-2xl transition-all">
+        <div className="bg-white border-2 border-gray-900 rounded-2xl overflow-hidden shadow-nb-sm transition-all">
           <textarea
             ref={textareaRef}
             rows={4}
@@ -635,18 +635,18 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
             maxLength={1000}
             placeholder={isAuthenticated ? "Silakan ketik komentar Anda..." : "Silakan login untuk bergabung dalam diskusi"}
             disabled={!isAuthenticated || submitting}
-            className="w-full bg-transparent p-4 text-gray-100 placeholder-gray-500 focus:outline-none resize-y text-sm font-sans"
+            className="w-full bg-white p-4 text-gray-900 placeholder:text-gray-400 focus:outline-none resize-y text-sm font-medium"
           />
 
-          {/* Bottom Control Bar matching User Design */}
-          <div className="bg-[#191922] border-t border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 flex-wrap">
+          {/* Bottom Control Bar */}
+          <div className="bg-[#FBF8F1] border-t-2 border-gray-900 px-4 py-2.5 flex items-center justify-between gap-3 flex-wrap">
             {/* Formatting Toolbar */}
-            <div className="flex items-center gap-1 text-gray-400">
+            <div className="flex items-center gap-1 text-gray-700">
               <button
                 type="button"
                 onClick={() => insertBbCode('b')}
                 disabled={!isAuthenticated || submitting}
-                className="px-2 py-1 text-sm font-black hover:text-white hover:bg-white/10 rounded transition-colors disabled:opacity-30"
+                className="px-2 py-1 text-sm font-black hover:text-gray-900 hover:bg-[#CAFF33] rounded transition-colors disabled:opacity-30"
                 title="Tebal (Bold)"
               >
                 B
@@ -655,7 +655,7 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
                 type="button"
                 onClick={() => insertBbCode('i')}
                 disabled={!isAuthenticated || submitting}
-                className="px-2 py-1 text-sm italic font-serif hover:text-white hover:bg-white/10 rounded transition-colors disabled:opacity-30"
+                className="px-2 py-1 text-sm italic font-serif hover:text-gray-900 hover:bg-[#CAFF33] rounded transition-colors disabled:opacity-30"
                 title="Cetak Miring (Italic)"
               >
                 I
@@ -664,7 +664,7 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
                 type="button"
                 onClick={() => insertBbCode('s')}
                 disabled={!isAuthenticated || submitting}
-                className="px-2 py-1 text-sm line-through hover:text-white hover:bg-white/10 rounded transition-colors disabled:opacity-30"
+                className="px-2 py-1 text-sm line-through hover:text-gray-900 hover:bg-[#CAFF33] rounded transition-colors disabled:opacity-30"
                 title="Coretan (Strikethrough)"
               >
                 S
@@ -673,18 +673,18 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
                 type="button"
                 onClick={() => insertBbCode('spoiler')}
                 disabled={!isAuthenticated || submitting}
-                className="p-1.5 hover:text-red-400 hover:bg-white/10 rounded transition-colors disabled:opacity-30"
+                className="p-1.5 hover:text-gray-900 hover:bg-[#FFD43B] rounded transition-colors disabled:opacity-30"
                 title="Sembunyikan Spoiler"
               >
                 <Eye className="h-4 w-4" />
               </button>
 
-              <div className="h-4 w-[1px] bg-white/20 mx-1" />
+              <div className="h-4 w-[1px] bg-gray-300 mx-1" />
 
               {/* Upload Image */}
               <label
                 htmlFor="comment-img-upload"
-                className={`p-1.5 hover:text-sky-400 hover:bg-white/10 rounded transition-colors ${
+                className={`p-1.5 hover:text-gray-900 hover:bg-[#CAFF33] rounded transition-colors ${
                   !isAuthenticated || submitting ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
                 }`}
                 title="Unggah Foto"
@@ -706,7 +706,7 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
                 type="button"
                 onClick={() => setStickerPickerOpen((open) => !open)}
                 disabled={!isAuthenticated || submitting}
-                className="p-1.5 hover:text-amber-400 hover:bg-white/10 rounded transition-colors disabled:opacity-30"
+                className="p-1.5 hover:text-gray-900 hover:bg-[#CAFF33] rounded transition-colors disabled:opacity-30"
                 title="Stiker & GIF"
               >
                 <Film className="h-4 w-4" />
@@ -715,14 +715,14 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
 
             {/* Counter & Submit Button */}
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-gray-500">
+              <span className="text-xs font-mono font-bold text-gray-500">
                 {body.length}/1000
               </span>
 
               <button
                 type="submit"
                 disabled={!body.trim() || submitting || !isAuthenticated || commentCooldown > 0}
-                className="px-5 py-2 bg-[#7e3844] hover:bg-red-600 disabled:opacity-40 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 shadow-md transition-all active:scale-95"
+                className="nb-btn nb-btn-primary px-5 py-2 text-xs font-extrabold disabled:opacity-40"
               >
                 {submitting ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -743,11 +743,11 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
       {/* Comment List */}
       {loading ? (
         <div className="flex items-center justify-center py-8">
-          <Loader2 className="h-8 w-8 animate-spin text-red-600" />
+          <Loader2 className="h-8 w-8 animate-spin text-[#6D4AFF]" />
         </div>
       ) : comments.length === 0 ? (
-        <div className="text-center py-8 border border-dashed border-white/10 rounded-2xl">
-          <p className="text-gray-400 text-sm">Belum ada komentar. Jadi yang pertama berkomentar!</p>
+        <div className="text-center py-8 border-2 border-dashed border-gray-300 rounded-2xl bg-[#FBF8F1]">
+          <p className="text-gray-600 font-medium text-sm">Belum ada komentar. Jadi yang pertama berkomentar!</p>
         </div>
       ) : (
         <>
@@ -768,7 +768,7 @@ export default function CommentSection({ mangaId, chapterId, externalSlug, scope
               <button
                 type="button"
                 onClick={() => setPage((p) => p + 1)}
-                className="px-5 py-2 text-xs font-bold bg-white/5 hover:bg-white/10 rounded-xl text-gray-300 border border-white/10"
+                className="nb-btn nb-btn-white px-5 py-2 text-xs font-extrabold"
               >
                 Tampilkan komentar berikutnya
               </button>

@@ -977,35 +977,35 @@ const MangaDetail = () => {
           </div>
 
           {/* 6. SECTION LINK BAWAH: DISCORD & DONASI */}
-          <div className="grid grid-cols-2 gap-2 mt-6 sm:gap-3">
+          <div className="grid grid-cols-2 gap-3 mt-6">
             <a
               href={discordInviteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-black/90 backdrop-blur-md px-3 py-3 shadow-md transition-all hover:scale-[1.02] hover:border-white/20 hover:bg-white/10"
+              className="nb-btn flex w-full items-center justify-center gap-2 bg-[#5865F2] text-white px-3 py-3 text-xs sm:text-sm font-extrabold"
             >
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5865F2]">
-                <img src={discordIcon} alt="" className="h-4 w-4" aria-hidden />
-              </div>
-              <span className="text-xs font-bold text-white sm:text-sm">Discord</span>
+              <img src={discordIcon} alt="" className="h-5 w-5 shrink-0" aria-hidden />
+              <span>Discord</span>
             </a>
 
             <a
               href={donateUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-black/90 backdrop-blur-md px-3 py-3 shadow-md transition-all hover:scale-[1.02] hover:border-white/20 hover:bg-white/10"
+              className="nb-btn nb-btn-amber flex w-full items-center justify-center gap-2 text-gray-900 px-3 py-3 text-xs sm:text-sm font-extrabold"
             >
-              <Heart className="h-5 w-5 text-amber-400 fill-amber-400 shrink-0" />
-              <span className="text-xs font-bold text-white sm:text-sm">Donasi</span>
+              <Heart className="h-5 w-5 text-gray-900 fill-gray-900 shrink-0" />
+              <span>Donasi</span>
             </a>
           </div>
 
           {/* 7. REAKSI KOMIK (DI ATAS KOMENTAR) */}
-          <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-xl">
+          <div className="nb-card mt-8 bg-white p-5 sm:p-6">
             <div className="mb-4 text-center">
-              <h3 className="text-base sm:text-lg font-bold text-white">Reaksi Komik Ini</h3>
-              <p className="mt-0.5 text-xs text-gray-400">
+              <h3 className="font-display text-base sm:text-lg font-extrabold text-gray-900">
+                Reaksi Komik Ini
+              </h3>
+              <p className="mt-0.5 text-xs font-medium text-gray-600">
                 {sumReactionCounts(mangaReactionData).toLocaleString('id-ID')} reaksi pembaca
               </p>
             </div>
@@ -1016,21 +1016,21 @@ const MangaDetail = () => {
                   type="button"
                   onClick={() => handleMangaReaction(opt.id)}
                   disabled={mangaReactionLoading}
-                  className={`flex min-w-[4.5rem] flex-col items-center rounded-xl border px-3 py-2.5 transition-all ${
+                  className={`flex min-w-[4.75rem] flex-col items-center rounded-xl border-2 border-gray-900 px-3 py-2.5 transition-all ${
                     selectedMangaReaction === opt.id
-                      ? 'border-red-500 bg-red-950/50 ring-2 ring-red-500/60'
-                      : 'border-white/10 bg-white/5 hover:border-white/20'
+                      ? 'bg-[#CAFF33] shadow-nb-sm -translate-y-0.5'
+                      : 'bg-[#FBF8F1] hover:bg-[#FFD43B]/40'
                   } ${mangaReactionLoading ? 'cursor-not-allowed opacity-50' : ''}`}
                 >
                   <img
                     src={opt.image}
                     alt={opt.label}
-                    className="h-10 w-10 object-contain"
+                    className="h-11 w-11 object-contain"
                   />
-                  <span className="mt-1 text-[11px] font-medium text-gray-300">
+                  <span className="mt-1.5 text-[11px] font-bold text-gray-900">
                     {opt.label}
                   </span>
-                  <span className="mt-0.5 text-xs font-semibold text-gray-200">
+                  <span className="mt-0.5 text-xs font-extrabold text-[#6D4AFF]">
                     {mangaReactionData[opt.id] ?? 0}
                   </span>
                 </button>
