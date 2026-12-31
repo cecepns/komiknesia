@@ -680,9 +680,9 @@ const ChapterReader = () => {
             </div>
           )}
 
-          {/* Bagikan chapter, Discord, Donasi, Lapor error */}
+          {/* Bagikan chapter & Lapor error (Discord & Donasi hidden for now) */}
           <div className="px-4 pt-8 pb-4">
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setChapterSharePopupOpen(true)}
@@ -692,6 +692,8 @@ const ChapterReader = () => {
                 <span>Bagikan chapter</span>
               </button>
 
+              {false && (
+              <>
               <a
                 href={discordInviteUrl}
                 target="_blank"
@@ -713,6 +715,8 @@ const ChapterReader = () => {
                 <Heart className="h-5 w-5 text-gray-900 shrink-0" />
                 <span>Donasi</span>
               </a>
+              </>
+              )}
 
               <button
                 type="button"

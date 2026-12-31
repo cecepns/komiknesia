@@ -3,7 +3,7 @@ const express = require('express');
 const {
   fetchBrowseFeed,
   syncMangaDeltaBySlug,
-} = require('./controllers/komikuSyncController');
+} = require('./controllers/KomikuSyncController');
 
 const PORT = Number(process.env.CRON_PORT || 3002);
 const INTERVAL_MINUTES = Math.max(1, Number(process.env.KOMIKU_CRON_MINUTES || 30));

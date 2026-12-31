@@ -392,6 +392,8 @@ const Home = () => {
         </div>
 
         {/* Simple Link Badges Section */}
+        {/* Quick Links & Socmed (hidden for now) */}
+        {false && (
         <div
           className="mx-auto mb-10 grid grid-cols-2 gap-2.5 max-w-4xl sm:grid-cols-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-3"
           data-aos="fade-up"
@@ -451,6 +453,7 @@ const Home = () => {
             );
           })}
         </div>
+        )}
 
         {sharePopupOpen && (
           <div

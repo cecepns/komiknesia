@@ -976,7 +976,8 @@ const MangaDetail = () => {
             )}
           </div>
 
-          {/* 6. SECTION LINK BAWAH: DISCORD & DONASI */}
+          {/* 6. SECTION LINK BAWAH: DISCORD & DONASI (hidden for now) */}
+          {false && (
           <div className="grid grid-cols-2 gap-3 mt-6">
             <a
               href={discordInviteUrl}
@@ -998,6 +999,7 @@ const MangaDetail = () => {
               <span>Donasi</span>
             </a>
           </div>
+          )}
 
           {/* 7. REAKSI KOMIK (DI ATAS KOMENTAR) */}
           <div className="nb-card mt-8 bg-white p-5 sm:p-6">
